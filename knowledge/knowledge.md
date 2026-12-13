@@ -2073,7 +2073,7 @@ Where to get it: Find it online at https://zuckerbergsanfranciscogeneral.org/.
 Everything here is the tool’s own description of itself. Format: name; kind | price category (raw price) | AI interface | status; says it covers (record types; places; period); gives; link.
 
 ### Agenda Watch
-Kind: service | Price: price not public (not stated) | AI interface: not stated | Status: operating
+Kind: service | Price: free (free (for MuckRock users in a verified organization)) | AI interface: not stated | Status: operating
 Says it covers: public meeting documents (agendas and minutes); places: official government and agency websites; the list of places sits behind a MuckRock login; period: not stated
 Gives: content | Link: https://agendawatch.org/
 
@@ -2083,7 +2083,7 @@ Says it covers: public records request platform (requests and responses publishe
 Gives: both | Link: https://alaveteli.org/
 
 ### ATTOM Property Data API and bulk data
-Kind: service | Price: paid (paid) | AI interface: both | Status: operating
+Kind: service | Price: paid (paid (30-day free trial; no public price)) | AI interface: both | Status: operating
 Says it covers: property data: assessor/tax, deeds, mortgage and transactions, ownership, foreclosure, building permits, parcel boundaries; places: nationwide property data; period: not stated
 Gives: content | Link: https://www.attomdata.com/
 
@@ -2098,12 +2098,12 @@ Says it covers: datasets and files that journalists store, share and publish; pl
 Gives: content | Link: https://biglocalnews.org/
 
 ### BillTrack50
-Kind: service | Price: free tier plus paid (paid and free tier (figures not stated)) | AI interface: api | Status: operating
+Kind: service | Price: free tier plus paid (free tier (unlimited bill search in the current session); tracking from $1,000 a year per state or Congress) | AI interface: api | Status: operating
 Says it covers: state and federal bills, regulations, legislators, votes, committee hearings; places: all 50 US states, Congress, DC City Council; regulations for 50 states, federal, DC; period: regulations from 2024; start date for legislation not stated
 Gives: both | Link: https://www.billtrack50.com/
 
 ### Bloomberg Law Dockets and Enterprise Dockets API
-Kind: service | Price: paid (paid (enterprise, demo request; no figure)) | AI interface: both | Status: operating
+Kind: service | Price: paid (paid (no public price; request pricing)) | AI interface: both | Status: operating
 Says it covers: court dockets, enriched docket data fields; places: all PACER courts, more than 1,800 state courts, select international; 200 million+ dockets; period: not stated
 Gives: content | Link: https://pro.bloomberglaw.com/products/court-dockets-search/enterprise-dockets-api-solution/
 
@@ -2123,22 +2123,22 @@ Says it covers: BoardDocs meeting agendas, minutes, policy documents, attachment
 Gives: content | Link: https://github.com/njvack/boarddocs-site-mirror
 
 ### CalMatters Digital Democracy API
-Kind: service | Price: price not public (not stated) | AI interface: api | Status: operating
+Kind: service | Price: price not public (not stated (every endpoint needs an API key)) | AI interface: api | Status: operating
 Says it covers: state bills, legislators, committees, hearings, lobbying, campaign finance, hearing testimony; places: state legislatures by jurisdiction code; docs example is California (ca); no full list; period: not stated
 Gives: content | Link: https://develop-api.digitaldemocracy.org/
 
 ### Candid APIs (Premier API)
-Kind: service | Price: price not public (not stated (free trial offered; pricing needs a data consultant)) | AI interface: api | Status: operating
+Kind: service | Price: paid (paid from $9,900 (Premier API; 30-day free trial)) | AI interface: api | Status: operating
 Says it covers: Nonprofit profiles, financials, people, IRS compliance validation (Premier); also grants and funders, nonprofit search, eligibility check, demographics, news, open RFPs; places: Over 4.9 million organizations in the Nonprofit Search API and 1.6 million in Essentials; no government bodies listed; period: not stated
 Gives: content | Link: https://developer.candid.org
 
 ### Candid MCP connector
-Kind: ai connector | Price: free tier plus paid (free tier (available to all registered Candid users)) | AI interface: mcp | Status: operating
+Kind: ai connector | Price: free tier plus paid (free tier (free Candid account, limited results); paid from $1,199 a year) | AI interface: mcp | Status: operating
 Says it covers: Nonprofit and foundation profiles, funder information, and Candid research reports, training material, blog posts and curated news; places: Nonprofits and foundations by name, mission, location or area of work; no places or bodies listed; period: not stated
 Gives: both | Link: https://candid.org/blogs/claude-for-nonprofits-candid-mcp-connector-access-nonprofit-data-ai-assistant
 
 ### Census Mapper
-Kind: service | Price: price not public (not stated) | AI interface: not stated | Status: operating
+Kind: service | Price: free (free) | AI interface: not stated | Status: operating
 Says it covers: 2010 and 2020 census population counts by race, diversity index and population change; places: not stated; period: 2010 to 2020
 Gives: content | Link: https://censusmapper.biglocalnews.org/
 
@@ -2158,7 +2158,7 @@ Says it covers: public meeting listings (title, time, location, agenda links); p
 Gives: both | Link: https://github.com/City-Bureau/city-scrapers
 
 ### citymeetings.nyc
-Kind: service | Price: price not public (not stated) | AI interface: not stated | Status: operating
+Kind: service | Price: free (free (open site, no account)) | AI interface: not stated | Status: operating
 Says it covers: AI transcripts and short summaries of public meetings; places: NYC City Council and NYC Charter Revision Commission only; period: not stated
 Gives: content | Link: https://citymeetings.nyc
 
@@ -2168,17 +2168,17 @@ Says it covers: AI summaries of government meetings, keyword tracking and trend 
 Gives: content | Link: https://www.civicsunlight.ai
 
 ### civic-ai-recap
-Kind: open-source code | Price: price not public (not stated) | AI interface: none | Status: operating
+Kind: open-source code | Price: free (free (the optional analysis step needs an OpenAI key)) | AI interface: none | Status: operating
 Says it covers: public hearing and committee meeting video, transcripts, LLM summaries; places: any YouTube channel or Granicus MediaPlayer clip URL; README example is City of San Jose; period: not stated
 Gives: content | Link: https://pypi.org/project/civic-ai-recap/0.10.4/
 
 ### CivicBand (civic.band) and clerk-fetchers
-Kind: service | Price: price not public (not stated) | AI interface: not stated | Status: operating
+Kind: service | Price: free (free (BSD 3-Clause code; the site lists no prices)) | AI interface: not stated | Status: operating
 Says it covers: municipal meeting agendas and minutes (PDF text) and campaign finance records; places: 1,235 municipalities in the US and Canada, 109 with campaign finance data; period: not stated
 Gives: content | Link: https://github.com/civicband/clerk-fetchers
 
 ### CivicSearch
-Kind: service | Price: price not public (not stated) | AI interface: not stated | Status: operating
+Kind: service | Price: free (free (open site, no account)) | AI interface: not stated | Status: operating
 Says it covers: local government meetings, texts and laws, searchable by what was said; places: not stated; period: not stated
 Gives: content | Link: https://civicsearch.org/
 
@@ -2188,7 +2188,7 @@ Says it covers: police body camera video and other files from police department 
 Gives: content | Link: https://github.com/biglocalnews/clean-scraper
 
 ### Cloverleaf AI
-Kind: service | Price: price not public (not stated) | AI interface: not stated | Status: operating
+Kind: service | Price: price not public (not stated (demo request only)) | AI interface: not stated | Status: operating
 Says it covers: public-sector meetings, hearings, agendas, budgets, minutes, and meeting video and audio, for sales teams selling to government; places: public-sector meetings and hearings generally; no places listed; period: not stated
 Gives: not stated | Link: https://www.carahsoft.com/cloverleaf-ai
 
@@ -2196,11 +2196,6 @@ Gives: not stated | Link: https://www.carahsoft.com/cloverleaf-ai
 Kind: open-source code | Price: free (free) | AI interface: none | Status: operating
 Says it covers: municipal codes from American Legal Publishing as plain-text exports; places: states listed by slug (42 states, California among them); cities not listed; period: not stated
 Gives: content | Link: https://github.com/Tech-Trailblazers/codelibrary-amlegal-com-documentation
-
-### coJournalist V2
-Kind: open-source code | Price: price not public (not stated) | AI interface: both | Status: operating
-Says it covers: web pages, social accounts, local news, council agendas, minutes and PDFs (Page, Beat, Social and Civic Scouts); places: no places or bodies named; period: not stated
-Gives: not stated | Link: https://cojournalist.ai
 
 ### congress (R package)
 Kind: open-source code | Price: free (free) | AI interface: api | Status: operating
@@ -2233,37 +2228,37 @@ Says it covers: county court case information (raw HTML and JSON case files); pl
 Gives: content | Link: https://github.com/biglocalnews/court-scraper
 
 ### CourtListener
-Kind: service | Price: free tier plus paid (free tier) | AI interface: api | Status: operating
+Kind: service | Price: free tier plus paid (free tier (free account API: 5 requests a minute, 50 an hour, 125 a day); membership from $10 a month or $100 a year) | AI interface: api | Status: operating
 Says it covers: case law, federal filings in the RECAP Archive, Supreme Court and state court cases and filings, oral arguments, judges, financial disclosures; places: American case law; tens of millions of federal filings in RECAP; a growing database of Supreme Court and state court cases; the court list has one catch-all California Superior Court entry; period: archives go back to the 1650s
 Gives: content | Link: https://www.courtlistener.com/help/coverage/
 
 ### courtlistener-mcp (DefendTheDisabled)
-Kind: ai connector | Price: free (free) | AI interface: mcp | Status: operating
+Kind: ai connector | Price: free tier plus paid (free tier (needs a free CourtListener token: 5 requests a minute, 50 an hour, 125 a day); CourtListener membership from $10 a month raises the limits) | AI interface: mcp | Status: operating
 Says it covers: court opinions, dockets, judges, oral arguments, citation checks; places: CourtListener data: 3,353 courts across all jurisdictions, 9+ million cases; period: not stated
 Gives: content | Link: https://glama.ai/mcp/servers/DefendTheDisabled/courtlistener-mcp
 
 ### courtlistener-mcp-server (cyanheads)
-Kind: ai connector | Price: free tier plus paid (free tier) | AI interface: mcp | Status: operating
+Kind: ai connector | Price: free tier plus paid (free tier (needs a free CourtListener token: 5 requests a minute, 50 an hour, 125 a day); CourtListener membership from $10 a month raises the limits) | AI interface: mcp | Status: operating
 Says it covers: court opinions, RECAP federal dockets, parties, judges, oral arguments, financial disclosures; places: US courts via CourtListener (9M+ opinions, 22 jurisdiction codes) and RECAP mirror of PACER; period: not stated
 Gives: content | Link: https://github.com/cyanheads/courtlistener-mcp-server
 
 ### Data Commons
-Kind: service | Price: price not public (not stated) | AI interface: both | Status: operating
+Kind: service | Price: free tier plus paid (free tier (free within usage limits); heavier use billed at BigQuery public dataset rates) | AI interface: both | Status: operating
 Says it covers: statistical variables, topics and observations from public datasets; places: countries, states and contained-in places; period: time series, depth varies by variable; not stated overall
 Gives: content | Link: https://datacommons.org/
 
 ### Data Commons MCP server
-Kind: ai connector | Price: price not public (not stated) | AI interface: mcp | Status: operating
+Kind: ai connector | Price: free (free (needs a free Data Commons API key)) | AI interface: mcp | Status: operating
 Says it covers: statistical variables and observations (time series) for places; places: Data Commons knowledge graph (datacommons.org); countries, states and contained-in places; examples span many countries; period: not stated (tool returns available dates per variable)
 Gives: content | Link: https://docs.datacommons.org/mcp/
 
 ### Data Desk (United Robots)
-Kind: service | Price: price not public (not stated) | AI interface: not stated | Status: operating
+Kind: service | Price: price not public (not stated (sales meeting only)) | AI interface: not stated | Status: operating
 Says it covers: court records, restaurant inspections, DOT traffic, public-health alerts, civic notices, transit data; places: no places or agencies named; users select sources; period: not stated
 Gives: pointer | Link: https://www.unitedrobots.ai/datadesk-v1
 
 ### DataTalk
-Kind: service | Price: price not public (not stated) | AI interface: not stated | Status: operating
+Kind: service | Price: free (free (no login)) | AI interface: not stated | Status: operating
 Says it covers: federal campaign finance (FEC bulk data) answered through a chat agent; places: federal (FEC); no places listed; period: not stated
 Gives: content | Link: https://www.datatalk.genie.stanford.edu/
 
@@ -2283,17 +2278,17 @@ Says it covers: state campaign finance and lobbying data; places: California Sec
 Gives: content | Link: https://github.com/palewire/django-calaccess-raw-data
 
 ### Docket Alarm
-Kind: service | Price: price not public (not stated (free trial offered)) | AI interface: not stated | Status: operating
+Kind: service | Price: free tier plus paid (free tier (5 actions a week); paid from $39.99 a month plus usage fees) | AI interface: not stated | Status: operating
 Says it covers: court dockets and documents, litigation analytics, alerts; places: federal courts (PACER), appellate, SCOTUS, ITC, PTAB, TTAB, and state courts in 34 or 40 states (page gives both figures); states not named; period: not stated
 Gives: content | Link: https://vlex.com/docket-alarm
 
 ### DocumentCloud API and python-documentcloud
-Kind: service | Price: price not public (not stated) | AI interface: api | Status: operating
+Kind: service | Price: free (free (public search; verified newsrooms upload and publish)) | AI interface: api | Status: operating
 Says it covers: documents uploaded by users (PDFs, extracted text and images); places: not stated; period: not stated
 Gives: content | Link: https://github.com/MuckRock/python-documentcloud
 
 ### Engagic
-Kind: service | Price: price not public (not stated) | AI interface: both | Status: operating
+Kind: service | Price: free (free (Resident and Community tiers; heavy use by partnership)) | AI interface: both | Status: operating
 Says it covers: meeting agendas, packets, minutes, votes and legislative matters with AI summaries; places: 2,424 jurisdictions: 1,283 cities and towns, 107 counties, 946 school districts, 88 special districts and state bodies; period: not stated
 Gives: both | Link: https://github.com/Longissima/engagic
 
@@ -2308,7 +2303,7 @@ Says it covers: Federal Register articles, executive orders, public inspection d
 Gives: content | Link: https://github.com/rOpenGov/federalregister
 
 ### GDELT DOC 2.0 API
-Kind: service | Price: price not public (not stated) | AI interface: api | Status: operating
+Kind: service | Price: free (free) | AI interface: api | Status: operating
 Says it covers: news articles and news images; full text search; places: global news in 65 machine-translated languages; no city list; period: rolling window of the last 3 months; the 2017 launch post says search went back to January 2017 at the time
 Gives: pointer | Link: https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/
 
@@ -2333,7 +2328,7 @@ Says it covers: meeting agendas, packets, minutes, video, audio, WebVTT timestam
 Gives: content | Link: https://github.com/MansfieldTX-MattR/granicus-archiver
 
 ### Hamlet
-Kind: service | Price: free tier plus paid (free tier (public search free; paid business service from about $1,000/mo)) | AI interface: api | Status: operating
+Kind: service | Price: free tier plus paid (free tier (public meeting search; free API for verified journalists); team plans from about $1,000 a month) | AI interface: api | Status: operating
 Says it covers: local government meeting video, transcripts, remarks by officials and public speakers; places: 1,700+ cities and counties with searchable meetings (2,191 places with meetings on file); 91,000+ meetings; 5,500+ officials; period: not stated
 Gives: content | Link: https://www.myhamlet.com
 
@@ -2353,17 +2348,17 @@ Says it covers: US court decisions, citations, judges, EU legislation and case l
 Gives: content | Link: https://pypi.org/project/legal-court-mcp-server/
 
 ### LegiScan API
-Kind: service | Price: free tier plus paid (free tier (Public API free with registration, 10,000 queries a month; paid Flex, Pull and Push subscriptions with annual fees by number of states)) | AI interface: api | Status: operating
+Kind: service | Price: free tier plus paid (free tier (Public API, 10,000 queries a month); paid from $1,000 a year (Flex)) | AI interface: api | Status: operating
 Says it covers: state and federal legislation: bill details, status, sponsors, full bill texts and roll call records; weekly datasets of bill, vote and legislator data; places: all 50 states and Congress; period: not stated
 Gives: content | Link: https://legiscan.com/legiscan
 
 ### legiscan-mcp (sh-patterson)
-Kind: ai connector | Price: price not public (not stated) | AI interface: mcp | Status: operating
+Kind: ai connector | Price: free tier plus paid (free tier (free LegiScan Public API key, 10,000 queries a month); LegiScan Flex from $1,000 a year for more queries) | AI interface: mcp | Status: operating
 Says it covers: bills, full text, sponsors, roll-call votes, legislators, sessions; places: all 50 US states and Congress; period: not stated
 Gives: content | Link: https://glama.ai/mcp/servers/@sh-patterson/legiscan-mcp
 
 ### Lexis
-Kind: service | Price: paid (paid (free trial offered; no figure stated)) | AI interface: not stated | Status: operating
+Kind: service | Price: paid (paid (free trial; no public price)) | AI interface: not stated | Status: operating
 Says it covers: legal research: case law, practical guidance, litigation analytics, legal news; places: not stated; period: not stated
 Gives: content | Link: https://www.lexisnexis.com
 
@@ -2383,32 +2378,32 @@ Says it covers: federal campaign finance: candidates, committees, individual con
 Gives: content | Link: https://mcp.so/servers/mcp-openfec
 
 ### Media Cloud
-Kind: service | Price: price not public (not stated (API key by sign-up)) | AI interface: api | Status: operating
+Kind: service | Price: free tier plus paid (free tier (4,000 API requests a week); paid plans case by case, no public price) | AI interface: api | Status: operating
 Says it covers: online news stories; Wayback Machine title search; places: Online News Archive of 200 million+ stories; hundreds of sources and collections; no city list; period: not stated
 Gives: both | Link: https://www.mediacloud.org/documentation/search-api-guide
 
 ### MuckRock
-Kind: service | Price: price not public (not stated) | AI interface: api | Status: operating
+Kind: service | Price: free tier plus paid (free tier (browse public requests and released records); Professional plan $40 a month) | AI interface: api | Status: operating
 Says it covers: public records requests filed through the site and the pages agencies released (190,924 filed requests, 12,600,146 pages released); places: 29,931 agencies; period: not stated
 Gives: content | Link: https://www.muckrock.com/
 
 ### MuckRock API and agency database
-Kind: service | Price: price not public (not stated) | AI interface: not stated | Status: operating
+Kind: service | Price: free (free (some endpoints need no sign-in)) | AI interface: not stated | Status: operating
 Says it covers: public records requests (platform code); places: not stated; period: not stated
 Gives: not stated | Link: https://github.com/MuckRock/muckrock
 
 ### MuniMind MCP (munimind-mcp)
-Kind: ai connector | Price: free tier plus paid (free tier (first 5,000 credits free; then credit based)) | AI interface: mcp | Status: operating
+Kind: ai connector | Price: price not public (not stated (first 5,000 credits free)) | AI interface: mcp | Status: operating
 Says it covers: NYC civic datasets (housing violations, DOB, property, ownership, CPC/BSA/LPC cases); SQL queries; places: New York City only so far; says more cities are coming; period: not stated
 Gives: content | Link: https://pypi.org/project/munimind-mcp/
 
 ### MyTown MCP (mytown-mcp)
-Kind: ai connector | Price: price not public (not stated) | AI interface: mcp | Status: operating
+Kind: ai connector | Price: free (free (no key needed)) | AI interface: mcp | Status: operating
 Says it covers: local government meeting summaries, decisions, official source links, place context (demographics, finances, permits, officials); places: US and Canadian local governments; coverage described as uneven; period: not stated
 Gives: pointer | Link: https://pypi.org/project/mytown-mcp/
 
 ### NetFile Campaign API Sync Client (NetFile/campaign-api-client)
-Kind: open-source code | Price: price not public (not stated) | AI interface: api | Status: operating
+Kind: open-source code | Price: price not public (not stated (NetFile issues the access credentials)) | AI interface: api | Status: operating
 Says it covers: campaign filing, element and transaction sync feeds from the NetFile Campaign API; places: not stated; works with credentials issued by NetFile; period: not stated
 Gives: content | Link: https://github.com/NetFile/campaign-api-client
 
@@ -2418,12 +2413,12 @@ Says it covers: NetFile yearly campaign finance zip exports split into CSV per f
 Gives: content | Link: https://github.com/daguar/netfile-etl
 
 ### NewsCatcher News API
-Kind: service | Price: paid (paid) | AI interface: both | Status: operating
+Kind: service | Price: free tier plus paid (free tier (10,000 credits every 30 days); paid from $25) | AI interface: both | Status: operating
 Says it covers: news articles, grouped into stories; event and company research tables; places: news in every language; no list of outlets or places; period: last 30 days ranked, 12 months by boolean query, back to 2019 on Enterprise plans
 Gives: content | Link: https://www.newscatcherapi.com/
 
 ### OCCRP Aleph
-Kind: service | Price: price not public (not stated) | AI interface: api | Status: operating
+Kind: service | Price: free (free (public instance)) | AI interface: api | Status: operating
 Says it covers: documents, leaks and datasets on people and companies, with name matching and network diagrams; places: not stated (says it compares names against hundreds of datasets, none listed); period: not stated
 Gives: content | Link: https://aleph.occrp.org/
 
@@ -2433,12 +2428,12 @@ Says it covers: campaign finance data (NetFile exports plus hand-curated CSV) tu
 Gives: content | Link: https://github.com/caciviclab/disclosure-backend-static
 
 ### Open States / Plural (openstates-scrapers, API v3, bulk data)
-Kind: service | Price: price not public (not stated) | AI interface: api | Status: operating
+Kind: service | Price: free (free (free API key; bulk data)) | AI interface: api | Status: operating
 Says it covers: state legislative information: bills, votes, legislators, committees, events; places: state legislatures; period: not stated
 Gives: content | Link: https://github.com/openstates/openstates-scrapers
 
 ### OpenCityRecord MCP
-Kind: ai connector | Price: free tier plus paid (free tier (free: 1 city, 50 credits a month; paid $9 to $499 a month)) | AI interface: both | Status: operating
+Kind: ai connector | Price: free tier plus paid (free tier (one city); paid from $9 a month) | AI interface: both | Status: operating
 Says it covers: meeting transcripts, roll-call votes, agendas, minutes, staff reports, packets, ordinances, resolutions, officials, development applications; places: 2,684 cities and counties in 50 states (296 cities in California); city councils, planning commissions, county boards and other public bodies; period: not stated (says updated within hours of a meeting being published)
 Gives: content | Link: https://opencityrecord.org/mcp
 
@@ -2448,12 +2443,12 @@ Says it covers: open data portal datasets (Socrata), Legistar meetings and votes
 Gives: both | Link: https://github.com/jdzhrch/Open-Civic-Query
 
 ### OpenCorporates
-Kind: service | Price: paid (paid) | AI interface: api | Status: operating
+Kind: service | Price: free tier plus paid (free tier (free for personal and public-benefit use); commercial use is paid, API from £225 a month) | AI interface: api | Status: operating
 Says it covers: company records (registry data on companies and officers); places: 140+ jurisdictions, with every US state listed including California, from official registries; period: not stated
 Gives: content | Link: https://opencorporates.com
 
 ### OpenCorporates API
-Kind: service | Price: paid (paid (API plans from GBP 2,250/year; free at-scale access offered to public-benefit projects)) | AI interface: api | Status: operating
+Kind: service | Price: paid (paid from £225 a month or £2,250 a year (free access for public-benefit projects on request)) | AI interface: api | Status: operating
 Says it covers: company registration data, officers, filings, other company data; places: company registers by jurisdiction; period: not stated
 Gives: content | Link: https://api.opencorporates.com/documentation/Home
 
@@ -2463,17 +2458,17 @@ Says it covers: datasets on Socrata-powered open data portals; places: any Socra
 Gives: content | Link: https://github.com/srobbin/opengov-mcp-server
 
 ### OpenSanctions
-Kind: service | Price: free tier plus paid (free tier) | AI interface: api | Status: operating
+Kind: service | Price: free tier plus paid (free tier (bulk data free for non-commercial use; free API keys for journalists); API credits from €50) | AI interface: api | Status: operating
 Says it covers: sanctions lists, politically exposed people, company and people records; places: not stated; period: not stated
 Gives: content | Link: https://api.opensanctions.org/
 
 ### openstates-mcp-server (cyanheads)
-Kind: ai connector | Price: price not public (not stated) | AI interface: mcp | Status: operating
+Kind: ai connector | Price: free (free (needs a free Open States API key)) | AI interface: mcp | Status: operating
 Says it covers: state bills, legislators, committees, hearings and floor sessions; places: all 50 states, DC and 5 US territories (56 jurisdictions); committees and events marked experimental; period: not stated
 Gives: content | Link: https://glama.ai/mcp/servers/cyanheads/openstates-mcp-server
 
 ### OpenStates.org
-Kind: service | Price: free tier plus paid (free tier) | AI interface: api | Status: operating
+Kind: service | Price: free (free (free API key)) | AI interface: api | Status: operating
 Says it covers: state legislative bills, legislators, committees, events, votes; places: state legislatures across the United States, DC, Puerto Rico; limited support for some municipal governments; period: not stated
 Gives: content | Link: https://openstates.org/
 
@@ -2483,22 +2478,22 @@ Says it covers: scrapers for local government agendas and minutes (civic-scraper
 Gives: content | Link: https://github.com/biglocalnews
 
 ### PacerMonitor
-Kind: service | Price: free tier plus paid (free tier (free search and trial; paid plans)) | AI interface: api | Status: operating
+Kind: service | Price: free tier plus paid (free tier (free account with basic search); paid from $49 a month) | AI interface: api | Status: operating
 Says it covers: federal court dockets and filings; alerts; case tracking; places: all federal courts; the free search currently covers district civil cases and Chapter 11 bankruptcy; API says all 200+ federal courts; period: not stated
 Gives: both | Link: https://www.pacermonitor.com/features
 
 ### Perigon
-Kind: service | Price: paid (paid from $25 per month; 1,000 free credits on sign-up) | AI interface: both | Status: operating
+Kind: service | Price: paid (paid from $25 a month (1,000 free credits on sign-up)) | AI interface: both | Status: operating
 Says it covers: news articles and stories, social posts, entities (people, companies, journalists, sources); places: 240,000+ global sources including local and specialist; no list of bodies; period: 6 months (Individual plan), 3 years (Launch), 10+ years (Growth)
 Gives: content | Link: https://www.perigon.io/
 
 ### Plural Policy
-Kind: service | Price: free tier plus paid (free tier (free account offered; paid plans on a separate pricing page)) | AI interface: not stated | Status: operating
+Kind: service | Price: paid (paid from $59 a month) | AI interface: not stated | Status: operating
 Says it covers: state bills, amendments, committee activity, floor sessions, state regulatory monitoring, stakeholder management; places: all U.S. states, Washington DC and Puerto Rico; period: not stated
 Gives: both | Link: https://pluralpolicy.com/solutions/state-legislative-tracking/
 
 ### Police Data Accessibility Project, Data Sources database and API
-Kind: service | Price: price not public (not stated) | AI interface: api | Status: operating
+Kind: service | Price: free (free (free account for API access)) | AI interface: api | Status: operating
 Says it covers: index of police data sources, law enforcement agencies, locations, record types, community data requests; places: locations by state, county and locality; period: not stated
 Gives: pointer | Link: https://github.com/Police-Data-Accessibility-Project/data-sources-app
 
@@ -2508,7 +2503,7 @@ Says it covers: US campaign contributions, PAC spending, lobbying records, congr
 Gives: content | Link: https://pypi.org/project/political-finance-mcp-server/
 
 ### ProPublica MCP Server
-Kind: ai connector | Price: price not public (not stated) | AI interface: mcp | Status: operating
+Kind: ai connector | Price: free (free) | AI interface: mcp | Status: operating
 Says it covers: nonprofit organization profiles and Form 990 filings and financial data; places: ProPublica Nonprofit Explorer (US nonprofits); period: not stated
 Gives: content | Link: https://github.com/asachs01/propublica-mcp
 
@@ -2523,17 +2518,17 @@ Says it covers: Legistar municipal data (bills, events, people); places: Legista
 Gives: content | Link: https://github.com/opencivicdata/python-legistar-scraper
 
 ### Quorum Local Government
-Kind: service | Price: paid (paid (no figure stated; demo and sales contact)) | AI interface: not stated | Status: operating
+Kind: service | Price: paid (paid (no public price; request pricing)) | AI interface: not stated | Status: operating
 Says it covers: local agendas, minutes, meeting transcripts, AI analysis and alerts; local and school board officials contacts; places: over 12,500 sources; all counties and cities with 3,000 or more people; 3,000 school boards; period: not stated
 Gives: both | Link: https://www.quorum.us/products/local-government/
 
 ### RECAP browser extension and RECAP Archive
-Kind: service | Price: free tier plus paid (free tier) | AI interface: api | Status: operating
+Kind: service | Price: free (free (PACER’s own fees apply to documents not yet in the archive)) | AI interface: api | Status: operating
 Says it covers: federal court dockets and filings from PACER, Supreme Court dockets, docket and search alerts; places: federal courts via PACER; Supreme Court of the United States; period: Supreme Court filings from 2000; PACER archive coverage otherwise not stated
 Gives: both | Link: https://free.law/recap
 
 ### Regrid Parcel API
-Kind: service | Price: free tier plus paid (free tier) | AI interface: both | Status: operating
+Kind: service | Price: paid (paid (30-day free sandbox; no public price)) | AI interface: both | Status: operating
 Says it covers: parcel boundaries, ownership, addresses, zoning, building footprints; places: 100% of U.S. parcel data (160M+ parcel records), plus Canada and Europe; county coverage table on the coverage page; period: not stated
 Gives: content | Link: https://regrid.com/api
 
@@ -2543,9 +2538,14 @@ Says it covers: federal campaign finance: candidates, committee finances, donors
 Gives: content | Link: https://glama.ai/mcp/servers/reichaves/fec-mcp-server
 
 ### Scoutpost
-Kind: ai connector | Price: free tier plus paid (free tier ($0, 100 credits a month; Civic Scout needs Pro at $10 a month)) | AI interface: both | Status: operating
+Kind: ai connector | Price: free tier plus paid (free tier (100 credits a month); paid from $10 a month (Pro; Civic Scout needs Pro)) | AI interface: both | Status: operating
 Says it covers: scheduled monitoring of web pages, news by beat, social accounts, council agendas, minutes and PDFs (Civic Scout), and vessel or aircraft fleets; places: any public page; councils and civic sources with no list of bodies; Beat Scout can be scoped by topic or geography; period: not stated (monitors going forward from set-up)
 Gives: both | Link: https://scoutpost.ai
+
+### Scoutpost OS (formerly coJournalist V2)
+Kind: open-source code | Price: paid (paid (code free under AGPL-3.0; self-hosting needs a pay-per-use OpenRouter key)) | AI interface: both | Status: operating
+Says it covers: web pages, social accounts, local news, council agendas, minutes and PDFs (Page, Beat, Social and Civic Scouts); places: no places or bodies named; period: not stated
+Gives: not stated | Link: https://github.com/buriedsignals/scoutpost-os
 
 ### scrapers-us-municipal (archived San Francisco scraper)
 Kind: open-source code | Price: free (free) | AI interface: none | Status: operating
@@ -2553,12 +2553,12 @@ Says it covers: municipal legislative scrapers (pupa jurisdictions); places: top
 Gives: content | Link: https://github.com/opencivicdata/scrapers-us-municipal
 
 ### sec-api (Python package)
-Kind: service | Price: price not public (not stated) | AI interface: api | Status: operating
+Kind: service | Price: paid (paid from $49 a month (first 100 calls free)) | AI interface: api | Status: operating
 Says it covers: SEC EDGAR filings (all 500+ form types), insider trades, 13F, XBRL; places: 20M+ EDGAR filings, 1.1M+ SEC filer entities; period: not stated
 Gives: content | Link: https://github.com/janlukasschroeder/sec-api-python
 
 ### SEC-API.io MCP Server
-Kind: ai connector | Price: price not public (not stated) | AI interface: mcp | Status: operating
+Kind: ai connector | Price: paid (paid from $49 a month (first 100 calls free)) | AI interface: mcp | Status: operating
 Says it covers: SEC EDGAR filings: full-text search, financials, insider trades, 13F, 8-K, executive pay, Form ADV, enforcement; places: SEC EDGAR (about 20 million filings); period: filings 1993 to present; full-text search from 2001
 Gives: content | Link: https://sec-api.io/docs/mcp-server
 
@@ -2568,12 +2568,12 @@ Says it covers: SEC EDGAR company filings and XBRL financial data; places: SEC E
 Gives: content | Link: https://pypi.org/project/sec-edgar-mcp/
 
 ### SeeGov
-Kind: service | Price: free tier plus paid (free tier) | AI interface: not stated | Status: operating
+Kind: service | Price: free tier plus paid (free tier (Hyperlocal plan: up to 3 bodies, 3 months of history); paid from $49 a month) | AI interface: not stated | Status: operating
 Says it covers: transcripts, moment-by-moment summaries and video highlights of local government meetings; places: local elected bodies that have meeting video, listed by state (California is in the state list); period: not stated
 Gives: content | Link: https://seegov.org
 
 ### SF Quorum
-Kind: open-source code | Price: price not public (not stated) | AI interface: not stated | Status: operating
+Kind: open-source code | Price: free (free (optional summaries need an OpenAI key)) | AI interface: not stated | Status: operating
 Says it covers: San Francisco Board of Supervisors legislation, sponsors, action history and per-supervisor roll-call votes; places: San Francisco Board of Supervisors and its committees, read from sfgov.legistar.com; period: not stated
 Gives: content | Link: https://github.com/mmoncada1/sf-quorum
 
@@ -2588,7 +2588,7 @@ Says it covers: federal campaign finance: candidates, committee finances, itemiz
 Gives: content | Link: https://glama.ai/mcp/servers/sh-patterson/fec-mcp-server
 
 ### Shovels Permits API
-Kind: service | Price: free tier plus paid (free tier) | AI interface: both | Status: operating
+Kind: service | Price: free tier plus paid (free tier (500 credits a month, one year of history, 10 results per query); paid from $599 a month) | AI interface: both | Status: operating
 Says it covers: building permits, contractors, land-use decisions, properties; places: 3,600+ jurisdictions covered (210M+ permits); docs mention 20k+ U.S. jurisdictions in a permit availability guide; period: not stated
 Gives: content | Link: https://www.shovels.ai/
 
@@ -2608,22 +2608,22 @@ Says it covers: public records on people and organizations, standardized as tran
 Gives: content | Link: https://publicaccountability.org/
 
 ### TownBrief
-Kind: ai connector | Price: free tier plus paid (paid: free discovery tools; content $8/month or $80/year plus $0.02 per content call) | AI interface: both | Status: operating
+Kind: ai connector | Price: free tier plus paid (free tier (25 tool calls; 5 questions a month); paid $0.001 per call, $29 a month minimum) | AI interface: both | Status: operating
 Says it covers: municipal board meeting articles and transcripts, bylaws, news roundups, event calendars, town archives; places: 351 Massachusetts towns and cities, 14 counties; period: 10+ years of historical archives; town archive documents 1985 to present
 Gives: both | Link: https://glama.ai/mcp/servers/j6vnax5yak
 
 ### Trump's Truth archive
-Kind: service | Price: price not public (not stated) | AI interface: not stated | Status: operating
+Kind: service | Price: free (free (open site)) | AI interface: not stated | Status: operating
 Says it covers: archive of Donald Trump’s Truth Social posts, with video transcripts and image descriptions; places: one account (Donald Trump on Truth Social); period: not stated
 Gives: content | Link: https://trumpstruth.org
 
 ### UCLA Law COVID Behind Bars scrapers
-Kind: open-source code | Price: free (free) | AI interface: none | Status: operating
+Kind: open-source code | Price: price not public (not stated (needs Extractable and Perma.cc API keys)) | AI interface: none | Status: operating
 Says it covers: COVID-19 counts for carceral facilities, scraped from state prison, federal prison and county jail websites; places: state DOC websites, the federal BOP website and county jail websites; includes an sf_county_jail scraper; period: not stated (project launched March 2020)
 Gives: content | Link: https://github.com/uclalawcovid19behindbars/covid19_behind_bars_scrapers
 
 ### UniCourt
-Kind: service | Price: price not public (not stated) | AI interface: api | Status: operating
+Kind: service | Price: paid (paid from $59 a month; API on an Enterprise plan, price on request) | AI interface: api | Status: operating
 Says it covers: court dockets, documents, parties, attorneys, judges, litigation analytics; places: 5,000+ state and federal courts across 46 states; the state list is in a separate download; period: not stated
 Gives: content | Link: https://unicourt.com
 
@@ -2653,7 +2653,7 @@ Says it covers: WARN Act notices of plant closings and mass layoffs; places: sta
 Gives: content | Link: https://github.com/biglocalnews/warn-scraper
 
 ### Westlaw
-Kind: service | Price: price not public (not stated) | AI interface: not stated | Status: operating
+Kind: service | Price: paid (paid from $256.75 a month (Westlaw Advantage, firms of up to 10 attorneys)) | AI interface: not stated | Status: operating
 Says it covers: case law, legal research, AI legal research (CoCounsel); places: not stated; period: not stated
 Gives: content | Link: https://legal.thomsonreuters.com/en/westlaw
 

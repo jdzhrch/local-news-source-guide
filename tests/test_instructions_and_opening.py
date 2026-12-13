@@ -35,7 +35,7 @@ def test_instructions_have_no_placeholders_left():
     assert "Full lists:" not in INSTRUCTIONS
 
 
-def test_footer_has_the_fixed_note_then_the_three_line_block(make_client):
+def test_footer_has_the_fixed_note_then_the_four_line_block(make_client):
     client = make_client()
     footers = set()
     for path in ("/", "/start", "/start/opencivicquery"):
@@ -43,8 +43,9 @@ def test_footer_has_the_fixed_note_then_the_three_line_block(make_client):
         footer = html.unescape(page.split("<footer", 1)[1].split("</footer>", 1)[0])
         assert footer.count("<p") == 1
         assert FOOTER in footer
-        assert footer.count("<li") == 3
+        assert footer.count("<li") == 4
         assert 'https://github.com/jdzhrch/local-news-source-data"' in footer
+        assert 'https://github.com/jdzhrch/local-news-source-guide"' in footer
         assert 'https://github.com/jdzhrch/local-news-source-data/issues"' in footer
         assert "This site does not store it." in footer
         assert "every story, source and tool in this guide is in" in footer

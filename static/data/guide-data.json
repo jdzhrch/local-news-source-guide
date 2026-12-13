@@ -7624,7 +7624,7 @@
    "tool_limits": [
     {
      "tool": "OpenCivicQuery",
-     "excludes": "bill text and the text of California’s codes"
+     "excludes": "the text of California’s codes"
     }
    ]
   },
@@ -7724,7 +7724,8 @@
    ],
    "tools_class": [
     "LegiScan API",
-    "legiscan-mcp (sh-patterson)"
+    "legiscan-mcp (sh-patterson)",
+    "OpenCivicQuery"
    ],
    "how_to_get": "Find it online at https://www.congress.gov/, also available through an official API (https://api.congress.gov/); GovInfo (GPO) bills and Congressional Record API/bulk (https://api.govinfo.gov/docs/), a free outside service, says it offers these records.",
    "tool_limits": [
@@ -12917,8 +12918,8 @@
   {
    "name": "OpenCivicQuery",
    "kind": "ai connector",
-   "record_types": "open data portal datasets (Socrata), Legistar meetings and votes and legislation, SF.gov news and meeting pages, SF public records requests (NextRequest) and MuckRock requests, SFGovTV videos and captions, Budget and Legislative Analyst reports, SF election results, SFUSD board agendas, California bills, federal court opinions, federal awards, SEC filings, nonprofit 990s, NYC contracts, Census data and geocoder",
-   "places": "every Socrata portal (cities, counties, states, federal agencies); source packs for San Francisco, New York City and Cook County; any Legistar client; SF.gov, SFGovTV, SF elections, SFUSD board; California Legislature; federal sources",
+   "record_types": "open data portal datasets (Socrata), Legistar meetings and votes and legislation, SF.gov news and meeting pages, SF public records requests (NextRequest) and MuckRock requests, SFGovTV videos and captions, Budget and Legislative Analyst reports, SF election results, SFUSD board agendas, state bills of the 50 states, DC and Puerto Rico (Open States), Congress bills and votes, bill text (LegiScan), federal court opinions, federal awards, SEC filings, nonprofit 990s, NYC contracts, Census data and geocoder",
+   "places": "every Socrata portal (cities, counties, states, federal agencies); source packs for San Francisco, New York City and Cook County; any Legistar client; SF.gov, SFGovTV, SF elections, SFUSD board; every state legislature, DC and Puerto Rico; Congress; federal sources",
    "period": "federal court opinions generally from 2004; otherwise not stated",
    "gives": "both",
    "price": "free",

@@ -1204,7 +1204,7 @@ Kind: system | Level: state | Used by 7 stories: 1, 19, 105, 156, 207, 353, 418
 Where to get it: Find it online at https://leginfo.legislature.ca.gov/faces/home.xhtml, also available through an official bulk download (https://downloads.leginfo.legislature.ca.gov/); Open States API (bills, votes; free key) (https://docs.openstates.org/api-v3/), a free outside service, says it offers these records.
 Tools that name this source: OpenCivicQuery
 Tools that say they cover this kind of source: BillTrack50; LegiScan API; legiscan-mcp (sh-patterson); Open States / Plural (openstates-scrapers, API v3, bulk data); openstates-mcp-server (cyanheads); OpenStates.org; Plural Policy
-Stated limits: OpenCivicQuery: bill text and the text of California’s codes
+Stated limits: OpenCivicQuery: the text of California’s codes
 
 ### San Francisco Board of Supervisors meetings
 Kind: meetings | Level: city | Used by 7 stories: 76, 134, 190, 221, 277, 321, 418
@@ -1222,7 +1222,7 @@ Tools that say they cover this kind of source: python-legistar-scraper (PyPI: sc
 Kind: system | Level: federal | Used by 5 stories: 88, 121, 126, 219, 324
 Where to get it: Find it online at https://www.congress.gov/, also available through an official API (https://api.congress.gov/); GovInfo (GPO) bills and Congressional Record API/bulk (https://api.govinfo.gov/docs/), a free outside service, says it offers these records.
 Tools that name this source: BillTrack50; congress (R package); congressgov-mcp-server (cyanheads); CongressMCP; US Government Open Data MCP (lzinga)
-Tools that say they cover this kind of source: LegiScan API; legiscan-mcp (sh-patterson)
+Tools that say they cover this kind of source: LegiScan API; legiscan-mcp (sh-patterson); OpenCivicQuery
 Stated limits: congressgov-mcp-server (cyanheads): House roll call votes before 2017 and Senate roll call votes before 1989; US Government Open Data MCP (lzinga): amendment text before the 117th Congress; US Government Open Data MCP (lzinga): House roll call votes before 1990; US Government Open Data MCP (lzinga): Senate roll call votes before 1989
 
 ### Office of the Mayor of San Francisco press office
@@ -2444,7 +2444,7 @@ Gives: content | Link: https://opencityrecord.org/mcp
 
 ### OpenCivicQuery
 Kind: ai connector | Price: free (free) | AI interface: mcp | Status: operating
-Says it covers: open data portal datasets (Socrata), Legistar meetings and votes and legislation, SF.gov news and meeting pages, SF public records requests (NextRequest) and MuckRock requests, SFGovTV videos and captions, Budget and Legislative Analyst reports, SF election results, SFUSD board agendas, California bills, federal court opinions, federal awards, SEC filings, nonprofit 990s, NYC contracts, Census data and geocoder; places: every Socrata portal (cities, counties, states, federal agencies); source packs for San Francisco, New York City and Cook County; any Legistar client; SF.gov, SFGovTV, SF elections, SFUSD board; California Legislature; federal sources; period: federal court opinions generally from 2004; otherwise not stated
+Says it covers: open data portal datasets (Socrata), Legistar meetings and votes and legislation, SF.gov news and meeting pages, SF public records requests (NextRequest) and MuckRock requests, SFGovTV videos and captions, Budget and Legislative Analyst reports, SF election results, SFUSD board agendas, state bills of the 50 states, DC and Puerto Rico (Open States), Congress bills and votes, bill text (LegiScan), federal court opinions, federal awards, SEC filings, nonprofit 990s, NYC contracts, Census data and geocoder; places: every Socrata portal (cities, counties, states, federal agencies); source packs for San Francisco, New York City and Cook County; any Legistar client; SF.gov, SFGovTV, SF elections, SFUSD board; every state legislature, DC and Puerto Rico; Congress; federal sources; period: federal court opinions generally from 2004; otherwise not stated
 Gives: both | Link: https://github.com/jdzhrch/Open-Civic-Query
 
 ### OpenCorporates

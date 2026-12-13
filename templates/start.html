@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to start using a tool · {{SITE_NAME}}</title>
+<meta name="description" content="How to start using a tool from the guide: AI connectors, services and open-source code.">
+<link rel="preload" href="/static/fonts/SchibstedGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/style.css?v={{ASSET_VERSION}}">
+</head>
+<body>
+<header class="wrap masthead">
+  <p class="site-name"><a href="/" class="tab home">{{SITE_NAME}}</a></p>
+  <nav class="tabs" aria-label="Sections">
+    <a href="/#stories" class="tab">Stories</a>
+    <a href="/#tools" class="tab">Tools</a>
+    <a href="/start" class="tab" aria-current="page">How to start</a>
+  </nav>
+</header>
+
+<main class="wrap start">
+  <h1 class="page-title">How to start using a tool</h1>
+  <p class="intro">The Tools list has {{TOOLS_ALL}} tools of three types. Find your tool in the <a href="/#tools">Tools list</a> and look at its Type. Then read the part of this page for that type.</p>
+
+  <table class="start-types">
+    <thead>
+      <tr><th scope="col">Type</th><th scope="col">What it is</th><th scope="col">Do you need to code?</th><th scope="col">What you need</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row" data-label="Type"><a href="#ai-connector">AI connector</a></th>
+        <td data-label="What it is">An add-on that lets an AI assistant, such as Claude, look up records for you.</td>
+        <td data-label="Do you need to code?">No</td>
+        <td data-label="What you need">An account with an AI assistant</td>
+      </tr>
+      <tr>
+        <th scope="row" data-label="Type"><a href="#service">Service</a></th>
+        <td data-label="What it is">A website, run by a company, a nonprofit or a government office. Some also give their records as rows of data.</td>
+        <td data-label="Do you need to code?">No for the website. Rows of data sometimes take code.</td>
+        <td data-label="What you need">A web browser. Some services ask for an account or a subscription.</td>
+      </tr>
+      <tr>
+        <th scope="row" data-label="Type"><a href="#open-source-code">Open-source code</a></th>
+        <td data-label="What it is">A free program you install and run on your own computer.</td>
+        <td data-label="Do you need to code?">A little. You paste commands and press Enter.</td>
+        <td data-label="What you need">A computer where you can install programs</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <section id="ai-connector" class="part" aria-labelledby="ai-connector-title">
+    <h2 id="ai-connector-title">AI connector</h2>
+    <p>A connector lets an AI assistant, such as Claude, look up records for you. You ask in plain words, and the assistant uses the connector to find the records.</p>
+    <p class="before-title">Before you start:</p>
+    <ul class="before">
+      <li><span class="need-label">Code:</span> <span>none.</span></li>
+      <li><span class="need-label">Account:</span> <span>an account with an AI assistant. Some connectors also ask you to sign in to the service behind them.</span></li>
+      <li><span class="need-label">Install:</span> <span>nothing, for a connector that runs on the web. A connector that runs on your own computer has its own install steps on the tool’s page.</span></li>
+    </ul>
+
+    <h3>Steps for any connector that runs on the web</h3>
+    <ol class="steps">
+      <li>Open the tool’s page from the <a href="/#tools">Tools list</a> and find the connector’s address. It is a web address.</li>
+      <li>In your AI assistant, add a custom connector and paste that address.</li>
+      <li>Open a new chat and ask your question in plain words.</li>
+      <li>The first time the assistant uses the connector, it asks your permission. Allow it.</li>
+    </ol>
+
+    <div class="example">
+      <h4>Example: OpenCivicQuery in Claude</h4>
+      <p>OpenCivicQuery was built by the author of this guide. It is one of the {{TOOLS_CONNECTOR}} connectors in the list. These steps come from a real session on Dec. 12, 2026, in a new free Claude account. OpenCivicQuery needs no sign-in.</p>
+      <ol class="steps">
+        <li>In Claude’s left sidebar, click Plugins. At the top right, click Add, then Add custom connector.</li>
+        <li>Paste this address and click Continue:
+          <pre><code>https://opencivicquery-1040721507408.us-west1.run.app/mcp</code></pre>
+        </li>
+        <li>The name fills in as OpenCivicQuery, and the sign-in method shows No sign-in. Click Add.</li>
+        <li>Open a new chat and ask a question, for example:
+          <pre><code>Where does San Francisco's proposed ordinance on evictions due to nuisance (file 261104) stand at the Board of Supervisors, and who sponsored it?</code></pre>
+        </li>
+        <li>The first time Claude uses one of OpenCivicQuery’s tools, it asks you. Click Allow once or Always allow. The top of the answer then shows that Claude used OpenCivicQuery.</li>
+      </ol>
+      <p class="guide-link">See the whole session, with five questions and a screenshot of every step: <a href="/start/opencivicquery">One real session with OpenCivicQuery</a></p>
+      <p class="guide-link">Official guide: <a href="https://github.com/jdzhrch/Open-Civic-Query#install" target="_blank" rel="noopener noreferrer">OpenCivicQuery’s install instructions</a></p>
+    </div>
+  </section>
+
+  <section id="service" class="part" aria-labelledby="service-title">
+    <h2 id="service-title">Service</h2>
+    <p>A service is a website run by a company, a nonprofit or a government office. Every service in the list has a website you can search. {{TOOLS_SERVICE_API}} of the {{TOOLS_SERVICE}} services also offer an API, a way to get their records as rows of data.</p>
+    <p class="before-title">Before you start:</p>
+    <ul class="before">
+      <li><span class="need-label">Code:</span> <span>none for the website. Rows of data take code only when the service has no spreadsheet add-on and no connector.</span></li>
+      <li><span class="need-label">Account:</span> <span>some services ask for an account or a subscription. The Tools list shows each service’s price.</span></li>
+      <li><span class="need-label">Install:</span> <span>nothing for the website.</span></li>
+    </ul>
+
+    <h3>Way 1: use the website</h3>
+    <ol class="steps">
+      <li>Open the service’s link in the <a href="/#tools">Tools list</a>.</li>
+      <li>Find the search box. Type a place, a name or a topic.</li>
+      <li>Open a result. Look for a table, a download button or a link to the original record.</li>
+    </ol>
+
+    <div class="example">
+      <h4>Example: Census Reporter</h4>
+      <p>Census Reporter is a free website. It shows Census figures for any place in the United States, such as population, income and housing. You need no account, and you install nothing.</p>
+      <ol class="steps">
+        <li>Go to <a href="https://censusreporter.org/" target="_blank" rel="noopener noreferrer">censusreporter.org</a>.</li>
+        <li>Click the box that says “Start typing to pick a place...” and type a place name, such as San Francisco.</li>
+        <li>A list opens under the box. Pick your place. “San Francisco, CA” is the city, and “San Francisco County, CA” is the county.</li>
+        <li>You get a page for that place. The population is at the top. Below it are five sections: Demographics, Economics, Families, Housing and Social. Each one has figures and charts.</li>
+        <li>Under each chart, click “Show data”. A table opens with the numbers behind the chart. It also shows the same figures for the metro area, the state and the United States.</li>
+      </ol>
+      <p>Good to know: the figures come from the American Community Survey, a survey by the U.S. Census Bureau. They are estimates, and the table gives a margin of error next to each one. Census Reporter is an independent project and is not part of the Census Bureau.</p>
+      <p class="guide-link">Official guide: <a href="https://censusreporter.org/topics/getting-started/" target="_blank" rel="noopener noreferrer">Getting Started</a></p>
+    </div>
+
+    <h3>Way 2: get records as rows of data, through an API</h3>
+    <p>An API is a way for a program to ask a service for records and get them back as rows of data. The program can be a spreadsheet add-on, an AI connector or a short script. Only the script takes code.</p>
+    <p>Every API starts the same way. You sign up and get a key. A key is a long code that works like a password: it tells the service who is asking. Keep it private.</p>
+    <ol class="steps">
+      <li>In the <a href="/#tools">Tools list</a>, look at the column Works with AI assistants. “Through an API” or “API and MCP connector” means the service offers an API.</li>
+      <li>Sign up on the service’s website and get a key.</li>
+      <li>Look in the service’s own guide for a spreadsheet add-on or a connector. If it has one, use it, and you need no code. If it has neither, ask a colleague who codes, and send them the guide.</li>
+    </ol>
+
+    <div class="example">
+      <h4>Example: Shovels</h4>
+      <p>Shovels collects building permits from city and county offices, and records of contractors. It has an add-on for Google Sheets, so these steps need no code.</p>
+      <ol class="steps">
+        <li>Create a free Shovels account at <a href="https://app.shovels.ai/login?mode=register" target="_blank" rel="noopener noreferrer">app.shovels.ai</a>.</li>
+        <li>Open your account page, go to the “API key” tab and copy your key.</li>
+        <li>Install the Shovels add-on from the <a href="https://workspace.google.com/marketplace/app/shovels/946108628231" target="_blank" rel="noopener noreferrer">Google Workspace Marketplace</a>. It is free to install, and Google asks you to approve four permissions.</li>
+        <li>Open a Google Sheet. In the menu, choose Extensions, then Shovels, then “Set API key…”. Paste your key and click OK.</li>
+        <li>Click an empty cell and type a formula with a ZIP code. The official guide uses this one, for a ZIP code in Austin, Texas:
+          <pre><code>=SHOVELS_PERMITS_BY_GEO("78701")</code></pre>
+        </li>
+        <li>The cell says “Shovels: fetching…” for a moment. Then permits fill the sheet, one permit per row, under a header row.</li>
+      </ol>
+      <p>What it costs: the free plan gives 500 credits a month, one year of records and up to 10 results per query. One credit is one record.</p>
+      <p class="guide-link">Official guides: <a href="https://docs.shovels.ai/docs/shovels-sheets-quickstart" target="_blank" rel="noopener noreferrer">Shovels for Google Sheets</a>; <a href="https://docs.shovels.ai/docs/shovels-api-introduction" target="_blank" rel="noopener noreferrer">Introducing the Shovels API</a></p>
+    </div>
+  </section>
+
+  <section id="open-source-code" class="part" aria-labelledby="open-source-code-title">
+    <h2 id="open-source-code-title">Open-source code</h2>
+    <p>Open-source code is a free program that its authors published for anyone to use. You download it and run it on your own computer. Most of these tools run in a window where you type a command and press Enter. You copy each command from the tool’s instructions. The first time, sit with a colleague who works with data if you can.</p>
+    <p class="before-title">Before you start:</p>
+    <ul class="before">
+      <li><span class="need-label">Code:</span> <span>a little. You paste commands and press Enter.</span></li>
+      <li><span class="need-label">Account:</span> <span>none for the program. Some programs ask a government site for records, and that site gives out a free key.</span></li>
+      <li><span class="need-label">Install:</span> <span>the program, and often the language it is written in, such as R or Python.</span></li>
+    </ul>
+
+    <h3>Steps for any open-source tool</h3>
+    <ol class="steps">
+      <li>Open the tool’s link in the <a href="/#tools">Tools list</a>. Most go to a page on GitHub or a similar site. Find the README, the page of instructions.</li>
+      <li>Install what the README asks for first, such as R or Python.</li>
+      <li>Copy the install command from the README, paste it and press Enter.</li>
+      <li>If the README asks for a key, get one from the site it names.</li>
+      <li>Copy the README’s example, paste it and press Enter. You see records.</li>
+    </ol>
+
+    <div class="example">
+      <h4>Example: the congress package for R</h4>
+      <p>congress is an add-on for R, and R is a free program for working with data. congress asks Congress.gov for bills, members, committees, hearings and nominations, and gives each answer back as a table.</p>
+      <ol class="steps">
+        <li>Install R from <a href="https://www.r-project.org/" target="_blank" rel="noopener noreferrer">r-project.org</a> and open it. You see a window with a <code>&gt;</code> sign. You type after that sign.</li>
+        <li>Paste this line and press Enter. It installs congress, and you do it once.
+          <pre><code>install.packages('congress')</code></pre>
+        </li>
+        <li>Get a Congress.gov key at <a href="https://api.congress.gov/sign-up/" target="_blank" rel="noopener noreferrer">api.congress.gov/sign-up</a>. The form asks for your name and email.</li>
+        <li>Give R your key. Paste this line, put your own key between the quotes, and press Enter.
+          <pre><code>Sys.setenv(CONGRESS_KEY='yourkey')</code></pre>
+          <p>R forgets the key when you close it. The official guide shows how to save it.</p>
+        </li>
+        <li>Paste these two lines. Press Enter after each one.
+          <pre><code>library(congress)</code></pre>
+          <pre><code>cong_nomination(limit = 10)</code></pre>
+        </li>
+        <li>You get a table of the 10 most recent nominations. Its columns include description, organization and received_date. For bills, the command is <code>cong_bill()</code>. For members, it is <code>cong_member()</code>.</li>
+      </ol>
+      <p class="guide-link">Official guide: <a href="https://cran.r-project.org/web/packages/congress/readme/README.html" target="_blank" rel="noopener noreferrer">the package README</a></p>
+    </div>
+  </section>
+
+  <p class="closing">We ran the OpenCivicQuery session and the Census Reporter steps ourselves. The Shovels and congress steps come from each tool’s own pages, which we read on Dec. 13, 2026. We have not run those two.</p>
+</main>
+
+{{FOOTER}}
+</body>
+</html>

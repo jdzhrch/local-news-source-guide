@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{SITE_NAME}}</title>
+<meta name="description" content="Find the government sources that award-winning local stories used, and how a reporter can get each one. San Francisco comes first; more cities will follow.">
+<link rel="preload" href="/static/fonts/SchibstedGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/style.css?v={{ASSET_VERSION}}">
+<script src="/static/app.js?v={{ASSET_VERSION}}" defer></script>
+</head>
+<body data-max-chars="{{MAX_MESSAGE_CHARS}}">
+<header class="wrap masthead">
+  <h1 class="site-name"><a href="#ask" class="tab home">{{SITE_NAME}}</a></h1>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#stories" class="tab">Stories</a>
+    <a href="#tools" class="tab">Tools</a>
+    <a href="/start" class="tab">How to start</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section id="ask" class="panel" aria-labelledby="ask-title">
+    <div class="opening">
+      <h2 id="ask-title" class="headline">What are you covering?</h2>
+      <p class="intro">Tell me what you cover or what your story is about. I’ll show which government sources award-winning San Francisco stories used, and where to get each one.</p>
+      <p class="cities">San Francisco is the first city in the guide. More cities are coming.</p>
+    </div>
+    <form id="ask-form" class="ask" autocomplete="off">
+      <label for="question" class="visually-hidden">Your question</label>
+      <div class="ask-line">
+        <textarea id="question" name="question" rows="1" maxlength="{{MAX_MESSAGE_CHARS}}" placeholder="Your beat, your story, or the record you need"></textarea>
+        <button type="submit" id="send">Find sources</button>
+      </div>
+      <span id="counter" class="counter" aria-live="off"></span>
+    </form>
+    <div class="try">
+      <span class="try-label" id="try-label">Try</span>
+      <ul id="examples" class="examples" aria-labelledby="try-label">
+        <li><button type="button" class="example" data-question="I cover transportation in San Francisco. What sources did award-winning stories on my beat use?">Transportation</button></li>
+        <li><button type="button" class="example" data-question="I’m reporting on an ICE arrest in San Francisco. What records should I look for?">An ICE arrest</button></li>
+        <li><button type="button" class="example" data-question="Where do I find how the Board of Supervisors voted?">Board of Supervisors votes</button></li>
+        <li><button type="button" class="example" data-question="Which tools say they cover court records?">Tools for court records</button></li>
+      </ul>
+    </div>
+    <div id="result" class="result"></div>
+  </section>
+
+  <section id="stories" class="panel" aria-labelledby="stories-title" hidden>
+    <div class="panel-head">
+      <h2 id="stories-title">Stories and the sources they used</h2>
+      <label class="filter"><span>Search stories, outlets or sources</span>
+        <input type="search" id="story-search" placeholder="e.g. police, budget, eviction">
+      </label>
+    </div>
+    <p id="story-count" class="count"></p>
+    <div id="story-list" class="story-list"></div>
+  </section>
+
+  <section id="tools" class="panel" aria-labelledby="tools-title" hidden>
+    <div class="panel-head">
+      <h2 id="tools-title">Tools</h2>
+      <div class="filters">
+        <label class="filter"><span>Search</span>
+          <input type="search" id="tool-search" placeholder="e.g. meetings, courts, California">
+        </label>
+        <label class="filter"><span>Price</span>
+          <select id="tool-price">
+            <option value="">Any price</option>
+            <option value="free">Free</option>
+            <option value="free tier plus paid">Free tier plus paid</option>
+            <option value="paid">Paid</option>
+            <option value="price not public">Price not public</option>
+          </select>
+        </label>
+        <label class="filter"><span>Type</span>
+          <select id="tool-kind">
+            <option value="">Any type</option>
+            <option value="service">Service</option>
+            <option value="ai connector">AI connector</option>
+            <option value="open-source code">Open-source code</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <p class="start-note"><a href="/start">How to start using a tool</a></p>
+    <p id="tool-count" class="count"></p>
+    <table class="tools">
+      <thead>
+        <tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Price</th><th scope="col">What the tool says it covers</th><th scope="col">What it gives</th><th scope="col">Works with AI assistants</th></tr>
+      </thead>
+      <tbody id="tool-rows"></tbody>
+    </table>
+  </section>
+</main>
+
+<p class="wrap scope">So far: {{COUNT_STORIES}} award-winning San Francisco stories and the {{COUNT_ENTRY_POINTS}} places to get government records they used. The {{COUNT_TOOLS}} tools are not limited to San Francisco.</p>
+{{FOOTER}}
+</body>
+</html>

@@ -1,0 +1,296 @@
+{
+  "scope": {
+    "city": "Sample City",
+    "stories": 2,
+    "source_uses": 4,
+    "sources": 5,
+    "entry_points": 4,
+    "tools": 3,
+    "entry_points_by_kind": {
+      "system": 1,
+      "agency website": 1,
+      "press office": 1,
+      "unidentifiable": 1
+    },
+    "uses_by_kind": {
+      "system": 2,
+      "agency website": 1,
+      "press office": 1
+    },
+    "entry_points_by_level": {
+      "city": 3,
+      "state": 1
+    },
+    "tools_by_price_category": {
+      "free": 1,
+      "free tier plus paid": 1,
+      "price not public": 1
+    },
+    "tools_method": "Tool descriptions come from each tool’s own pages. Nothing about a tool was verified by using it."
+  },
+  "stories": [
+    {
+      "id": 1,
+      "outlet": "Sample Gazette",
+      "title": "Where the Budget Went",
+      "headline": "Where the budget went: a year of city spending",
+      "url": "https://news.example/budget",
+      "about_city": "yes",
+      "awards": [
+        {
+          "program": "Sample Press Awards",
+          "organizer": "Sample Press Club",
+          "year": "2025",
+          "category": "Business Story",
+          "division": "Small Newsroom",
+          "placement": "First Place"
+        },
+        {
+          "program": "Sample Data Awards",
+          "organizer": "Sample Data Awards",
+          "year": "",
+          "category": "Data Journalism",
+          "division": "",
+          "placement": "Honorable Mention"
+        }
+      ],
+      "categories": [
+        "Business Story",
+        "Data Journalism"
+      ],
+      "years": [
+        "2025"
+      ],
+      "note": "The Sample Gazette reports that city spending on consultants doubled in one year.",
+      "uses": [
+        {
+          "entry_point": "Sample City budget portal",
+          "needs": [
+            "How much the city spent on consultants each year"
+          ],
+          "sources": [
+            {
+              "source": "City spending dataset",
+              "holder": "Sample City Controller",
+              "kind": "dataset",
+              "obtained": "public online",
+              "official_url": "https://budget.example.gov/spending"
+            }
+          ]
+        },
+        {
+          "entry_point": "Sample City Controller press office",
+          "needs": [
+            "Why consultant spending rose"
+          ],
+          "sources": [
+            {
+              "source": "Statement from the controller's spokesperson",
+              "holder": "Sample City Controller",
+              "kind": "statement",
+              "obtained": "told to reporter",
+              "official_url": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "outlet": "Sample Radio",
+      "title": "New Bike Lanes Stall",
+      "headline": "New bike lanes stall",
+      "url": "https://radio.example/bikes",
+      "about_city": "partly",
+      "awards": [
+        {
+          "program": "Sample Press Awards",
+          "organizer": "Sample Press Club",
+          "year": "2024",
+          "category": "Transportation",
+          "division": "",
+          "placement": "Winner"
+        }
+      ],
+      "categories": [
+        "Transportation"
+      ],
+      "years": [
+        "2024",
+        "2025"
+      ],
+      "note": "Sample Radio reports that half of the promised bike lanes were not built.",
+      "uses": [
+        {
+          "entry_point": "Sample City budget portal",
+          "needs": [
+            "How much the bike lane program was given",
+            "How much of it was spent"
+          ],
+          "sources": [
+            {
+              "source": "Transportation budget table",
+              "holder": "Sample City Controller",
+              "kind": "dataset",
+              "obtained": "public online",
+              "official_url": "https://budget.example.gov/transport"
+            },
+            {
+              "source": "Spending by program",
+              "holder": "Sample City Controller",
+              "kind": "dataset",
+              "obtained": "not stated",
+              "official_url": ""
+            }
+          ]
+        },
+        {
+          "entry_point": "unidentifiable: Not stated in the story",
+          "needs": [
+            "How many miles of lanes were planned"
+          ],
+          "sources": [
+            {
+              "source": "Planning memo on bike lanes",
+              "holder": "Sample City Transportation Department",
+              "kind": "internal record",
+              "obtained": "not stated",
+              "official_url": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "entry_points": [
+    {
+      "name": "Sample City budget portal",
+      "kind": "system",
+      "level": "city",
+      "stories": [
+        1,
+        2
+      ],
+      "url": "https://budget.example.gov/",
+      "official_interface": "api",
+      "official_interface_url": "https://budget.example.gov/api",
+      "official_interface_current": "yes",
+      "free_service": "",
+      "free_service_url": "",
+      "paid_service": "",
+      "paid_service_url": "",
+      "tools_named": [
+        "Sample Tool One"
+      ],
+      "tools_class": [
+        "Sample Tool Two"
+      ],
+      "tool_limits": [
+        {
+          "tool": "Sample Tool Two",
+          "excludes": "records before 2019"
+        }
+      ],
+      "how_to_get": "Find it online at https://budget.example.gov/; also available through an official API (https://budget.example.gov/api)."
+    },
+    {
+      "name": "Sample City Controller press office",
+      "kind": "press office",
+      "level": "city",
+      "stories": [
+        1
+      ],
+      "url": "",
+      "official_interface": "",
+      "official_interface_url": "",
+      "official_interface_current": "",
+      "free_service": "",
+      "free_service_url": "",
+      "paid_service": "",
+      "paid_service_url": "",
+      "tools_named": [],
+      "tools_class": [],
+      "tool_limits": [],
+      "how_to_get": "Contact the press office of the Sample City Controller."
+    },
+    {
+      "name": "Sample State legislature website",
+      "kind": "agency website",
+      "level": "state",
+      "stories": [],
+      "url": "https://legislature.example.gov/",
+      "official_interface": "bulk",
+      "official_interface_url": "https://legislature.example.gov/bulk",
+      "official_interface_current": "no",
+      "free_service": "Sample Free Bills",
+      "free_service_url": "https://freebills.example/",
+      "paid_service": "Sample Paid Bills",
+      "paid_service_url": "https://paidbills.example/",
+      "tools_named": [],
+      "tools_class": [],
+      "tool_limits": [],
+      "how_to_get": "Find it online at https://legislature.example.gov/; the official bulk download at https://legislature.example.gov/bulk no longer carries new records, so use the web pages; also available through a free outside service, Sample Free Bills (https://freebills.example/), and a paid outside service, Sample Paid Bills (https://paidbills.example/)."
+    },
+    {
+      "name": "unidentifiable: Not stated in the story",
+      "kind": "unidentifiable",
+      "level": "city",
+      "stories": [
+        2
+      ],
+      "url": "",
+      "official_interface": "",
+      "official_interface_url": "",
+      "official_interface_current": "",
+      "free_service": "",
+      "free_service_url": "",
+      "paid_service": "",
+      "paid_service_url": "",
+      "tools_named": [],
+      "tools_class": [],
+      "tool_limits": [],
+      "how_to_get": "The story does not say where this information came from."
+    }
+  ],
+  "tools": [
+    {
+      "name": "Sample Tool One",
+      "kind": "open-source code",
+      "record_types": "city budgets and spending",
+      "places": "any city that publishes spending data",
+      "period": "not stated",
+      "gives": "content",
+      "price": "free (MIT license)",
+      "price_category": "free",
+      "ai_interface": "none",
+      "status": "operating",
+      "url": "https://github.com/example/tool-one"
+    },
+    {
+      "name": "Sample Tool Two",
+      "kind": "service",
+      "record_types": "public meeting documents and budgets",
+      "places": "US cities",
+      "period": "2019 onward",
+      "gives": "both",
+      "price": "free tier (paid plans from $10 a month)",
+      "price_category": "free tier plus paid",
+      "ai_interface": "both",
+      "status": "operating",
+      "url": "https://tooltwo.example/"
+    },
+    {
+      "name": "Sample Tool Three",
+      "kind": "ai connector",
+      "record_types": "court dockets",
+      "places": "not stated",
+      "period": "not stated",
+      "gives": "pointer",
+      "price": "not stated",
+      "price_category": "price not public",
+      "ai_interface": "mcp",
+      "status": "not reachable",
+      "url": ""
+    }
+  ]
+}

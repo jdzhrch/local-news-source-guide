@@ -1,0 +1,964 @@
+"use strict";
+
+// Everything on the page is built with DOM methods and textContent, never
+// innerHTML, so the model's sentence and the data cannot inject markup.
+// Every link on the page comes from the page's own data file, except the
+// fixed link to the How to start page.
+
+const MAX_CHARS = Number(document.body.dataset.maxChars) || 2000;
+
+const MESSAGES = {
+  refusal: "The guide could not answer that question. Try asking in a different way, about a beat, a topic or a kind of record.",
+  network: "The guide could not be reached. Check your connection and try again.",
+  interrupted: "The guide stopped before it found a match. Please try again.",
+  data: "The guide’s data could not be loaded. Please reload the page.",
+  too_broad: "Almost every story in the guide fits that. Tell me your beat, a story you are working on, or the record you need.",
+  downgraded: "Nothing in this guide matched that. Try another wording, or tell me the record your story turns on.",
+  nothing: "No story or source in the guide fits that. Try another wording, or tell me the record your story turns on.",
+  off_task: "The guide cannot help with that. Ask about a beat, a story or a kind of record.",
+};
+
+// A label from a fixed table, or undefined. Only the table's own keys count,
+// so a value named like a built-in property ("constructor") finds nothing.
+function lookup(table, key) {
+  return typeof key === "string" && Object.hasOwn(table, key) ? table[key] : undefined;
+}
+
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs || {})) {
+    if (value === null || value === undefined || value === false) continue;
+    if (key === "class") node.className = value;
+    else node.setAttribute(key, value === true ? "" : value);
+  }
+  for (const child of children.flat(Infinity)) {
+    if (child === null || child === undefined || child === false) continue;
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+
+function safeLink(url, text) {
+  try {
+    const parsed = new URL(url, window.location.href);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return el("a", { href: parsed.href, target: "_blank", rel: "noopener noreferrer" }, text || url);
+    }
+  } catch (_) { /* fall through */ }
+  return document.createTextNode(text || url);
+}
+
+// A long address as short readable text: host and path, cut near 40 characters.
+function shortUrl(url) {
+  try {
+    const parsed = new URL(url);
+    const text = (parsed.host.replace(/^www\./, "") + parsed.pathname).replace(/\/$/, "");
+    return text.length > 40 ? `${text.slice(0, 39)}…` : text;
+  } catch (_) {
+    return url;
+  }
+}
+
+// Text from the data file with its web addresses turned into short links.
+const URL_IN_TEXT = /https?:\/\/[^\s<>()]+[^\s<>().,;:!?'"]/g;
+
+function linkify(text) {
+  const out = [];
+  let last = 0;
+  for (const m of text.matchAll(URL_IN_TEXT)) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    out.push(safeLink(m[0], shortUrl(m[0])));
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+
+// ---- Tabs ----------------------------------------------------------------
+
+function showTab(id) {
+  const target = ["ask", "stories", "tools"].includes(id) ? id : "ask";
+  for (const panel of document.querySelectorAll(".panel")) panel.hidden = panel.id !== target;
+  for (const tab of document.querySelectorAll(".tab")) {
+    if (tab.getAttribute("href") === `#${target}`) tab.setAttribute("aria-current", "page");
+    else tab.removeAttribute("aria-current");
+  }
+}
+
+window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
+
+// ---- The result card -----------------------------------------------------
+// The model only says where a question lands: stories, entry points or a
+// tool, plus one reading sentence. Everything else on the card comes from the
+// page's own data file, computed here.
+
+// How many rows a long list shows before its "Show all" button.
+const SHOWN_ROWS = 5;
+const SHOWN_TOOLS = 2;
+
+const TOOL_KIND_SHORT = { service: "service", "ai connector": "AI connector", "open-source code": "open-source code" };
+const PRICE_ORDER = ["free", "free tier plus paid", "paid", "price not public"];
+
+const guide = {
+  data: null, // { stories: Map, points: Map, tools: Map } once loaded
+  busy: false,
+  input: null,
+  send: null,
+  result: null,
+};
+
+function indexData(data) {
+  return {
+    stories: new Map(objects(data.stories).map((s) => [s.id, s])),
+    points: new Map(objects(data.entry_points).map((p) => [str(p.name), p])),
+    tools: new Map(objects(data.tools).map((t) => [str(t.name), t])),
+  };
+}
+
+// No programming first (services and AI connectors), then by price, then by name.
+function toolRank(tool) {
+  const code = tool && tool.kind === "open-source code" ? 1 : 0;
+  const price = PRICE_ORDER.indexOf(tool && tool.price_category);
+  return [code, price < 0 ? PRICE_ORDER.length : price];
+}
+
+function compareTools(a, b) {
+  const [ra, rb] = [toolRank(guide.data.tools.get(a)), toolRank(guide.data.tools.get(b))];
+  return ra[0] - rb[0] || ra[1] - rb[1] || a.localeCompare(b);
+}
+
+// Every tool the data lists for an entry point, those that name it and those
+// that say they cover its kind, each once, in tool order.
+function pointTools(point) {
+  return [...new Set([...list(point.tools_named), ...list(point.tools_class)].map(str))].sort(compareTools);
+}
+
+function limitsOf(point) {
+  const limits = new Map();
+  for (const limit of objects(point.tool_limits)) {
+    const tool = str(limit.tool);
+    const excludes = str(limit.excludes);
+    if (tool && excludes) limits.set(tool, [...(limits.get(tool) || []), excludes]);
+  }
+  return limits;
+}
+
+// A tool's name, linked to its page, then its kind and price in quieter type:
+// "OpenCivicQuery  AI connector, free".
+function toolLabel(name) {
+  const tool = guide.data.tools.get(name);
+  if (!tool) return [name];
+  const kind = lookup(TOOL_KIND_SHORT, tool.kind) || str(tool.kind);
+  const status = lookup(STATUS_LABELS, tool.status);
+  const meta = [kind, str(tool.price_category)].filter(Boolean).join(", ");
+  return [
+    tool.url ? safeLink(tool.url, name) : name,
+    meta ? [" ", el("span", { class: "meta" }, meta)] : null,
+    status ? el("span", { class: "tool-status" }, ` ${status}`) : null,
+  ];
+}
+
+const limitText = (limits) => el("span", { class: "tool-limit" }, ` (its own pages say it leaves out ${limits.join("; ")})`);
+
+// A list that shows its first rows and opens the rest in place at once.
+function expandable(items, shown, noun, tag = "ul", cls = "rows") {
+  const node = el(tag, { class: cls });
+  const head = items.slice(0, shown);
+  const rest = items.slice(shown);
+  node.append(...head);
+  if (!rest.length) return node;
+  const button = el("button", { type: "button", class: "more" }, `Show all ${items.length} ${noun}`);
+  button.addEventListener("click", () => {
+    node.append(...rest);
+    button.remove();
+    // The button is gone, so focus moves to the first row it opened.
+    rest[0].tabIndex = -1;
+    rest[0].focus();
+  });
+  return el("div", null, node, button);
+}
+
+// The tools of one entry point as tags: the first two, and the rest behind "+N".
+function toolTags(point) {
+  const names = pointTools(point);
+  const limits = limitsOf(point);
+  if (!names.length) return el("p", { class: "tools-line none" }, "No tool in our list says it covers this.");
+  const item = (name) => el("li", { class: "tool" }, el("span", { class: "tag" }, toolLabel(name)),
+    limits.has(name) ? limitText(limits.get(name)) : null);
+  const line = el("ul", { class: "tools-line tags", "aria-label": "Tools" }, names.slice(0, SHOWN_TOOLS).map(item));
+  const rest = names.slice(SHOWN_TOOLS);
+  if (rest.length) {
+    const button = el("button", { type: "button", class: "more plus" },
+      `+${rest.length}`, el("span", { class: "visually-hidden" }, " more tools"));
+    const holder = el("li", { class: "plus-item" }, button);
+    button.addEventListener("click", () => {
+      const added = rest.map(item);
+      holder.replaceWith(...added);
+      added[0].tabIndex = -1;
+      added[0].focus();
+    });
+    line.append(holder);
+  }
+  return line;
+}
+
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+// A subject match draws the story-by-source matrix up to this many stories;
+// past it the columns would not fit and each source shows a plain count.
+const MATRIX_MAX = 8;
+
+// One entry point: name, kind and level, then where to get it and its tools.
+// `uses` is how the row shows the stories that used it: a text count, or for
+// the matrix the set of story columns that used it. A press office is someone
+// to contact, so it gets only how to reach it.
+const isSilent = (point) => point.kind === "press office" || point.kind === "unidentifiable";
+
+// Whether rows of these entry points show any tool.
+const showsTools = (points) => points.some((point) => !isSilent(point) && pointTools(point).length > 0);
+
+// The part of the How to start page for a tool's type, one part per type in
+// the Tools list.
+const START_PARTS = { "ai connector": "ai-connector", service: "service", "open-source code": "open-source-code" };
+const startPart = (tool) => (tool && lookup(START_PARTS, tool.kind)) || "";
+
+// One link per result to the How to start page, wherever the result lists tools.
+function startLink(part) {
+  return el("p", { class: "start-link" }, el("a", { href: part ? `/start#${part}` : "/start" }, "How to start using a tool"));
+}
+
+function pointRow(point, uses) {
+  const name = pointName(point);
+  const kind = [lookup(KIND_LABELS, point.kind) || str(point.kind), lookup(LEVEL_LABELS, point.level)].filter(Boolean).join(", ");
+  const silent = isSilent(point);
+  let middle = null;
+  if (uses && uses.columns) {
+    const { used, letters } = uses.columns;
+    const on = letters.filter((_, i) => used.has(i));
+    middle = [
+      el("div", { class: "dots", "aria-hidden": "true" },
+        letters.map((_, i) => el("span", { class: used.has(i) ? "dot on" : "dot", "data-col": String(i) }))),
+      el("span", { class: "uses visually-hidden" }, ` Used by ${on.length} of ${letters.length} stories: ${on.join(", ")}.`),
+    ];
+  } else if (uses) {
+    middle = el("span", { class: "uses" }, uses);
+  }
+  const shape = uses && uses.columns ? " dotted" : uses ? " counted" : "";
+  return el("li", { class: `source${shape}` },
+    el("div", { class: "src" },
+      el("p", { class: "source-name" }, el("strong", null, point.url ? safeLink(point.url, name) : name),
+        kind ? [" ", el("span", { class: "kind" }, kind)] : null)),
+    middle,
+    el("div", { class: "get" },
+      point.how_to_get ? routeOf(str(point.how_to_get)) : null,
+      silent ? null : toolTags(point)));
+}
+
+// "Where to get it" names one way or several in one sentence. Each way gets its
+// own short line; the words stay the data's own. The sentence splits at a
+// semicolon outside parentheses, before ", also available through", and
+// between two outside services joined by "records and".
+function waysOf(text) {
+  const parts = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    const c = text[i];
+    if (c === "(") depth += 1;
+    else if (c === ")") depth = Math.max(0, depth - 1);
+    else if (depth === 0 && c === ";" && text[i + 1] === " ") {
+      parts.push(text.slice(start, i));
+      start = i + 2;
+    }
+  }
+  parts.push(text.slice(start));
+  return parts
+    .flatMap((part) => part.split(/, (?=also available through )/))
+    .flatMap((part) => {
+      // No lookbehind: older Safari cannot parse one, and the whole script would stop.
+      const pieces = part.split(/says it offers these records and (?=\S)/);
+      return pieces.map((piece, i) => (i < pieces.length - 1 ? `${piece}says it offers these records` : piece));
+    })
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => {
+      const line = part.charAt(0).toUpperCase() + part.slice(1);
+      return /[.!?]$/.test(line) ? line : `${line}.`;
+    });
+}
+
+function routeOf(text) {
+  const ways = waysOf(text);
+  if (ways.length < 2) return el("p", { class: "route" }, linkify(text));
+  return el("ul", { class: "route ways" }, ways.map((way) => el("li", null, linkify(way))));
+}
+
+function storyRow(story) {
+  const headline = str(story.headline) || str(story.title);
+  return el("li", null,
+    story.url ? safeLink(story.url, headline) : headline,
+    " ", el("span", { class: "outlet" }, str(story.outlet) + (story.about_city === "partly" ? ", partly about San Francisco" : "")));
+}
+
+function plural(n, word) {
+  if (n === 1) return `${n} ${word}`;
+  return `${n} ${word.endsWith("y") ? `${word.slice(0, -1)}ies` : `${word}s`}`;
+}
+
+function storyList(ids) {
+  const stories = ids.map((id) => guide.data.stories.get(id)).filter(Boolean);
+  if (!stories.length) return null;
+  // A single story needs no button: it shows at once.
+  if (stories.length === 1) return el("section", { class: "part" }, el("h3", null, "Story"), el("ul", { class: "rows stories" }, storyRow(stories[0])));
+  const node = el("ul", { class: "rows stories", hidden: true }, stories.map(storyRow));
+  const button = el("button", { type: "button", class: "more", "aria-expanded": "false" },
+    `Show the ${plural(stories.length, "story")}`);
+  button.addEventListener("click", () => {
+    node.hidden = !node.hidden;
+    button.setAttribute("aria-expanded", String(!node.hidden));
+    button.textContent = node.hidden ? `Show the ${plural(stories.length, "story")}` : "Hide the stories";
+  });
+  return el("section", { class: "part" }, button, node);
+}
+
+// Entry points of the stories, each with how many of the stories used it.
+// Most used first; a source the story does not name comes last.
+function sourcesOf(ids) {
+  const counts = new Map();
+  for (const id of ids) {
+    const story = guide.data.stories.get(id);
+    const names = new Set(objects(story && story.uses).map((use) => str(use.entry_point)));
+    for (const name of names) counts.set(name, (counts.get(name) || 0) + 1);
+  }
+  // A source the story does not identify always goes last. Among the rest,
+  // more stories first; within the same count, a source with a tool first.
+  const point = (name) => guide.data.points.get(name) || {};
+  const unnamed = (name) => (point(name).kind === "unidentifiable" ? 1 : 0);
+  const toolless = (name) => (pointTools(point(name)).length ? 0 : 1);
+  return [...counts].sort((a, b) => unnamed(a[0]) - unnamed(b[0]) || b[1] - a[1] ||
+    toolless(a[0]) - toolless(b[0]) || a[0].localeCompare(b[0]));
+}
+
+// The matrix: one column per story, lettered, one row per source, a filled dot
+// where that story used that source. Pointing at, tapping or focusing a dot or
+// a letter names the story beside the letters and marks its column and its
+// line in the key below.
+function storyMatrix(ids, sources) {
+  const stories = ids.map((id) => guide.data.stories.get(id));
+  const letters = stories.map((_, i) => LETTERS[i]);
+  const usedBy = new Map();
+  stories.forEach((story, i) => {
+    for (const use of objects(story.uses)) {
+      const name = str(use.entry_point);
+      if (!usedBy.has(name)) usedBy.set(name, new Set());
+      usedBy.get(name).add(i);
+    }
+  });
+  const headline = (story) => str(story.headline) || str(story.title);
+  // One readout per story, stacked in the same place; only the lit one shows.
+  // The place is as tall as the longest, so naming a story never moves or
+  // covers anything.
+  const readouts = el("div", { class: "readouts", "aria-hidden": "true" }, stories.map((story, i) =>
+    el("p", { class: "readout", "data-col": String(i) },
+      el("span", { class: "readout-letter" }, letters[i]), " ",
+      el("span", { class: "readout-title" }, headline(story)), " ", el("span", { class: "outlet" }, str(story.outlet)))));
+  const head = el("div", { class: "mhead" },
+    el("h3", null, "Sources"),
+    el("div", { class: "letters" }, stories.map((story, i) => el("button", {
+      type: "button", class: "letter", "data-col": String(i), "aria-pressed": "false",
+      "aria-label": `${letters[i]}: ${headline(story)}, ${str(story.outlet)}`,
+    }, letters[i]))),
+    readouts);
+  const rows = sources.map(([name]) => {
+    const point = guide.data.points.get(name) || { name };
+    return pointRow(point, { columns: { used: usedBy.get(name) || new Set(), letters } });
+  });
+  const key = el("ol", { class: "rows key" }, stories.map((story, i) => {
+    const row = storyRow(story);
+    row.dataset.col = String(i);
+    row.prepend(el("span", { class: "key-letter" }, letters[i]), " ");
+    return row;
+  }));
+  const matrix = el("section", { class: `part matrix cols-${letters.length}` },
+    head, expandable(rows, SHOWN_ROWS, "sources", "ul", "rows mrows"));
+  const keyPart = el("section", { class: "part matrix-key" }, el("h3", null, "Stories"), key);
+
+  // Which column is lit: the one under the pointer or focus, else the one a
+  // tap pinned.
+  let pinned = null;
+  const light = (col) => {
+    for (const node of [...matrix.querySelectorAll(".lit"), ...key.querySelectorAll(".lit")]) node.classList.remove("lit");
+    if (col === null) return;
+    const sel = `[data-col="${col}"]`;
+    for (const node of [...matrix.querySelectorAll(sel), ...key.querySelectorAll(sel)]) node.classList.add("lit");
+  };
+  const colOf = (event) => {
+    const node = event.target.closest && event.target.closest("[data-col]");
+    return node ? node.dataset.col : null;
+  };
+  for (const part of [matrix, key]) {
+    // Off a dot or a letter, the pinned column (if any) shows again.
+    part.addEventListener("mouseover", (event) => light(colOf(event) ?? pinned));
+    part.addEventListener("mouseleave", () => light(pinned));
+  }
+  const pin = (col) => {
+    pinned = col;
+    for (const button of matrix.querySelectorAll("button.letter")) {
+      button.setAttribute("aria-pressed", String(button.dataset.col === pinned));
+    }
+    light(pinned);
+  };
+  matrix.addEventListener("click", (event) => {
+    const col = colOf(event);
+    // Any other click (such as "Show all" adding rows) keeps the pinned
+    // column marked on every row.
+    if (col === null) light(pinned);
+    else pin(pinned === col ? null : col);
+  });
+  matrix.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && pinned !== null) pin(null);
+  });
+  matrix.addEventListener("focusin", (event) => {
+    const col = colOf(event);
+    if (col !== null) light(col);
+  });
+  matrix.addEventListener("focusout", () => light(pinned));
+  return [matrix, keyPart];
+}
+
+function subjectCard(match) {
+  const ids = match.stories.filter((id) => guide.data.stories.has(id));
+  const partly = ids.filter((id) => guide.data.stories.get(id).about_city === "partly").length;
+  const sources = sourcesOf(ids);
+  const link = showsTools(sources.map(([name]) => guide.data.points.get(name) || {})) ? startLink() : null;
+  const one = ids.length === 1;
+  const summary = `${plural(ids.length, "story")} ${one ? "matches" : "match"}${partly ? `, ${partly} partly about San Francisco` : ""}. ` +
+    `${one ? "It" : "They"} used ${plural(sources.length, "government source")}.`;
+  if (!one && ids.length <= MATRIX_MAX) {
+    const [matrix, keyPart] = storyMatrix(ids, sources);
+    return [el("p", { class: "summary" }, summary), matrix, link, keyPart];
+  }
+  const rows = sources.map(([name, n]) => {
+    const point = guide.data.points.get(name) || { name };
+    return pointRow(point, one ? "" : `${n} of ${ids.length} stories`);
+  });
+  return [
+    el("p", { class: "summary" }, summary),
+    el("section", { class: `part ${one ? "plain" : "counted"}` }, el("h3", null, "Sources"), expandable(rows, SHOWN_ROWS, "sources")),
+    link,
+    storyList(ids),
+  ];
+}
+
+function pointsUsedBy(points) {
+  return [...new Set(points.flatMap((p) => list(p.stories)))].sort((a, b) => a - b);
+}
+
+function recordCard(match) {
+  const points = match.entry_points.map((name) => guide.data.points.get(name)).filter(Boolean);
+  const rows = points.map((p) => pointRow(p, plural(list(p.stories).length, "story") + " used it"));
+  return [
+    el("p", { class: "summary" }, `${plural(points.length, "place")} to get this.`),
+    el("section", { class: "part" }, expandable(rows, SHOWN_ROWS, "places")),
+    showsTools(points) ? startLink() : null,
+    storyList(pointsUsedBy(points)),
+  ];
+}
+
+// Which tools cover a kind of record: each tool once, with the entry points it
+// covers, then the entry points no tool covers.
+function toolsForKindCard(match) {
+  const points = match.entry_points.map((name) => guide.data.points.get(name)).filter(Boolean);
+  const covers = new Map();
+  for (const point of points) {
+    for (const name of pointTools(point)) covers.set(name, [...(covers.get(name) || []), point]);
+  }
+  // Tool order, and within the same kind and price, the tool that covers more
+  // of these places first.
+  const names = [...covers.keys()].sort((a, b) => {
+    const [ra, rb] = [toolRank(guide.data.tools.get(a)), toolRank(guide.data.tools.get(b))];
+    return ra[0] - rb[0] || ra[1] - rb[1] || covers.get(b).length - covers.get(a).length || a.localeCompare(b);
+  });
+  // Each place the tool covers, with what the tool's own pages say it leaves
+  // out there, as on the other cards.
+  const coveredPlace = (name, point, i) => {
+    const limits = limitsOf(point).get(name);
+    return [i ? "; " : "", pointName(point), limits ? limitText(limits) : null];
+  };
+  const toolRows = names.map((name) => el("li", { class: "source" },
+    el("div", { class: "src" }, el("p", { class: "source-name" }, toolLabel(name))),
+    el("div", { class: "get" },
+      el("p", { class: "route" }, label("Covers: "), covers.get(name).flatMap((p, i) => coveredPlace(name, p, i))))));
+  const bare = points.filter((p) => !pointTools(p).length);
+  const bareRows = bare.map((p) => pointRow(p, ""));
+  const covered = points.length - bare.length;
+  // With one place, "all" and "any of" read wrong, so name it as "the 1 place".
+  const places = plural(points.length, "place");
+  const every = points.length === 1 ? `the ${places}` : `all ${places}`;
+  const anyOf = points.length === 1 ? `the ${places}` : `any of the ${places}`;
+  const summary = !names.length
+    ? `No tool in our list says it covers ${anyOf} to get this.`
+    : `${plural(names.length, "tool")} in our list ${names.length === 1 ? "says it covers" : "say they cover"} ` +
+      `${covered === points.length ? every : `${covered} of the ${places}`} to get this` +
+      (bare.length ? `; no tool covers the other ${bare.length}.` : ".");
+  return [
+    el("p", { class: "summary" }, summary),
+    names.length ? el("section", { class: "part" }, el("h3", null, "Tools"), expandable(toolRows, SHOWN_ROWS, "tools")) : null,
+    names.length ? startLink() : null,
+    bare.length ? el("section", { class: "part" }, el("h3", null, "No tool in our list says it covers these"), expandable(bareRows, SHOWN_ROWS, "places")) : null,
+  ];
+}
+
+function toolCard(match) {
+  const tool = guide.data.tools.get(match.tool);
+  if (!tool) return [el("p", null, MESSAGES.nothing), exampleList()];
+  const named = [];
+  const sameKind = [];
+  for (const point of guide.data.points.values()) {
+    if (list(point.tools_named).map(str).includes(match.tool)) named.push(point);
+    else if (list(point.tools_class).map(str).includes(match.tool)) sameKind.push(point);
+  }
+  const byUse = (a, b) => list(b.stories).length - list(a.stories).length || str(a.name).localeCompare(str(b.name));
+  const row = (point) => {
+    const limits = limitsOf(point).get(match.tool);
+    return el("li", { class: "place" },
+      el("span", { class: "place-name" }, pointName(point), limits ? limitText(limits) : null),
+      " ", el("span", { class: "uses" }, `${plural(list(point.stories).length, "story")} used it`));
+  };
+  const period = str(tool.period);
+  return [
+    el("p", { class: "tool-head" }, toolLabel(match.tool)),
+    el("div", { class: "covers" },
+      el("p", null, label("Records: "), str(tool.record_types)),
+      el("p", null, label("Places: "), str(tool.places)),
+      period && period !== "not stated" ? el("p", null, label("Period: "), period) : null),
+    startLink(startPart(tool)),
+    named.length ? el("section", { class: "part" }, el("h3", null, "Places in this guide it names"),
+      expandable(named.sort(byUse).map(row), SHOWN_ROWS, "places")) : null,
+    sameKind.length ? el("section", { class: "part" }, el("h3", null, "Places in this guide of a kind it says it covers"),
+      expandable(sameKind.sort(byUse).map(row), SHOWN_ROWS, "places")) : null,
+    !named.length && !sameKind.length ? el("p", null, "No place in this guide is named by it or of a kind it says it covers.") : null,
+  ];
+}
+
+// The opening's example questions again, each a short label that asks the
+// full question it carries.
+function exampleList() {
+  const examples = document.querySelectorAll("#examples button.example");
+  return el("div", { class: "try" }, el("span", { class: "try-label", "aria-hidden": "true" }, "Try"),
+    el("ul", { class: "examples", "aria-label": "Example questions" },
+      [...examples].map((b) => el("li", null,
+        el("button", { type: "button", class: "example", "data-question": b.dataset.question }, b.textContent)))));
+}
+
+const CARDS = { subject: subjectCard, record: recordCard, tools_for_kind: toolsForKindCard, tool: toolCard };
+
+function renderMatch(match) {
+  const reading = str(match.reading);
+  const build = lookup(CARDS, match.kind);
+  if (match.downgraded) {
+    // The reading was written for a match the server could not keep, so the
+    // card says plainly that nothing matched.
+    return [reading ? el("h2", { class: "reading" }, reading) : null,
+      el("p", { class: "summary" }, MESSAGES.downgraded), exampleList()];
+  }
+  if (!build) {
+    return [el("h2", { class: "reading message" }, reading || lookup(MESSAGES, match.kind) || MESSAGES.nothing), exampleList()];
+  }
+  return [reading ? el("h2", { class: "reading" }, reading) : null, ...build(match)];
+}
+
+function showCard(children, { busy = false } = {}) {
+  const card = el("article", { class: "card", tabindex: "-1", "aria-busy": busy ? "true" : null }, children);
+  guide.result.replaceChildren(card);
+  return card;
+}
+
+function setBusy(busy) {
+  guide.busy = busy;
+  guide.send.disabled = busy;
+  guide.input.readOnly = busy;
+  for (const button of document.querySelectorAll("button.example")) button.disabled = busy;
+}
+
+async function readLines(response, onLine) {
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    let cut;
+    while ((cut = buffer.indexOf("\n")) >= 0) {
+      const line = buffer.slice(0, cut).trim();
+      buffer = buffer.slice(cut + 1);
+      if (line) onLine(JSON.parse(line));
+    }
+  }
+}
+
+async function ask(text) {
+  if (guide.busy) return;
+  setBusy(true);
+  // After the first question the opening steps aside: the question line moves
+  // to the top and the result sits under it.
+  document.getElementById("ask").classList.add("asked");
+  const status = showCard(el("p", { class: "status", role: "status" }, "Matching your question"), { busy: true });
+  status.scrollIntoView({ block: "nearest" });
+  let closing = null;
+  try {
+    const response = await fetch("/api/match", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: text }),
+    });
+    if (!response.ok) {
+      let message = MESSAGES.network;
+      try {
+        message = (await response.json()).error || message;
+      } catch (_) { /* keep the generic message */ }
+      closing = { type: "error", message };
+    } else {
+      await readLines(response, (event) => {
+        if (["match", "refusal", "error"].includes(event.type)) closing = event;
+      });
+    }
+  } catch (_) {
+    closing = closing || { type: "error", message: MESSAGES.network };
+  }
+
+  let children;
+  if (closing && closing.type === "match") {
+    try {
+      if (!guide.data) guide.data = indexData(await dataReady);
+      children = renderMatch({
+        kind: str(closing.kind),
+        reading: str(closing.reading),
+        stories: list(closing.stories),
+        entry_points: list(closing.entry_points).map(str),
+        tool: str(closing.tool),
+        downgraded: closing.downgraded === true,
+      });
+    } catch (_) {
+      children = [el("p", { class: "notice" }, MESSAGES.data)];
+    }
+  } else if (closing && closing.type === "refusal") {
+    children = [el("p", { class: "notice" }, MESSAGES.refusal)];
+  } else {
+    children = [el("p", { class: "notice" }, (closing && closing.message) || MESSAGES.interrupted)];
+  }
+  const card = showCard(children);
+  setBusy(false);
+  const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  card.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+  card.focus({ preventScroll: true });
+}
+
+function updateCounter() {
+  const left = MAX_CHARS - guide.input.value.length;
+  document.getElementById("counter").textContent = left < 300 ? `${left} characters left` : "";
+}
+
+function setupAsk() {
+  guide.input = document.getElementById("question");
+  guide.send = document.getElementById("send");
+  guide.result = document.getElementById("result");
+  const form = document.getElementById("ask-form");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const text = guide.input.value.trim();
+    if (!text || guide.busy || text.length > MAX_CHARS) return;
+    ask(text);
+  });
+  guide.input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      form.requestSubmit();
+    }
+  });
+  guide.input.addEventListener("input", updateCounter);
+  // An example question is fixed page text. A click puts it in the box and
+  // asks it, as if the reporter had typed it.
+  // The site name leads back to the opening when no question is running.
+  document.querySelector(".home").addEventListener("click", () => {
+    if (guide.busy) return;
+    document.getElementById("ask").classList.remove("asked");
+    guide.result.replaceChildren();
+    guide.input.value = "";
+    updateCounter();
+  });
+  document.getElementById("ask").addEventListener("click", (event) => {
+    const button = event.target.closest("button.example");
+    if (!button || button.disabled || guide.busy) return;
+    const question = button.dataset.question || button.textContent;
+    guide.input.value = question;
+    updateCounter();
+    ask(question);
+  });
+}
+
+// ---- Data tables ---------------------------------------------------------
+// The tables and the result card read the guide data file that the data repo
+// builds together with the model's knowledge text, so all show the same content.
+
+const KIND_LABELS = {
+  system: "Database or search system",
+  "agency website": "Agency website",
+  "records request": "Records request",
+  "press office": "Press office",
+  meetings: "Meetings",
+  court: "Court records",
+  unidentifiable: "Not identified",
+};
+const LEVEL_LABELS = { city: "city", state: "state", federal: "federal", "other local": "other local" };
+const AI_LABELS = {
+  mcp: "Yes, as an MCP connector",
+  api: "Through an API",
+  both: "API and MCP connector",
+  none: "No",
+  "not stated": "Not stated",
+};
+const TOOL_KIND_LABELS = { service: "Service", "ai connector": "AI connector", "open-source code": "Open-source code" };
+const GIVES_LABELS = {
+  content: "The records themselves",
+  pointer: "Links or alerts only",
+  both: "Records, and links or alerts",
+  "not stated": "Not stated",
+};
+const OBTAINED_LABELS = {
+  "public online": "public online",
+  "told to reporter": "told to the reporter",
+  "court filing": "court filing",
+  "records request": "records request",
+  "archive visit": "archive visit",
+};
+const STATUS_LABELS = {
+  "not reachable": "Website not reachable when this list was made",
+  closed: "Closed",
+};
+// Raw price texts that say nothing beyond the price category.
+const PLAIN_PRICES = new Set(["", "free", "paid", "free tier", "not stated"]);
+
+const list = (value) => (Array.isArray(value) ? value : []);
+const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+const objects = (value) => list(value).filter(isObject);
+const str = (value) => (value === null || value === undefined ? "" : String(value));
+const label = (text) => el("span", { class: "label" }, text);
+const capitalize = (text) => (text ? text.charAt(0).toUpperCase() + text.slice(1) : text);
+
+// A headline that differs from the award entry title only in punctuation,
+// spacing or case counts as the same title. This is the rule the data repo's
+// builder uses for the knowledge text, so both show the entry title alike.
+function sameTitle(a, b) {
+  const norm = (s) => str(s).toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim();
+  return norm(a) === norm(b);
+}
+
+function pointName(point) {
+  const name = str(point.name);
+  return point.kind === "unidentifiable" ? name.replace(/^unidentifiable:\s*/i, "") : name;
+}
+
+// Tool names, each followed by what that tool's own pages say it leaves out
+// for this source, when they say anything.
+function toolNames(names, limits) {
+  return names.flatMap((name, i) => {
+    const excludes = limits.get(name);
+    return [
+      i ? ", " : "",
+      name,
+      excludes ? el("span", { class: "tool-limit" }, ` (its own pages say it leaves out ${excludes.join("; ")})`) : null,
+    ];
+  });
+}
+
+function whereToGet(point) {
+  const named = list(point.tools_named).map(str);
+  const sameKind = list(point.tools_class).map(str);
+  const limits = new Map();
+  for (const limit of objects(point.tool_limits)) {
+    const tool = str(limit.tool);
+    const excludes = str(limit.excludes);
+    if (tool && excludes) limits.set(tool, [...(limits.get(tool) || []), excludes]);
+  }
+  return el("div", { class: "where" },
+    point.how_to_get ? el("p", null, linkify(str(point.how_to_get))) : null,
+    named.length ? el("p", null, label("Tools that say they cover this source: "), toolNames(named, limits)) : null,
+    sameKind.length ? el("p", null, label("Tools that say they cover this kind of source: "), toolNames(sameKind, limits)) : null);
+}
+
+// One award as placing, category, program (with its organizer when the
+// organizer has another name) and year.
+function awardText(award) {
+  const category = [str(award.category), award.division ? `(${str(award.division)})` : ""].filter(Boolean).join(" ");
+  const organizer = award.organizer && str(award.organizer) !== str(award.program) ? `, ${str(award.organizer)}` : "";
+  const program = award.program ? `${str(award.program)}${organizer}` : "";
+  return [capitalize(str(award.placement)), category, program, str(award.year)].filter(Boolean).join(", ");
+}
+
+function awardSummary(award) {
+  return [capitalize(str(award.placement)), [str(award.program), str(award.year)].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+}
+
+function sourceItem(need, source) {
+  const item = isObject(source) ? source : { source: str(source) };
+  const name = str(item.source);
+  const obtained = lookup(OBTAINED_LABELS, item.obtained);
+  return el("li", null,
+    need ? el("span", { class: "need" }, str(need)) : null,
+    el("span", { class: "answer" }, label("Source: "),
+      item.official_url ? safeLink(item.official_url, name) : name,
+      obtained ? [" ", el("span", { class: "kind" }, obtained)] : null));
+}
+
+function useRow(use, points) {
+  const point = points.get(use.entry_point) || { name: str(use.entry_point) };
+  const needs = list(use.needs);
+  const sources = list(use.sources);
+  const pairs = Array.from({ length: Math.max(needs.length, sources.length) }, (_, i) => sourceItem(needs[i], sources[i]));
+  const kind = [lookup(KIND_LABELS, point.kind) || str(point.kind), lookup(LEVEL_LABELS, point.level)].filter(Boolean).join(", ");
+  return el("tr", null,
+    el("td", { "data-label": "Where the story got it" },
+      el("div", { class: "point-name" }, point.url ? safeLink(point.url, pointName(point)) : pointName(point)),
+      kind ? el("span", { class: "kind" }, kind) : null,
+      pairs.length ? el("ul", { class: "needs" }, pairs) : null),
+    el("td", { "data-label": "Where to get it" }, whereToGet(point)));
+}
+
+// Search covers everything a story shows once opened.
+function storyText(story, points) {
+  const parts = [story.headline, story.title, story.outlet, story.note, ...list(story.categories), ...list(story.years)];
+  for (const award of objects(story.awards)) parts.push(awardText(award));
+  for (const use of objects(story.uses)) {
+    const point = points.get(use.entry_point) || {};
+    parts.push(use.entry_point, point.how_to_get, ...list(point.tools_named), ...list(point.tools_class), ...list(use.needs));
+    for (const source of list(use.sources)) parts.push(isObject(source) ? source.source : source);
+  }
+  return parts.map(str).join(" ").toLowerCase();
+}
+
+function renderStories(data) {
+  const points = new Map(objects(data.entry_points).map((p) => [p.name, p]));
+  const listNode = document.getElementById("story-list");
+  const search = document.getElementById("story-search");
+  const count = document.getElementById("story-count");
+  const items = objects(data.stories).map((story) => {
+    const uses = objects(story.uses);
+    const answered = uses.reduce((n, use) => n + list(use.sources).length, 0);
+    const headline = str(story.headline) || str(story.title);
+    const awards = objects(story.awards);
+    const awardLine = awards.length
+      ? awardSummary(awards[0]) + (awards.length > 1 ? `, and ${awards.length - 1} more award${awards.length > 2 ? "s" : ""}` : "")
+      : [list(story.categories).join("; "), list(story.years).join(", ")].filter(Boolean).join(", ");
+    const meta = [el("span", { class: "outlet" }, str(story.outlet)), awardLine ? [" ", el("span", null, awardLine)] : null];
+    const node = el("details", { class: "story" },
+      el("summary", null,
+        el("span", { class: "story-title" }, headline),
+        story.title && !sameTitle(story.title, headline)
+          ? el("span", { class: "story-meta" }, `Award entry title: ${str(story.title)}`) : null,
+        el("span", { class: "story-meta" }, meta),
+        el("span", { class: "story-n" }, `${answered} question${answered === 1 ? "" : "s"} answered`)),
+      el("div", { class: "story-detail" },
+        story.note ? el("p", { class: "story-note" }, str(story.note)) : null,
+        awards.length ? el("div", { class: "awards" }, label(awards.length > 1 ? "Awards" : "Award"),
+          el("ul", null, awards.map((award) => el("li", null, awardText(award))))) : null,
+        story.url ? el("p", { class: "story-link" }, safeLink(story.url, "Read the story")) : null,
+        uses.length ? el("table", { class: "sources" },
+          el("thead", null, el("tr", null,
+            el("th", { scope: "col" }, "Where the story got it, and what each source answered"),
+            el("th", { scope: "col" }, "Where to get it"))),
+          el("tbody", null, uses.map((use) => useRow(use, points)))) : null));
+    return { node, text: storyText(story, points) };
+  });
+  const apply = () => {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    listNode.replaceChildren();
+    for (const item of items) {
+      if (!q || item.text.includes(q)) {
+        listNode.append(item.node);
+        shown += 1;
+      }
+    }
+    count.textContent = `Showing ${shown} of ${items.length} stories`;
+  };
+  search.addEventListener("input", apply);
+  apply();
+}
+
+function renderTools(data) {
+  const body = document.getElementById("tool-rows");
+  const search = document.getElementById("tool-search");
+  const price = document.getElementById("tool-price");
+  const kind = document.getElementById("tool-kind");
+  const count = document.getElementById("tool-count");
+  const rows = objects(data.tools).map((tool) => {
+    const rawPrice = str(tool.price);
+    const category = str(tool.price_category);
+    const status = lookup(STATUS_LABELS, tool.status);
+    const period = str(tool.period);
+    const covers = el("div", { class: "covers" },
+      el("p", null, label("Records: "), str(tool.record_types)),
+      el("p", null, label("Places: "), str(tool.places)),
+      period && period !== "not stated" ? el("p", null, label("Period: "), period) : null);
+    const node = el("tr", null,
+      el("td", { "data-label": "Tool" }, tool.url ? safeLink(tool.url, str(tool.name)) : str(tool.name),
+        status ? el("span", { class: "tool-status" }, status) : null),
+      el("td", { "data-label": "Type" }, lookup(TOOL_KIND_LABELS, tool.kind) || str(tool.kind)),
+      el("td", { "data-label": "Price" }, capitalize(category),
+        PLAIN_PRICES.has(rawPrice.trim().toLowerCase()) ? null : el("span", { class: "price-detail" }, rawPrice)),
+      el("td", { "data-label": "What the tool says it covers" }, covers),
+      el("td", { "data-label": "What it gives" }, lookup(GIVES_LABELS, tool.gives) || str(tool.gives)),
+      el("td", { "data-label": "Works with AI assistants" }, lookup(AI_LABELS, tool.ai_interface) || str(tool.ai_interface)));
+    const text = [tool.name, tool.record_types, tool.places, period, category, rawPrice, status,
+      lookup(TOOL_KIND_LABELS, tool.kind), lookup(GIVES_LABELS, tool.gives), lookup(AI_LABELS, tool.ai_interface)].map(str).join(" ").toLowerCase();
+    return { node, text, price: category, kind: str(tool.kind) };
+  });
+  const apply = () => {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    body.replaceChildren();
+    for (const row of rows) {
+      if ((!q || row.text.includes(q)) && (!price.value || row.price === price.value) && (!kind.value || row.kind === kind.value)) {
+        body.append(row.node);
+        shown += 1;
+      }
+    }
+    count.textContent = `Showing ${shown} of ${rows.length} tools`;
+  };
+  for (const control of [search, price, kind]) control.addEventListener("input", apply);
+  apply();
+}
+
+const FAILED = "The table could not be loaded. Please reload the page.";
+
+// The parsed data file. The result card waits on it too.
+let dataReady = null;
+
+async function loadData() {
+  dataReady = fetch("/static/data/guide-data.json", { cache: "no-cache" }).then((response) => {
+    if (!response.ok) throw new Error(String(response.status));
+    return response.json();
+  });
+  try {
+    const data = await dataReady;
+    // Each table renders on its own, so a problem in one leaves the other.
+    for (const [render, id] of [[renderStories, "story-count"], [renderTools, "tool-count"]]) {
+      try {
+        render(data);
+      } catch (_) {
+        document.getElementById(id).textContent = FAILED;
+      }
+    }
+  } catch (_) {
+    for (const id of ["story-count", "tool-count"]) document.getElementById(id).textContent = FAILED;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  setupAsk();
+  updateCounter();
+  showTab(location.hash.slice(1));
+  loadData();
+});

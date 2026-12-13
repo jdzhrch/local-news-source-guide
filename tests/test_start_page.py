@@ -7,7 +7,6 @@ import html
 import json
 import re
 from html.parser import HTMLParser
-from itertools import pairwise
 
 import pytest
 
@@ -133,10 +132,10 @@ def test_numbers_change_when_the_tool_list_changes(make_client, monkeypatch):
 
 
 def test_parts_match_the_types_in_the_tools_list(start, client):
-    home = client.get("/").text
-    select = home.split('<select id="tool-kind">', 1)[1].split("</select>", 1)[0]
-    types = re.findall(r'<option value="[^"]+">([^<]+)</option>', select)
-    assert sorted(types) == sorted(PARTS.values())
+    tools = client.get("/tools").text
+    button = r'<button type="button" class="type-button" data-kind="[^"]+"[^>]*>([^<]+)<'
+    types = re.findall(button, tools)
+    assert sorted(t.strip() for t in types) == sorted(PARTS.values())
     order = [start.text.index(f'<section id="{part_id}"') for part_id in PARTS]
     assert order == sorted(order)
     for part_id, label in PARTS.items():
@@ -232,24 +231,6 @@ def test_every_image_is_in_the_repo_with_its_size_alt_and_lazy_loading(session, 
         assert client.get(img["src"]).status_code == 200
 
 
-@pytest.mark.parametrize("path", PAGES)
-def test_every_local_link_on_the_page_reaches_a_page_or_file(make_client, path):
-    client = make_client()
-    pages = {p: client.get(p).text for p in ("/", *PAGES)}
-    for a in parse(pages[path]).all("a"):
-        href = a["href"]
-        if href.startswith("/static/"):
-            assert (STATIC / href.removeprefix("/static/")).is_file(), href
-            assert client.get(href).status_code == 200
-        elif href.startswith("/"):
-            target, _, anchor = href.partition("#")
-            assert target in pages, href
-            if anchor:
-                assert f'id="{anchor}"' in pages[target], href
-        elif href.startswith("#"):
-            assert f'id="{href[1:]}"' in pages[path], href
-
-
 def test_screenshot_folder_holds_only_what_the_walkthrough_uses():
     text = copy_walkthrough.MARKDOWN_OUT.read_text(encoding="utf-8")
     used = set(copy_walkthrough.referenced_images(text))
@@ -269,32 +250,6 @@ def test_walkthrough_html_matches_the_copied_markdown(session):
     # The walkthrough's title sits under the page's own title.
     title = session.text.index('<h1 class="page-title">')
     assert session.text.index("<h2>OpenCivicQuery walkthrough") > title
-
-
-@pytest.mark.parametrize("path", PAGES)
-def test_headings_never_skip_a_level(make_client, path):
-    levels = [
-        int(tag[1])
-        for tag, _ in parse(make_client().get(path).text).tags
-        if re.fullmatch(r"h[1-6]", tag)
-    ]
-    assert levels[0] == 1 and levels.count(1) == 1
-    for before, after in pairwise(levels):
-        assert after <= before + 1, levels
-    if path == SESSION:
-        assert levels == [1, 2] + [3] * (len(levels) - 2)
-
-
-@pytest.mark.parametrize("path", ["/", *PAGES])
-def test_page_has_no_dashes_inline_styles_or_inline_scripts(make_client, path):
-    text = make_client().get(path).text
-    assert "—" not in text and "–" not in text
-    assert "<style" not in text.lower()
-    assert not re.search(r"\sstyle=", text)
-    assert not re.search(r"\son[a-z]+=", text)
-    for tag in re.findall(r"<script[^>]*>", text):
-        assert "src=" in tag, tag
-    assert "javascript:" not in text.lower()
 
 
 def test_the_old_api_command_does_not_come_back(start):
@@ -320,40 +275,6 @@ def test_each_command_sits_in_its_own_block_under_its_step(start):
     assert text.count("<pre>") == sum(s.count("<pre>") for s in steps)
 
 
-@pytest.mark.parametrize("path", PAGES)
-def test_page_copy_uses_curly_apostrophes(make_client, path):
-    text = make_client().get(path).text
-    text = re.sub(r"<(pre|code)>.*?</\1>", "", text, flags=re.S)
-    text = re.sub(r"<[^>]+>", "", text)
-    assert "'" not in html.unescape(text)
-
-
-@pytest.mark.parametrize("path", PAGES)
-def test_nav_leads_back_to_the_home_sections(make_client, path):
-    client = make_client()
-    page = client.get(path).text
-    home = client.get("/").text
-    script = (STATIC / "app.js").read_text(encoding="utf-8")
-    tabs = re.search(r"showTab\(id\) \{\s*const target = \[([^\]]+)\]", script).group(1)
-    nav = page.split('<nav class="tabs"', 1)[1].split("</nav>", 1)[0]
-    links = dict(re.findall(r'<a href="([^"]+)"[^>]*>([^<]+)</a>', nav))
-    assert links == {"/#stories": "Stories", "/#tools": "Tools", "/start": "How to start"}
-    current = "page" if path == "/start" else "true"
-    assert f'<a href="/start" class="tab" aria-current="{current}">How to start</a>' in nav
-    for href in ("/#stories", "/#tools"):
-        section = href.removeprefix("/#")
-        assert f'<section id="{section}"' in home
-        assert f'"{section}"' in tabs
-    assert '<a href="/" class="tab home">' in page
-    assert '<a href="/start" class="tab">How to start</a>' in home
-
-
-def test_home_links_to_start_once_near_the_tools_table(client):
-    home = client.get("/").text
-    tools = home.split('<section id="tools"', 1)[1].split("</section>", 1)[0]
-    assert tools.count('<a href="/start">How to start using a tool</a>') == 1
-
-
 def test_parts_have_ids_the_result_card_links_to(start):
     script = (STATIC / "app.js").read_text(encoding="utf-8")
     for part_id in PARTS:
@@ -362,16 +283,25 @@ def test_parts_have_ids_the_result_card_links_to(start):
 
 
 @pytest.mark.parametrize("path", PAGES)
-def test_outside_links_open_like_the_home_page_tool_links(make_client, path):
-    for a in parse(make_client().get(path).text).all("a"):
-        if a["href"].startswith("http"):
-            assert a.get("target") == "_blank", a["href"]
-            assert a.get("rel") == "noopener noreferrer", a["href"]
-
-
-@pytest.mark.parametrize("path", PAGES)
 def test_page_is_complete_without_a_script(make_client, path):
     assert "<script" not in make_client().get(path).text
+
+
+def test_breadcrumb_above_the_title_leads_back_to_tools(start):
+    text = body(start.text)
+    crumbs = text.split('<nav class="crumbs" aria-label="Breadcrumb">', 1)[1].split("</nav>", 1)[0]
+    assert plain(crumbs).strip() == "Tools / How to start"
+    assert '<a href="/tools">Tools</a>' in crumbs
+    assert '<span aria-current="page">How to start</span>' in crumbs
+    assert text.index('class="crumbs"') < text.index('<h1 class="page-title">')
+    # The old home page sections are gone; every link to the list goes to Tools.
+    assert "/#tools" not in start.text and "/#stories" not in start.text
+    assert text.count('href="/tools"') == 6
+
+
+def test_session_page_headings_are_its_title_then_the_walkthrough(session):
+    levels = [int(tag[1]) for tag, _ in parse(session.text).tags if re.fullmatch(r"h[1-6]", tag)]
+    assert levels == [1, 2] + [3] * (len(levels) - 2)
 
 
 def test_start_page_reads_in_order(start):

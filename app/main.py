@@ -10,6 +10,7 @@ import logging
 import mimetypes
 import os
 import sys
+from pathlib import Path
 from typing import Any
 
 import anthropic
@@ -30,12 +31,24 @@ STATIC = ROOT / "static"
 BODY_READ_SECONDS = 15
 TEMPLATES = ROOT / "templates"
 TEMPLATE = TEMPLATES / "index.html"
+SOURCES_TEMPLATE = TEMPLATES / "sources.html"
+TOOLS_TEMPLATE = TEMPLATES / "tools.html"
+METHOD_TEMPLATE = TEMPLATES / "method.html"
+DATASET_TEMPLATE = TEMPLATES / "dataset.html"
 START_TEMPLATE = TEMPLATES / "start.html"
 SESSION_TEMPLATE = TEMPLATES / "opencivicquery.html"
 # Shared by every page, and the walkthrough made by scripts/copy_walkthrough.py.
 FOOTER = TEMPLATES / "footer.html"
 WALKTHROUGH = TEMPLATES / "walkthrough.html"
 COUNTS = ("stories", "entry_points", "tools")
+# The four sections in every page's masthead, in order. The site name leads
+# to the home page, so it has no link here.
+SECTIONS = (
+    ("/sources", "Sources"),
+    ("/tools", "Tools"),
+    ("/method", "Method"),
+    ("/dataset", "Dataset"),
+)
 
 SECURITY_HEADERS = {
     "Content-Security-Policy": (
@@ -120,7 +133,8 @@ def scope_counts(data: dict[str, Any]) -> dict[str, str]:
 
 
 def tool_counts(data: dict[str, Any]) -> dict[str, str]:
-    """The numbers on the How to start pages, counted from the tools list."""
+    """The numbers on the Tools page and the How to start pages, counted from
+    the tools list."""
     tools = [t for t in data.get("tools", []) if isinstance(t, dict)]
     services = [t for t in tools if t.get("kind") == "service"]
     counts = {
@@ -128,6 +142,7 @@ def tool_counts(data: dict[str, Any]) -> dict[str, str]:
         "TOOLS_CONNECTOR": sum(t.get("kind") == "ai connector" for t in tools),
         "TOOLS_SERVICE": len(services),
         "TOOLS_SERVICE_API": sum(t.get("ai_interface") in ("api", "both") for t in services),
+        "TOOLS_CODE": sum(t.get("kind") == "open-source code" for t in tools),
     }
     return {f"{{{{{key}}}}}": str(value) for key, value in counts.items()}
 
@@ -138,9 +153,38 @@ def fill(page: str, values: dict[str, str]) -> str:
     return page
 
 
-def shared_values(settings: Settings) -> dict[str, str]:
-    # The footer goes in first, so the site name in it, if any, is filled too.
+def masthead(section: str = "", *, within: bool = False, heading: bool = False) -> str:
+    """The site name, which leads home, and the four sections.
+
+    `section` is the path of the section the page belongs to. The page that is
+    the section itself marks its link as the current page; a page inside a
+    section (`within`, such as How to start inside Tools) marks the link as the
+    section it sits in. On the home page the site name is the page's heading.
+    """
+    tag = "h1" if heading else "p"
+    links = []
+    for path, label in SECTIONS:
+        current = ""
+        if path == section:
+            current = ' aria-current="true"' if within else ' aria-current="page"'
+        links.append(f'    <a href="{path}" class="tab"{current}>{label}</a>')
+    return "\n".join(
+        [
+            '<header class="wrap masthead">',
+            f'  <{tag} class="site-name"><a href="/" class="home">{{{{SITE_NAME}}}}</a></{tag}>',
+            '  <nav class="tabs" aria-label="Sections">',
+            *links,
+            "  </nav>",
+            "</header>",
+        ]
+    )
+
+
+def shared_values(settings: Settings, header: str) -> dict[str, str]:
+    # The masthead and the footer go in first, so the site name in them is
+    # filled too.
     return {
+        "{{MASTHEAD}}": header,
         "{{FOOTER}}": FOOTER.read_text(encoding="utf-8").rstrip("\n"),
         "{{ASSET_VERSION}}": asset_version(),
         "{{SITE_NAME}}": html.escape(settings.site_name),
@@ -150,18 +194,26 @@ def shared_values(settings: Settings) -> dict[str, str]:
 def render_index(settings: Settings) -> str:
     page = TEMPLATE.read_text(encoding="utf-8")
     values = {
-        **shared_values(settings),
+        **shared_values(settings, masthead(heading=True)),
         **scope_counts(guide_data()),
         "{{MAX_MESSAGE_CHARS}}": str(settings.max_message_chars),
     }
     return fill(page, values)
 
 
+def render_section(settings: Settings, template: Path, section: str) -> str:
+    """A page that is one of the four sections: Sources, Tools, Method, Dataset."""
+    return fill(
+        template.read_text(encoding="utf-8"),
+        {**shared_values(settings, masthead(section)), **tool_counts(guide_data())},
+    )
+
+
 def render_start(settings: Settings) -> str:
-    """The How to start page."""
+    """The How to start page, inside the Tools section."""
     return fill(
         START_TEMPLATE.read_text(encoding="utf-8"),
-        {**shared_values(settings), **tool_counts(guide_data())},
+        {**shared_values(settings, masthead("/tools", within=True)), **tool_counts(guide_data())},
     )
 
 
@@ -172,7 +224,7 @@ def render_session(settings: Settings) -> str:
         raise FileNotFoundError(f"{WALKTHROUGH} is missing (run scripts/copy_walkthrough.py)")
     page = fill(
         SESSION_TEMPLATE.read_text(encoding="utf-8"),
-        {**shared_values(settings), **tool_counts(guide_data())},
+        {**shared_values(settings, masthead("/tools", within=True)), **tool_counts(guide_data())},
     )
     return page.replace("{{WALKTHROUGH}}", WALKTHROUGH.read_text(encoding="utf-8").rstrip("\n"))
 
@@ -199,9 +251,16 @@ def create_app(settings: Settings | None = None, client: Any | None = None) -> S
     mimetypes.add_type("font/woff2", ".woff2")
     system = load_system(settings)
     catalog = Catalog.load(settings.data_path)
-    index_html = render_index(settings)
-    start_html = render_start(settings)
-    session_html = render_session(settings)
+    # Every page is made once, at startup, and served as it is.
+    pages = {
+        "/": render_index(settings),
+        "/sources": render_section(settings, SOURCES_TEMPLATE, "/sources"),
+        "/tools": render_section(settings, TOOLS_TEMPLATE, "/tools"),
+        "/method": render_section(settings, METHOD_TEMPLATE, "/method"),
+        "/dataset": render_section(settings, DATASET_TEMPLATE, "/dataset"),
+        "/start": render_start(settings),
+        "/start/opencivicquery": render_session(settings),
+    }
     limiter = Limiter(
         settings.visitor_requests_per_hour,
         settings.daily_request_ceiling,
@@ -215,17 +274,12 @@ def create_app(settings: Settings | None = None, client: Any | None = None) -> S
     def error(message: str, status: int, code: str) -> JSONResponse:
         return JSONResponse({"error": message, "code": code}, status, headers=SECURITY_HEADERS)
 
-    async def index(request: Request) -> Response:
-        headers = {**SECURITY_HEADERS, "Cache-Control": "no-cache"}
-        return HTMLResponse(index_html, headers=headers)
+    def page(text: str):
+        async def endpoint(request: Request) -> Response:
+            headers = {**SECURITY_HEADERS, "Cache-Control": "no-cache"}
+            return HTMLResponse(text, headers=headers)
 
-    async def start(request: Request) -> Response:
-        headers = {**SECURITY_HEADERS, "Cache-Control": "no-cache"}
-        return HTMLResponse(start_html, headers=headers)
-
-    async def session(request: Request) -> Response:
-        headers = {**SECURITY_HEADERS, "Cache-Control": "no-cache"}
-        return HTMLResponse(session_html, headers=headers)
+        return endpoint
 
     async def health(request: Request) -> Response:
         return JSONResponse({"ok": True})
@@ -266,9 +320,7 @@ def create_app(settings: Settings | None = None, client: Any | None = None) -> S
 
     return Starlette(
         routes=[
-            Route("/", index, methods=["GET"]),
-            Route("/start", start, methods=["GET"]),
-            Route("/start/opencivicquery", session, methods=["GET"]),
+            *(Route(path, page(text), methods=["GET"]) for path, text in pages.items()),
             Route("/healthz", health, methods=["GET"]),
             Route("/api/match", match, methods=["POST"]),
             Mount("/static", StaticWithHeaders(directory=STATIC), name="static"),

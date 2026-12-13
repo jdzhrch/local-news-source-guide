@@ -9,18 +9,12 @@
 <link rel="stylesheet" href="/static/style.css?v={{ASSET_VERSION}}">
 </head>
 <body>
-<header class="wrap masthead">
-  <p class="site-name"><a href="/" class="tab home">{{SITE_NAME}}</a></p>
-  <nav class="tabs" aria-label="Sections">
-    <a href="/#stories" class="tab">Stories</a>
-    <a href="/#tools" class="tab">Tools</a>
-    <a href="/start" class="tab" aria-current="page">How to start</a>
-  </nav>
-</header>
+{{MASTHEAD}}
 
 <main class="wrap start">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/tools">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">How to start</span></nav>
   <h1 class="page-title">How to start using a tool</h1>
-  <p class="intro">The Tools list has {{TOOLS_ALL}} tools of three types. Find your tool in the <a href="/#tools">Tools list</a> and look at its Type. Then read the part of this page for that type.</p>
+  <p class="intro">The Tools list has {{TOOLS_ALL}} tools of three types. Find your tool in the <a href="/tools">Tools list</a> and look at its Type. Then read the part of this page for that type.</p>
 
   <table class="start-types">
     <thead>
@@ -60,7 +54,7 @@
 
     <h3>Steps for any connector that runs on the web</h3>
     <ol class="steps">
-      <li>Open the tool’s page from the <a href="/#tools">Tools list</a> and find the connector’s address. It is a web address.</li>
+      <li>Open the tool’s page from the <a href="/tools">Tools list</a> and find the connector’s address. It is a web address.</li>
       <li>In your AI assistant, add a custom connector and paste that address.</li>
       <li>Open a new chat and ask your question in plain words.</li>
       <li>The first time the assistant uses the connector, it asks your permission. Allow it.</li>
@@ -97,7 +91,7 @@
 
     <h3>Way 1: use the website</h3>
     <ol class="steps">
-      <li>Open the service’s link in the <a href="/#tools">Tools list</a>.</li>
+      <li>Open the service’s link in the <a href="/tools">Tools list</a>.</li>
       <li>Find the search box. Type a place, a name or a topic.</li>
       <li>Open a result. Look for a table, a download button or a link to the original record.</li>
     </ol>
@@ -120,7 +114,7 @@
     <p>An API is a way for a program to ask a service for records and get them back as rows of data. The program can be a spreadsheet add-on, an AI connector or a short script. Only the script takes code.</p>
     <p>Every API starts the same way. You sign up and get a key. A key is a long code that works like a password: it tells the service who is asking. Keep it private.</p>
     <ol class="steps">
-      <li>In the <a href="/#tools">Tools list</a>, look at the column Works with AI assistants. “Through an API” or “API and MCP connector” means the service offers an API.</li>
+      <li>In the <a href="/tools">Tools list</a>, look at the column Works with AI assistants. “Through an API” or “API and MCP connector” means the service offers an API.</li>
       <li>Sign up on the service’s website and get a key.</li>
       <li>Look in the service’s own guide for a spreadsheet add-on or a connector. If it has one, use it, and you need no code. If it has neither, ask a colleague who codes, and send them the guide.</li>
     </ol>
@@ -155,7 +149,7 @@
 
     <h3>Steps for any open-source tool</h3>
     <ol class="steps">
-      <li>Open the tool’s link in the <a href="/#tools">Tools list</a>. Most go to a page on GitHub or a similar site. Find the README, the page of instructions.</li>
+      <li>Open the tool’s link in the <a href="/tools">Tools list</a>. Most go to a page on GitHub or a similar site. Find the README, the page of instructions.</li>
       <li>Install what the README asks for first, such as R or Python.</li>
       <li>Copy the install command from the README, paste it and press Enter.</li>
       <li>If the README asks for a key, get one from the site it names.</li>
@@ -185,7 +179,7 @@
     </div>
   </section>
 
-  <p class="closing">We ran the OpenCivicQuery session and the Census Reporter steps ourselves. The Shovels and congress steps come from each tool’s own pages, which we read on Dec. 13, 2026. We have not run those two.</p>
+  <p class="closing">I ran the OpenCivicQuery session and the Census Reporter steps myself. The Shovels and congress steps come from each tool’s own pages, which I read on Dec. 13, 2026. I have not run those two.</p>
 </main>
 
 {{FOOTER}}

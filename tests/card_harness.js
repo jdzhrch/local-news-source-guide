@@ -1,13 +1,15 @@
 const fs = require("fs");
 const { JSDOM } = require(process.env.JSDOM_REQUIRE);
 const R = process.env.ROOT;
+// The server puts the masthead in; here a stand-in carries the site name link.
 let html = fs.readFileSync(R + "/templates/index.html", "utf8")
+  .replace("{{MASTHEAD}}", '<header><h1><a href="/" class="home">Guide</a></h1></header>')
   .replace(/\{\{[A-Z_]+\}\}/g, "1").replace(/<script[^>]*><\/script>/, "");
 const dom = new JSDOM(html, { runScripts: "dangerously", url: "http://localhost/" });
 const w = dom.window;
 w.fetch = () => Promise.reject(new Error("no fetch"));
 const src = fs.readFileSync(R + "/static/app.js", "utf8") +
-  "\nwindow.__x = { renderMatch, indexData, guide, setupAsk, renderStories, renderTools, lookup };";
+  "\nwindow.__x = { renderMatch, indexData, guide, setupAsk, lookup };";
 const sc = w.document.createElement("script"); sc.textContent = src; w.document.head.append(sc);
 const data = JSON.parse(fs.readFileSync(R + "/static/data/guide-data.json", "utf8"));
 w.__x.setupAsk();
@@ -133,6 +135,18 @@ out.recToolCount = new Set([...(recPoint.tools_named || []), ...(recPoint.tools_
 // 7. tool card wording
 const tc = card({ kind: "tool", tool: "CivicBand (civic.band) and clerk-fetchers" });
 out.toolRows = [...tc.querySelectorAll("ul.rows li")].map((li) => li.textContent);
+// 17. the site name returns to the opening in place on a plain click only
+const home = w.document.querySelector(".home");
+w.document.getElementById("ask").classList.add("asked");
+const modified = new w.MouseEvent("click", { bubbles: true, cancelable: true, metaKey: true });
+home.dispatchEvent(modified);
+const plainClick = new w.MouseEvent("click", { bubbles: true, cancelable: true });
+home.dispatchEvent(plainClick);
+out.homeClick = {
+  modifiedKept: !modified.defaultPrevented,
+  plainPrevented: plainClick.defaultPrevented,
+  asked: w.document.getElementById("ask").classList.contains("asked"),
+};
 // 8. a kind named like a built-in property
 out.lookup = [w.__x.lookup({ a: 1 }, "constructor"), w.__x.lookup({ a: 1 }, "a")];
 const odd = card({ kind: "constructor", reading: "" });
@@ -143,13 +157,6 @@ out.weirdRow = card({ kind: "record", entry_points: ["Weird"] }).querySelector("
 // 9. card headings and the off-task message carry no explanations
 out.headings = [...w.document.querySelectorAll("article h3")].map((h) => h.textContent);
 out.offTask = card({ kind: "off_task", reading: "" }).querySelector(".reading").textContent;
-// 10. the Tools tab renders, with each tool's type
-w.__x.renderTools(data);
-out.toolCount = w.document.querySelector("#tool-count").textContent;
-out.toolTypes = [...new Set([...w.document.querySelectorAll('#tool-rows td[data-label="Type"]')].map((td) => td.textContent))].sort();
-// 4. the Stories tab counts questions answered
-w.__x.renderStories(data);
-out.storyCount = w.document.querySelector("#story-list .story .story-n").textContent;
 // 15. one link to the How to start page wherever a result lists tools
 const startLinks = (art) => [...art.querySelectorAll("a")].filter((a) => a.textContent === "How to start using a tool").map((a) => a.getAttribute("href"));
 const kindOf = (kind) => data.tools.find((t) => t.kind === kind).name;
@@ -169,14 +176,4 @@ out.startLinks = {
 out.toolStartLinks = data.tools.map((t) => ({
   kind: t.kind, ai: t.ai_interface, links: startLinks(card({ kind: "tool", tool: t.name })),
 }));
-// 16. each type's short label on a tool card, beside the Tools tab's Type
-// cell for the same tool
-const typeCell = (name) => [...w.document.querySelectorAll("#tool-rows tr")]
-  .find((tr) => tr.querySelector('td[data-label="Tool"]').firstChild.textContent === name)
-  .querySelector('td[data-label="Type"]').textContent;
-out.kindLabels = [...new Set(data.tools.map((t) => t.kind))].sort().map((kind) => {
-  const name = kindOf(kind);
-  const meta = card({ kind: "tool", tool: name }).querySelector(".tool-head .meta").textContent;
-  return { kind, tool: name, card: meta.split(", ")[0], table: typeCell(name) };
-});
 process.stdout.write(JSON.stringify(out));

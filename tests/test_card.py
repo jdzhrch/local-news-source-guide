@@ -58,7 +58,7 @@ def test_downgraded_match_says_nothing_matched(page):
 
 def test_tools_for_a_kind_say_how_many_places_they_cover_and_show_limits(page):
     assert page["kindSummary"] == (
-        "11 tools in our list say they cover 10 of the 12 places to get this; "
+        "11 tools in my list say they cover 10 of the 12 places to get this; "
         "no tool covers the other 2."
     )
     recap = [r for r in page["kindRows"] if r.startswith("RECAP")]
@@ -68,16 +68,16 @@ def test_tools_for_a_kind_say_how_many_places_they_cover_and_show_limits(page):
 def test_tools_for_a_kind_with_one_place_name_it_as_the_one_place(page):
     cases = page["kindCases"]
     summary, tools = cases["oneMany"]
-    assert summary == f"{tools} tools in our list say they cover the 1 place to get this."
-    assert cases["oneSingle"] == "1 tool in our list says it covers the 1 place to get this."
-    assert cases["oneBare"] == "No tool in our list says it covers the 1 place to get this."
+    assert summary == f"{tools} tools in my list say they cover the 1 place to get this."
+    assert cases["oneSingle"] == "1 tool in my list says it covers the 1 place to get this."
+    assert cases["oneBare"] == "No tool in my list says it covers the 1 place to get this."
 
 
 def test_tools_for_a_kind_with_two_or_no_places_keep_their_wording(page):
     cases = page["kindCases"]
     summary, tools = cases["two"]
-    assert summary == f"{tools} tools in our list say they cover all 2 places to get this."
-    assert cases["zero"] == "No tool in our list says it covers any of the 0 places to get this."
+    assert summary == f"{tools} tools in my list say they cover all 2 places to get this."
+    assert cases["zero"] == "No tool in my list says it covers any of the 0 places to get this."
 
 
 def test_an_unidentified_source_always_goes_last(page):
@@ -147,28 +147,12 @@ def test_kinds_named_like_built_in_properties_do_not_crash(page):
     assert "Weird" in page["weirdRow"]
 
 
-def test_stories_tab_counts_questions_answered(page):
-    assert page["storyCount"].endswith("questions answered")
-
-
 def test_card_headings_and_off_task_message_carry_no_explanations(page):
     assert set(page["headings"]) >= {"Sources", "Tools"}
     assert not any("first" in h for h in page["headings"])
     assert page["offTask"] == (
         "The guide cannot help with that. Ask about a beat, a story or a kind of record."
     )
-
-
-def test_tools_tab_renders_every_tool_with_its_type(page):
-    assert page["toolCount"].startswith("Showing ")
-    assert page["toolTypes"] == ["AI connector", "Open-source code", "Service"]
-
-
-def test_card_labels_name_the_same_types_as_the_tools_tab(page):
-    labels = page["kindLabels"]
-    assert [x["kind"] for x in labels] == ["ai connector", "open-source code", "service"]
-    for x in labels:
-        assert x["card"].lower() == x["table"].lower(), x
 
 
 DATA = json.loads((ROOT / "static" / "data" / "guide-data.json").read_text(encoding="utf-8"))
@@ -239,3 +223,7 @@ def test_every_tool_card_links_to_the_part_for_its_type(page):
     # Every service goes to the one Service part, whatever its API column says.
     interfaces = {t["ai"] for t in cards if t["kind"] == "service"}
     assert {"api", "both", "none", "not stated"} <= interfaces
+
+
+def test_site_name_returns_to_the_opening_on_a_plain_click_only(page):
+    assert page["homeClick"] == {"modifiedKept": True, "plainPrevented": True, "asked": False}

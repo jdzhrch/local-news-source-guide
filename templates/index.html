@@ -10,14 +10,7 @@
 <script src="/static/app.js?v={{ASSET_VERSION}}" defer></script>
 </head>
 <body data-max-chars="{{MAX_MESSAGE_CHARS}}">
-<header class="wrap masthead">
-  <h1 class="site-name"><a href="#ask" class="tab home">{{SITE_NAME}}</a></h1>
-  <nav class="tabs" aria-label="Sections">
-    <a href="#stories" class="tab">Stories</a>
-    <a href="#tools" class="tab">Tools</a>
-    <a href="/start" class="tab">How to start</a>
-  </nav>
-</header>
+{{MASTHEAD}}
 
 <main class="wrap">
   <section id="ask" class="panel" aria-labelledby="ask-title">
@@ -44,53 +37,6 @@
       </ul>
     </div>
     <div id="result" class="result"></div>
-  </section>
-
-  <section id="stories" class="panel" aria-labelledby="stories-title" hidden>
-    <div class="panel-head">
-      <h2 id="stories-title">Stories and the sources they used</h2>
-      <label class="filter"><span>Search stories, outlets or sources</span>
-        <input type="search" id="story-search" placeholder="e.g. police, budget, eviction">
-      </label>
-    </div>
-    <p id="story-count" class="count"></p>
-    <div id="story-list" class="story-list"></div>
-  </section>
-
-  <section id="tools" class="panel" aria-labelledby="tools-title" hidden>
-    <div class="panel-head">
-      <h2 id="tools-title">Tools</h2>
-      <div class="filters">
-        <label class="filter"><span>Search</span>
-          <input type="search" id="tool-search" placeholder="e.g. meetings, courts, California">
-        </label>
-        <label class="filter"><span>Price</span>
-          <select id="tool-price">
-            <option value="">Any price</option>
-            <option value="free">Free</option>
-            <option value="free tier plus paid">Free tier plus paid</option>
-            <option value="paid">Paid</option>
-            <option value="price not public">Price not public</option>
-          </select>
-        </label>
-        <label class="filter"><span>Type</span>
-          <select id="tool-kind">
-            <option value="">Any type</option>
-            <option value="service">Service</option>
-            <option value="ai connector">AI connector</option>
-            <option value="open-source code">Open-source code</option>
-          </select>
-        </label>
-      </div>
-    </div>
-    <p class="start-note"><a href="/start">How to start using a tool</a></p>
-    <p id="tool-count" class="count"></p>
-    <table class="tools">
-      <thead>
-        <tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Price</th><th scope="col">What the tool says it covers</th><th scope="col">What it gives</th><th scope="col">Works with AI assistants</th></tr>
-      </thead>
-      <tbody id="tool-rows"></tbody>
-    </table>
   </section>
 </main>
 

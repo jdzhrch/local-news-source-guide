@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources · {{SITE_NAME}}</title>
+<meta name="description" content="Every place to get the government records that award-winning San Francisco stories used, the most used first, with where to get each one and the tools that say they cover it.">
+<link rel="preload" href="/static/fonts/SchibstedGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/style.css?v={{ASSET_VERSION}}">
+<script src="/static/app.js?v={{ASSET_VERSION}}" defer></script>
+</head>
+<body>
+{{MASTHEAD}}
+
+<main class="wrap">
+  <section class="panel" aria-labelledby="sources-title">
+    <div class="panel-head">
+      <h1 id="sources-title">Sources</h1>
+      <div class="filters">
+        <label class="filter"><span>Search</span>
+          <input type="search" id="source-search" placeholder="e.g. police, budget, eviction">
+        </label>
+        <label class="filter"><span>Type</span>
+          <select id="source-kind">
+            <option value="">Any type</option>
+            <option value="agency website">Agency website</option>
+            <option value="court">Court records</option>
+            <option value="system">Database or search system</option>
+            <option value="meetings">Meetings</option>
+            <option value="press office">Press office</option>
+            <option value="records request">Records request</option>
+            <option value="unidentifiable">Not identified</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <p id="source-count" class="count"></p>
+    <table class="list sources-list">
+      <thead>
+        <tr><th scope="col">Source</th><th scope="col">Type</th><th scope="col">Where to get it</th><th scope="col">Stories that used it</th><th scope="col">Tools that say they cover it</th></tr>
+      </thead>
+      <tbody id="source-rows"></tbody>
+    </table>
+  </section>
+</main>
+
+{{FOOTER}}
+</body>
+</html>

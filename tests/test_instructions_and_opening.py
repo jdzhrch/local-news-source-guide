@@ -19,7 +19,7 @@ PLACEHOLDER = "Your beat, your story, or the record you need"
 # The page's one fixed note: the first footer line.
 FOOTER = (
     "The AI model’s match can be wrong. "
-    "A tool’s coverage is the tool’s own claim. We did not check those claims."
+    "A tool’s coverage is the tool’s own claim. I did not check those claims."
 )
 OLD_FOOTER = "we did not test the tools"
 
@@ -38,7 +38,8 @@ def test_instructions_have_no_placeholders_left():
 def test_footer_has_the_fixed_note_then_the_four_line_block(make_client):
     client = make_client()
     footers = set()
-    for path in ("/", "/start", "/start/opencivicquery"):
+    pages = ("/", "/sources", "/tools", "/method", "/dataset", "/start", "/start/opencivicquery")
+    for path in pages:
         page = client.get(path).text
         footer = html.unescape(page.split("<footer", 1)[1].split("</footer>", 1)[0])
         assert footer.count("<p") == 1

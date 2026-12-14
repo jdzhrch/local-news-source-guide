@@ -1,18 +1,22 @@
-# Government sources in award-winning San Francisco stories
+# Government records in award-winning San Francisco stories
 
 ## 1. What this is
 
-This is the reference for a reporter’s guide. A reporter says what they cover. Use this file to find award-winning San Francisco stories on that beat, list the government sources those stories used and which stories used each, and say where to get each source.
+This is the reference for a reporter’s guide. A reporter says what they cover. Use this file to find award-winning San Francisco stories on that beat, list the sources of the government records those stories used and which stories used each, and say where to get each source.
 
-Scope: 57 award-winning stories about San Francisco, each of which used at least one government source. They contain 295 source uses (one story using one entry point) at 200 entry points, made up of 478 recorded sources. Section 4 lists 118 outside tools that describe themselves as offering government records.
+Scope: 56 award-winning stories about San Francisco, each of which used at least one government record.
+The stories hold 474 government records.
+The records come from 195 sources (called entry points in the data).
+There are 291 uses (one story using one source).
+Section 4 lists 118 tools, each as its own pages describe it.
 
-Entry points by kind: system 15; agency website 70; meetings 10; court 12; records request 33; press office 41; unidentifiable 19.
-Source uses by kind: system 34; agency website 102; meetings 18; court 19; records request 40; press office 55; unidentifiable 27.
-Entry points by level: city 78; federal 61; other local 25; state 36.
+Sources by type: system 15; agency website 67; meetings 10; court 10; records request 34; press office 40; unidentifiable 19.
+Uses by type: system 34; agency website 99; meetings 18; court 17; records request 42; press office 54; unidentifiable 27.
+Sources by level: city 78; federal 60; other local 22; state 35.
 
 Definitions:
-- Government source: a record or statement from a public body (city, county, school or special district, state or federal agency, legislature, court). Interviews with officials, leaked records and non-government material are not included.
-- Entry point: one place a reporter or tool can go for government information. Kinds:
+- Government record: a document or statement from a public body (city, county, school or special district, state or federal agency, legislature, court). Interviews with officials, leaked records and non-government material are not included.
+- Source: one place where a reporter can get one kind of government information. The data calls it an entry point. Its type is the data column `kind`. There are seven types:
   - system: one database or search system with its own way to query or download (an open data portal, a legislation system, a court docket system)
   - agency website: one agency’s website and publications
   - meetings: one public body’s meetings: agendas, minutes, video, votes
@@ -20,20 +24,20 @@ Definitions:
   - records request: one agency’s channel for public records requests (archive retrieval counts here)
   - press office: one agency’s replies to reporters
   - unidentifiable: the story does not say where the information came from
-- Level: the level of government that holds the entry point (city, other local, state, federal).
-- Need: the question the source answered for the story.
-- Tools: what a tool covers is always the tool’s own statement, not checked here. "Names this source" means the tool’s own pages name this entry point. "Says it covers this kind of source" means the tool claims the class of records the entry point belongs to.
+- Level: the level of government that holds the source (city, other local, state, federal).
+- Need: the question the record answered for the story.
+- Tools: what a tool covers is always the tool’s own statement, not checked here. "Names this source" means the tool’s own pages name this source. "Says it covers a whole group this source belongs to" means the tool claims a whole class of sources that includes this one (for example, every state legislature).
 
-Tool method: Tool descriptions come from each tool’s own pages and documentation, read between 2026-12-01 and 2026-12-13. "Not stated" means the pages read did not say. Nothing about a tool was verified by using it.
+Tool method: I described each tool from its own pages and documentation, which I read between 2026-12-01 and 2026-12-13. "Not stated" means the pages I read do not say. I did not verify a tool’s coverage by using the tool.
 
-How to answer: match the reporter’s beat to story titles, award categories, notes and needs in section 2. Then list the entry points those stories used, with story numbers, and the "Where to get it" line from section 3. Mention tools only as their own claims.
+How to answer: match the reporter’s beat to story titles, award categories, notes and needs in section 2. Then list the sources those stories used, with story numbers, and the "Where to get it" line from section 3. Mention tools only as their own claims.
 
 ## 2. Stories
 
-Format: story number, title (when the article’s own headline differs, the award entry title and the headline follow on their own lines); outlet and whether the story is about San Francisco (yes or partly); awards as program (organizer), year, category, division, placing; link; note; then each entry point the story used with its kind, and under it each source as "need -> source".
+Format: story number, title (when the article’s own headline differs, the award entry title and the headline follow on their own lines); outlet and whether the story is about San Francisco (yes or partly); awards as program (organizer), year, category, division, placing; link; note; then each source the story used with its type, and under it each record as "need -> record".
 
 ### Story 1: Fake Red Curbs Cause Confusion in San Francisco
-Outlet: KQED Public Radio | About San Francisco: yes
+Outlet: KQED | About San Francisco: yes
 Awards: Greater Bay Area Journalism Awards (San Francisco Press Club), 2025, Feature Story/Light Subject, Radio/Podcast, Second Place
 Link: https://www.kqed.org/news/12025187/fake-red-zones-cause-confusion-for-san-francisco-drivers
 Note: KQED reports that an unknown person painted fake red no-parking curbs, complete with SFMTA stencils, at corners in San Francisco’s Richmond District, and SFMTA confirmed it did not paint them.
@@ -51,7 +55,7 @@ Note: KQED reports that an unknown person painted fake red no-parking curbs, com
 Outlet: Mission Local | About San Francisco: yes
 Awards: Greater Bay Area Journalism Awards (San Francisco Press Club), 2025, Business/Technology Story, Print/Digital - Small Newsroom, First Place
 Link: https://missionlocal.org/2025/01/from-1000-to-zero-the-loss-of-public-news-racks-in-san-francisco/
-Note: Mission Local reports that San Francisco will remove its last city-owned news racks by February, and that seniors and non-English readers who rely on print papers lose the most.
+Note: Mission Local reports that San Francisco will remove its last city-owned news rack by the end of February 2025, and that seniors and non-English speakers who prefer print papers are affected most.
 - San Francisco Board of Supervisors website [agency website]
   - Whether a 2002 city ordinance let the rack company put ads on the back of half the racks -> Ordinance 76-02
 - San Francisco Public Works website [agency website]
@@ -77,20 +81,20 @@ Note: The San Francisco Standard reports that hot dog vendors have multiplied on
   - How many human trafficking incidents the city found each year from 2018 to 2023 and how many reached court -> Report released Oct. 30 on San Francisco’s work against human trafficking
 
 ### Story 23: EXCLUSIVE: S.F. Department of Public Health head: ‘Public drug use is really a problem for other people’
-Outlet: The Voice of SF | The Voice of San Francisco | About San Francisco: yes
+Outlet: The Voice of San Francisco | About San Francisco: yes
 Awards: California Journalism Awards (California News Publishers Association), 2025, Homelessness Reporting, Division 7, First Place; Greater Bay Area Journalism Awards (San Francisco Press Club), 2025, Feature Story/Serious Subject, Print/Digital - Small Newsroom, Third Place
 Link: https://thevoicesf.org/exclusive-s-f-department-of-public-health-head-public-drug-use-is-really-a-problem-for-other-people/
-Note: The Voice of SF reports on a leaked 2023 recording of a city harm reduction meeting where health official Hillary Kunins and nonprofit providers discussed public drug use and funding.
+Note: The Voice of San Francisco reports on a leaked 2023 recording of a city harm reduction meeting where health official Hillary Kunins and nonprofit providers discussed public drug use and funding.
 - San Francisco Department of Public Health website [agency website]
   - What the city’s request for proposals to harm reduction providers asked for and how much it was worth -> Harm reduction request for proposals (up to $8 million)
 
 ### Story 42: Muni riders face summer service cuts as SFMTA grapples with budget crisis
 Award entry title: Muni riders face summer service cuts as SFMTA grapples with budget crisis
 Headline: Muni service cuts coming this summer as SFMTA faces budget shortfall
-Outlet: The Voice of SF | About San Francisco: yes
+Outlet: The Voice of San Francisco | About San Francisco: yes
 Awards: California Journalism Awards (California News Publishers Association), 2025, Transportation Reporting, Division 7, Third Place
 Link: https://thevoicesf.org/muni-service-cuts-coming-this-summer-as-sfmta-faces-budget-shortfall/
-Note: The Voice of SF reports that the SFMTA board voted 4-3 to shorten or merge several Muni lines from June 21 to help close a $50 million budget deficit.
+Note: The Voice of San Francisco reports that the SFMTA board voted 4-3 to shorten or merge several Muni lines from June 21 to help close a $50 million budget deficit.
 - San Francisco Municipal Transportation Agency Board of Directors meetings [meetings]
   - Whether the transit agency’s board voted to cut Muni service this summer and which routes would be shortened or merged -> SFMTA Board of Directors vote on service cuts (4-3), early April 2025 meeting
   - What directors said at the board’s previous meeting in March about cutting service versus using reserves -> SFMTA Board of Directors meeting, March 2025
@@ -108,7 +112,7 @@ Note: The Bay Area Reporter reports that the women’s soccer team Bay FC chose 
 ### Story 70: Sidelined After Service: What Federal Cuts Mean for Veterans
 Award entry title: Sidelined After Service: What Federal Cuts Mean for Veterans
 Headline: Veterans Say VA Staffing Cuts Are Worsening Their Lives
-Outlet: San Francisco Public Press | About San Francisco: yes
+Outlet: San Francisco Public Press | About San Francisco: partly
 Awards: Greater Bay Area Journalism Awards (San Francisco Press Club), 2025, Podcast News, Radio/Podcast, Second Place
 Link: https://www.sfpublicpress.org/veterans-say-va-staffing-cuts-are-worsening-their-lives/
 Note: The San Francisco Public Press reports that Trump administration job cuts at the Department of Veterans Affairs and other federal agencies are hurting Bay Area veterans and their services.
@@ -123,7 +127,7 @@ Note: The San Francisco Public Press reports that Trump administration job cuts 
 - U.S. District Court for the Northern District of California [court]
   - Whether a federal judge in San Francisco reversed the probationary worker firings in March -> Mid-March 2025 federal judge order reversing probationary firings
   - Whether a second federal judge in San Francisco halted the layoff plans in May and when a hearing was set -> May 2025 federal judge order halting mass layoff plans for two weeks
-- San Francisco Veterans Affairs Commission press office [press office]
+- San Francisco Veterans Affairs Council press office [press office]
   - What a member of the city’s veterans commission says veterans are feeling about the VA cuts -> Remarks by Veterans Affairs Commission member Ikram Mansori
 - U.S. Department of Veterans Affairs press office [press office]
   - Whether the veterans department plans to cut jobs and how it justifies the cuts -> Email from VA Press Secretary Pete Kasperowicz, May 16
@@ -132,7 +136,7 @@ Note: The San Francisco Public Press reports that Trump administration job cuts 
 ### Story 72: Immigration Enforcement Surge in the Bay Area Sparks Heated Protests
 Award entry title: Immigration Enforcement Surge in the Bay Area Sparks Heated Protests
 Headline: 2 Arrests at Coast Guard Base Blockade During Trump Immigration Crackdown
-Outlet: KQED News | About San Francisco: partly
+Outlet: KQED | About San Francisco: partly
 Awards: Excellence in Journalism Awards (Society of Professional Journalists, Northern California Chapter), 2026, BREAKING NEWS, Radio/Audio/Podcast, Winner
 Link: https://www.kqed.org/news/12061191/activists-federal-agents-clash-at-coast-guard-base-during-immigration-crackdown
 Note: KQED reports that hundreds of Bay Area protesters blockaded the entrance to Coast Guard Island in Alameda after federal border agents arrived there, and that police arrested two people.
@@ -153,7 +157,7 @@ Note: KQED reports that hundreds of Bay Area protesters blockaded the entrance t
 
 ### Story 76: Exposed: The Human Radiation Experiments at Hunters Point
 Award entry title: Exposed: The Human Radiation Experiments at Hunters Point
-Headline: Navy Lab in SF Became Hub for Human Radiation Experiments
+Headline: How a San Francisco Navy Lab Became a Hub for Human Radiation Experiments
 Outlet: San Francisco Public Press | About San Francisco: yes
 Awards: Greater Bay Area Journalism Awards (San Francisco Press Club), 2025, Investigative Reporting, Radio/Podcast, First Place; Greater Bay Area Journalism Awards (San Francisco Press Club), 2025, Investigative Reporting, Print/Digital - Small Newsroom, First Place; SEJ Awards for Reporting on the Environment (Society of Environmental Journalists), 2026, OUTSTANDING EXPLANATORY REPORTING, SMALL, First Honorable Mention
 Link: https://www.sfpublicpress.org/exposed-part-1-how-a-san-francisco-navy-lab-became-a-hub-for-human-radiation-experiments/
@@ -232,7 +236,7 @@ Note: The San Francisco Public Press reports that the Navy’s radiation lab at 
   - Whether the environmental firm’s supervisors were convicted of faking soil samples at the shipyard -> Federal criminal case against two supervisors of the Navy cleanup contractor
 
 ### Story 77: Train Nerds Taking Over BART This Weekend for Trendy Sport: Speedrunning
-Outlet: KQED | KQED-FM | About San Francisco: partly
+Outlet: KQED | About San Francisco: partly
 Awards: Regional Edward R. Murrow Awards: Region 2 (Radio Television Digital News Association), 2026, Excellence in Writing, Radio | Large Market, Winner; PMJA Annual Awards Competition (Public Media Journalists Association), 2026, Human Interest Feature, Div. E, 2nd Place
 Link: https://www.kqed.org/news/12055296/train-nerds-taking-over-bart-this-weekend-for-trendy-sport-speedrunning
 Note: KQED reports that a group of Bay Area high schoolers organized a mass attempt to visit every BART station as fast as possible, a transit hobby called speedrunning.
@@ -281,8 +285,6 @@ Note: The San Francisco Chronicle reports that asylum seekers in Bay Area immigr
   - What the immigration court system says about cutting its backlog -> Statement from Executive Office for Immigration Review spokesperson Kathryn Mattingly
 
 ### Story 105: On Day 200, residents see progress and challenges in S.F.’s efforts at 16th St.
-Award entry title: On Day 200, residents see progress and challenges in S.F.’s efforts at 16th St.
-Headline: Residents see progress and challenges in S.F.’s efforts at 16th St.
 Outlet: Mission Local | About San Francisco: yes
 Awards: Local News Awards (Report for America), 2026, Solutions-based Journalism, 3rd
 Link: https://missionlocal.org/2025/09/sf-16th-street-day-200-progress-and-challenges/
@@ -300,10 +302,10 @@ Note: Mission Local reports that 200 days into Mayor Daniel Lurie’s cleanup at
   - How the Mission street team directs ambassadors and what it says about street vending -> Statements from the head of the Mission street team
 
 ### Story 109: Muni riders flood transit agency with operator praise on Transit Driver Appreciation Day
-Outlet: The Voice of SF | About San Francisco: yes
+Outlet: The Voice of San Francisco | About San Francisco: yes
 Awards: California Journalism Awards (California News Publishers Association), 2025, Transportation Reporting, Division 7, First Place
 Link: https://thevoicesf.org/muni-riders-flood-transit-agency-with-operator-praise-on-transit-driver-appreciation-day/
-Note: The Voice of SF reports that Muni riders sent the SFMTA 282 operator commendations in March, up from 112 a year earlier, after an operator promoted Transit Driver Appreciation Day.
+Note: The Voice of San Francisco reports that Muni riders sent the SFMTA 282 operator commendations in March, up from 112 a year earlier, after an operator promoted Transit Driver Appreciation Day.
 - San Francisco Board of Supervisors legislation (Legistar) [system]
   - Whether the Board of Supervisors approved a resolution recognizing Transit Driver Appreciation Day -> Resolution recognizing Transit Driver Appreciation Day
 - San Francisco Municipal Transportation Agency website [agency website]
@@ -318,7 +320,7 @@ Link: https://www.eltimpano.org/english/immigration/invisible-in-the-data-a-maya
 Note: El Tímpano reports on a Maya family from Guatemala who lived in Oakland, were deported after an ICE check-in in San Francisco, and now struggle to rebuild in Guatemala.
 - U.S. Citizenship and Immigration Services website [agency website]
   - How large the backlog of U visa applications is -> USCIS U visa statistics, fiscal year 2025 quarter 2
-- San Francisco Immigration Court [court]
+- Executive Office for Immigration Review records requests [records request]
   - Whether an immigration judge denied the family’s asylum claim and ordered removal in April 2024 and what happened on appeal -> Immigration court records for the family’s asylum case
   - What evidence the family’s asylum file holds about the 2016 shooting in Guatemala and the family’s fear of return -> Asylum case court records and asylum declaration
 - U.S. Immigration and Customs Enforcement records requests [records request]
@@ -362,7 +364,7 @@ Note: El Tímpano reports that a 2025 federal law will drop about 100,000 lawful
 
 ### Story 134: San Francisco’s Latino RV Families Fight Displacement
 Award entry title: San Francisco’s Latino RV Families Fight Displacement
-Headline: SF is weaponizing parking to dismantle RV communities. Here’s how it started
+Headline: San Francisco is weaponizing parking rules to displace RV communities. Here’s how it started
 Outlet: El Tecolote | About San Francisco: yes
 Awards: California Journalism Awards (California News Publishers Association), 2025, Investigative Reporting, Division 6, Fifth Place
 Link: https://eltecolote.org/content/en/sf-rv-crackdown-weaponized-parking/
@@ -494,10 +496,10 @@ Note: The Mercury News reports that Bay Area workers who cut quartz countertops 
   - What a quartz vendor claimed in court and how company and worker lawsuits are proceeding in one worker’s case -> Court filings in the worker’s lawsuit, including All Natural Stone filing and subsidiaries’ suits against shops
 
 ### Story 156: Exclusive: California Department of Corrections ignored serious felony violations in Troy McAlister case
-Outlet: The Voice of SF | About San Francisco: yes
+Outlet: The Voice of San Francisco | About San Francisco: yes
 Awards: California Journalism Awards (California News Publishers Association), 2025, In-Depth Reporting, Division 7, Third Place
 Link: https://thevoicesf.org/exclusive-california-department-of-corrections-ignored-serious-felony-violations-in-troy-mcalister-case/
-Note: The Voice of SF reports that state parole agents did not act on several 2020 arrests of a parolee before he killed two pedestrians in San Francisco.
+Note: The Voice of San Francisco reports that state parole agents did not act on several 2020 arrests of a parolee before he killed two pedestrians in San Francisco.
 - California Legislative Information [system]
   - Which serious felonies are grounds for revoking parole -> Penal Code 3010.10
 - Office of the Governor of California website [agency website]
@@ -520,12 +522,10 @@ Note: The Voice of SF reports that state parole agents did not act on several 20
   - What Daly City police did after the carjacking report -> Statement from Daly City Police
 
 ### Story 185: New shoes, baby steps, and 'too much to lose' at Tenderloin community court
-Award entry title: New shoes, baby steps, and 'too much to lose' at Tenderloin community court
-Headline: 'Too much to lose’ at S.F.'s Tenderloin community treatment court
 Outlet: Mission Local | About San Francisco: yes
 Awards: Greater Bay Area Journalism Awards (San Francisco Press Club), 2025, Criminal Justice, Print/Digital - Small Newsroom, First Place
 Link: https://missionlocal.org/2025/02/sf-tenderloin-community-alternative-drug-court/
-Note: Mission Local reports on the Community Treatment Court in the Tenderloin, where people charged with misdemeanors and nonviolent felonies can clear their records if they finish a treatment plan.
+Note: Mission Local reports on the Community Treatment Court, which hears misdemeanors and nonviolent felonies committed in the Tenderloin, SoMa, Union Square and Civic Center, and clears the records of eligible defendants who complete a treatment plan.
 - San Francisco Superior Court website [agency website]
   - Which collaborative courts San Francisco has -> San Francisco Superior Court collaborative courts programs list (January 2019)
   - How many defendants the community court handled between 2009 and 2020 -> Community Justice Center fact sheet 2020
@@ -533,7 +533,7 @@ Note: Mission Local reports on the Community Treatment Court in the Tenderloin, 
   - How many defendants were referred to, graduated from and are still in the community court in 2024 -> Statements from Melanie Kushnir-Pappalardo, director of collaborative courts
 
 ### Story 188: Bay Area’s unhoused community finds shelter and support at SFO
-Outlet: KALW | KALW Public Media | About San Francisco: partly
+Outlet: KALW | About San Francisco: partly
 Awards: Excellence in Journalism Awards (Society of Professional Journalists, Northern California Chapter), 2026, INVESTIGATIVE REPORTING, radio/audio/podcast, small division, Winner; PMJA Annual Awards Competition (Public Media Journalists Association), 2026, Enterprise, Div. C, 2nd Place
 Link: https://www.kalw.org/2025-12-18/bay-areas-unhoused-community-finds-shelter-and-support-at-sfo
 Note: KALW reports that unhoused people stay for nights or months at San Francisco International Airport, and follows an airport worker and a LifeMoves case manager who help them find shelter.
@@ -565,7 +565,7 @@ Note: KRON4 reports that more whales now enter San Francisco Bay and stay longer
 
 ### Story 190: Officials look on as Alice Griffith housing project falls apart. Why?
 Award entry title: Officials look on as Alice Griffith housing project falls apart. Why?
-Headline: Bayview public housing built in 2017 is already falling apart. Why?
+Headline: Bayview’s Alice Griffith housing was built in 2017. It’s already falling apart. Why?
 Outlet: Mission Local | About San Francisco: yes
 Awards: California Journalism Awards (California News Publishers Association), 2025, Enterprise News Story or Series, Division 3, Second Place
 Link: https://missionlocal.org/2025/05/bayviews-alice-griffith-housing-was-built-in-2017-its-already-falling-apart-why/
@@ -589,7 +589,7 @@ Note: Mission Local reports that the Alice Griffith public housing complex in Ba
 
 ### Story 192: Supe Candidate Michael Lai’
 Award entry title: Supe Candidate Michael Lai’
-Headline: Supe candidate Lai touts daycare startup. Teachers recall disorder.
+Headline: Supe candidate Michael Lai touts his education startup. Teachers recall low wages, disorder and collapse.
 Outlet: Mission Local | About San Francisco: yes
 Awards: Greater Bay Area Journalism Awards (San Francisco Press Club), 2025, Investigative Reporting, Print/Digital - Small Newsroom, Second Place
 Link: https://missionlocal.org/2024/09/michael-lai-tinycare/
@@ -606,7 +606,7 @@ Note: Mission Local reports that District 11 supervisor candidate Michael Lai pr
 ### Story 194: Inside Heklina’s Closet
 Award entry title: Inside Heklina’s Closet
 Headline: Inside Heklina’s Closet: S.F. drag icon’s costumes, wigs and makeup tell her full story
-Outlet: San Francisco Chronicle | The San Francisco Chronicle | About San Francisco: yes
+Outlet: San Francisco Chronicle | About San Francisco: yes
 Awards: Best of Photojournalism (National Press Photographers Association), 2026, Culture, Sports and Science: Online Visual Presentation, Online Video, Presentation and Innovation, Honorable Mention; Excellence in Journalism Awards (NLGJA: The Association of LGBTQ+ Journalists), 2026, Excellence in Online Journalism Award, recipients
 Link: https://www.sfchronicle.com/projects/2025/heklina-drag-closet/
 Note: The San Francisco Chronicle reports on the costumes, wigs and makeup that San Francisco drag performer Heklina left in her Cathedral City home after her death in 2023.
@@ -667,7 +667,7 @@ Note: KQED reports that Bay Area Japanese Americans whose families were held in 
   - Whether the president said at his inauguration that he would invoke the Alien Enemies Act against foreign gangs -> President Trump’s inaugural speech
 
 ### Story 221: Has the Great Highway closure led to a traffic nightmare? This is the most complete data yet
-Outlet: SF Chronicle | About San Francisco: yes
+Outlet: San Francisco Chronicle | About San Francisco: yes
 Awards: California Journalism Awards (California News Publishers Association), 2025, Transportation Reporting, Division 1, Second Place
 Link: https://www.sfchronicle.com/projects/2025/sf-great-highway-traffic-data/
 Note: The San Francisco Chronicle reports that traffic data show slower rush hours on some west side streets after the Upper Great Highway closed to cars, and no slowdown on others.
@@ -735,7 +735,7 @@ Note: The Bay Area Reporter reports that queer San Francisco content creators an
   - Whether the former president warned about tech companies’ power and Meta’s policy changes in his farewell address -> Biden farewell address to the nation, January 15, 2025
 
 ### Story 258: She Left Her Abuser. Now the Shelter That Helped Her Is Losing Federal Funds Under Trump
-Outlet: KQED Public Radio | About San Francisco: yes
+Outlet: KQED | About San Francisco: yes
 Awards: Greater Bay Area Journalism Awards (San Francisco Press Club), 2025, Investigative Reporting, Radio/Podcast, Second Place
 Link: https://www.kqed.org/news/12045032/she-left-her-abuser-now-the-shelter-that-helped-her-is-losing-federal-funds-under-trump
 Note: KQED reports that the Asian Women’s Shelter in San Francisco, which helped an immigrant woman leave her abusive husband, is losing federal funding under the Trump administration.
@@ -760,7 +760,7 @@ Note: KQED reports that the Asian Women’s Shelter in San Francisco, which help
   - Whether five groups including Stop AAPI Hate sued the Justice Department over the grant rescissions -> Class action lawsuit against the Justice Department over rescinded grants
 
 ### Story 260: The Girl in the Fishbowl: The Secret Behind San Francisco’s Quirkiest Nightclub Act
-Outlet: KQED News | About San Francisco: yes
+Outlet: KQED | About San Francisco: yes
 Awards: PMJA Annual Awards Competition (Public Media Journalists Association), 2026, Visual Journalism, Div. E, 2nd Place
 Link: https://www.kqed.org/news/12063643/the-girl-in-the-fishbowl-the-secret-behind-san-franciscos-quirkiest-nightclub-act
 Note: KQED reports on the history of Dolphina, the Girl in the Fishbowl act at Bimbo’s 365 Club in San Francisco, which several women have played since 1931.
@@ -771,7 +771,7 @@ Note: KQED reports on the history of Dolphina, the Girl in the Fishbowl act at B
 Outlet: Bay City News | About San Francisco: yes
 Awards: Greater Bay Area Journalism Awards (San Francisco Press Club), 2025, Criminal Justice, Print/Digital - Small Newsroom, Second Place
 Link: https://localnewsmatters.org/2024/08/19/they-didnt-try-the-crimes-so-they-dont-get-more-time-court-tosses-70-covid-era-cases/
-Note: Bay City News reports that San Francisco Superior Court dismissed 70 misdemeanor cases for trial delays after an appeals court ruled the pandemic did not justify long waits.
+Note: Bay City News reports that San Francisco Superior Court dismissed 70 misdemeanor cases for trial delays, a month after an appeals court ruled that a judge abused his discretion when he cited the pandemic to refuse to dismiss a case that had waited two and a half years for trial.
 - California Court of Appeal, First Appellate District [court]
   - Whether an appeals court ruled a trial judge wrongly cited the pandemic to deny dismissal and how big the misdemeanor backlog was -> Mendoza v. Superior Court of San Francisco
 - San Francisco Superior Court [court]
@@ -784,10 +784,10 @@ Note: Bay City News reports that San Francisco Superior Court dismissed 70 misde
   - How much the misdemeanor backlog has shrunk and how the court will review the dismissed cases -> Statements from the Superior Court spokesperson and presiding judge
 
 ### Story 277: Skeletons in the closet: Inside the unraveling of the California Academy of Sciences
-Outlet: the San Francisco Standard | About San Francisco: yes
+Outlet: The San Francisco Standard | About San Francisco: yes
 Awards: Excellence in Journalism Awards (Society of Professional Journalists, Northern California Chapter), 2026, ARTS & CULTURE, print/online, large division, Winner
 Link: https://sfstandard.com/2026/05/26/california-academy-sciences-scott-sampson-unraveling/
-Note: The San Francisco Standard reports on turmoil at the California Academy of Sciences under executive director Scott Sampson, with layoffs, falling attendance, large bonuses, first-class travel and an empty mansion.
+Note: The San Francisco Standard reports on turmoil at the California Academy of Sciences under executive director Scott Sampson, with layoffs, falling attendance, large bonuses, first-class travel and upkeep of an academy-owned mansion where, employees say, he never lived full time.
 - IRS Tax Exempt Organization Search [system]
   - How much the academy’s executive director was paid and how its endowment gifts, staffing, executive pay share and travel spending have changed -> Academy’s IRS tax filings (Form 990)
 - San Francisco Board of Supervisors meetings [meetings]
@@ -798,8 +798,8 @@ Note: The San Francisco Standard reports on turmoil at the California Academy of
 
 ### Story 284: A Sigh of Relief: San Francisco's Pee Problem
 Award entry title: A Sigh of Relief: San Francisco's Pee Problem
-Headline: Does San Francisco have a public urination problem? Here's how the city is addressing the issue
-Outlet: KGO ABC 7 | About San Francisco: yes
+Headline: Does SF have a public urination problem? Here's how the city is addressing the issue
+Outlet: ABC7 KGO-TV | About San Francisco: yes
 Awards: Greater Bay Area Journalism Awards (San Francisco Press Club), 2025, Feature Story / Light Subject, Television/Video, Second Place
 Link: https://abc7news.com/post/does-san-francisco-have-public-urination-problem-heres-how-city-is-addressing-issue/15963438/
 Note: ABC7 reports that men urinate in an open area of Portsmouth Square in Chinatown despite nearby public restrooms, and that Supervisor Danny Sauter wants better restrooms and ranger enforcement.
@@ -813,8 +813,6 @@ Note: ABC7 reports that men urinate in an open area of Portsmouth Square in Chin
   - How well the park’s restrooms are maintained and what the Portsmouth Square renovation will add -> Statement and plans from the Recreation and Parks department
 
 ### Story 291: Mission Local obtains list of SFUSD schools to potentially merge/close
-Award entry title: Mission Local obtains list of SFUSD schools to potentially merge/close
-Headline: Mission Local obtains list of 13 S.F. schools that may merge/close
 Outlet: Mission Local | About San Francisco: yes
 Awards: Greater Bay Area Journalism Awards (San Francisco Press Club), 2025, Breaking News, Print/Digital - Small Newsroom, First Place
 Link: https://missionlocal.org/2024/10/mission-local-obtains-list-of-13-sfusd-schools-to-potentially-merge-close/
@@ -828,7 +826,7 @@ Note: Mission Local reports the list of 13 San Francisco public schools that the
   - What the superintendent announced about the merger and closure list at 5 p.m. -> Superintendent Matt Wayne’s announcement of the school merger and closure list
 
 ### Story 293: This group rescues S.F.’s wild parrots. But is it going too far?
-Outlet: SF Chronicle | About San Francisco: yes
+Outlet: San Francisco Chronicle | About San Francisco: yes
 Awards: California Journalism Awards (California News Publishers Association), 2025, Feature Story, Division 1, Third Place
 Link: https://www.sfchronicle.com/bayarea/article/mickaboo-nonprofit-parrot-san-francisco-20343267.php
 Note: The San Francisco Chronicle reports that former volunteers of Mickaboo, a Bay Area parrot rescue nonprofit, complained to the state attorney general about its spending on sick wild parrots.
@@ -842,7 +840,7 @@ Note: The San Francisco Chronicle reports that former volunteers of Mickaboo, a 
   - Whether city animal control relies on the nonprofit to care for sick wild parrots -> Statement from the Animal Care and Control spokesperson
 
 ### Story 315: A San Francisco police officer saw the drug crisis up close. But he was carrying a dark secret
-Outlet: SF Chronicle | About San Francisco: yes
+Outlet: San Francisco Chronicle | About San Francisco: yes
 Awards: California Journalism Awards (California News Publishers Association), 2025, Profile Story, Division 1, First Place
 Link: https://www.sfchronicle.com/sf/article/police-officer-secret-of-addiction-19901480.php
 Note: The San Francisco Chronicle reports that a San Francisco police officer hid a decade-long painkiller addiction, robbed a pharmacy with a gun in 2021, and later got sober.
@@ -918,16 +916,14 @@ Note: KQED reports on Yick Wo v. Hopkins, the 1886 Supreme Court case that began
   - What San Francisco’s 1880 laundry permit law required -> 1880 San Francisco laundry permit ordinance
 
 ### Story 331: Open data shows S.F. police drug calls surge 50 percent in two days
-Outlet: The Voice of SF | About San Francisco: yes
+Outlet: The Voice of San Francisco | About San Francisco: yes
 Awards: California Journalism Awards (California News Publishers Association), 2025, Health Reporting, Division 6, First Place
 Link: https://thevoicesf.org/open-data-shows-sf-police-drug-calls-surge-50-in-two-days/
-Note: The Voice of SF reports that city data on the website 911sf.org showed police drug calls rose 50 percent from Nov. 9 to 11, mostly in the Tenderloin and SoMa.
+Note: The Voice of San Francisco reports that city data on the website 911sf.org showed police drug calls rose 50 percent from Nov. 9 to 11, mostly in the Tenderloin and SoMa.
 - DataSF open data portal [system]
   - Whether drug-related police calls in San Francisco jumped about 50 percent between Nov. 9 and 11 -> San Francisco police calls for service (open data shown on 911sf.org)
 
 ### Story 340: ‘She’s my home’: An S.F. couple’s life unraveled after one ICE check-in
-Award entry title: ‘She’s my home’: An S.F. couple’s life unraveled after one ICE check-in
-Headline: An SF couple’s life unraveled after one ICE check-in
 Outlet: El Tecolote | About San Francisco: yes
 Awards: California Journalism Awards (California News Publishers Association), 2025, Immigration Reporting, Division 6, Third Place
 Link: https://eltecolote.org/content/en/ice-check-in-sf-separated/
@@ -936,14 +932,12 @@ Note: El Tecolote reports that ICE detained a San Francisco woman with a pending
   - Where the wife is being held in immigration detention -> ICE online detainee locator
 - U.S. Immigration and Customs Enforcement website [agency website]
   - Whether a new July ICE policy made millions of detained immigrants ineligible for bond hearings -> July 2025 ICE policy on bond hearings
-- U.S. immigration courts (Executive Office for Immigration Review) [court]
+- Executive Office for Immigration Review records requests [records request]
   - Whether the wife has a first court date in her asylum case, from the court side -> Immigration court records on her case
 - U.S. Immigration and Customs Enforcement records requests [records request]
   - Whether the wife has a first court date in her asylum case -> ICE records on her case
 
 ### Story 345: Are GLP-1 compounds safe? Not from this SF company and WA supplier, whistleblowers say
-Award entry title: Are GLP-1 compounds safe? Not from this SF company and WA supplier, whistleblowers say
-Headline: Are GLP-1 compounds safe? Not from this company and supplier, whistleblowers say
 Outlet: NBC Bay Area | About San Francisco: partly
 Awards: Excellence in Journalism Awards (Society of Professional Journalists, Northern California Chapter), 2026, HEALTH REPORTING, TV/video, Winner
 Link: https://www.nbcbayarea.com/news/local/mochi-health-weight-loss-drugs-scrutinity/4094754/
@@ -988,8 +982,6 @@ Note: The San Francisco Chronicle reports on a 15-year-old found dead in San Fra
   - How many adolescents were discharged from for-profit psychiatric hospitals in 2022 and what share were female -> State hospital discharge data, 2022
 
 ### Story 359: Despite FDA warnings, this ‘supplement’ remains popular among S.F. immigrants
-Award entry title: Despite FDA warnings, this ‘supplement’ remains popular among S.F. immigrants
-Headline: Despite FDA warnings, Artri King remains popular among SF immigrants
 Outlet: El Tecolote | About San Francisco: yes
 Awards: California Journalism Awards (California News Publishers Association), 2025, Public Service Journalism, Division 6, Second Place
 Link: https://eltecolote.org/content/en/arti-king-pain-supplement/
@@ -1004,24 +996,8 @@ Note: El Tecolote reports that Latino immigrants in San Francisco take Artri Ajo
   - Whether FDA lab tests found hidden prescription drugs in Artri King -> FDA public notification on Artri King
   - What FDA warned consumers about Artri and Ortiga products in 2022 -> FDA consumer warning on Artri and Ortiga products
 
-### Story 370: From Earthquakes to El Niño, Greater Bay Area Scientists Study Solutions and Find Answers
-Award entry title: From Earthquakes to El Niño, Greater Bay Area Scientists Study Solutions and Find Answers
-Headline: Rising Tides Drive a Bay Area Push to Bring Back Vanished Marshlands
-Outlet: KQED | About San Francisco: partly
-Awards: Excellence in Journalism Awards (Society of Professional Journalists, Northern California Chapter), 2026, SCIENCE REPORTING, radio/audio/podcast, Winner
-Link: https://www.kqed.org/science/1998966/rising-tides-drive-a-bay-area-push-to-bring-back-vanished-marshlands
-Note: KQED reports that the Bay Area has restored 57,800 acres of tidal marsh, more than halfway to its goal of 100,000 acres, to buffer against sea level rise.
-- Association of Bay Area Governments website [agency website]
-  - How much restored tidal marsh the Bay Area has and how it grew from 2000 to 2020 -> Wetlands Regional Monitoring Program data on restored tidal marshes, published in September
-- East Bay Regional Park District website [agency website]
-  - How much the park district spent to restore Dotson Family Marsh -> East Bay Regional Park District page on the Dotson Family Marsh restoration
-- San Francisco Bay Restoration Authority website [agency website]
-  - What the 2016 Bay Area voter-approved parcel tax pays for -> Measure AA parcel tax for wetland restoration
-- San Francisco Bay Regional Water Quality Control Board press office [press office]
-  - What a regional water board engineer says about the marsh as a model for how wetlands functioned -> Interview with an ecological engineer at the San Francisco Bay Regional Water Quality Control Board
-
 ### Story 383: What Is a 'Heat Island'? You Might Be Living Inside One in the Bay Area
-Outlet: KQED Public Radio | About San Francisco: partly
+Outlet: KQED | About San Francisco: partly
 Awards: Greater Bay Area Journalism Awards (San Francisco Press Club), 2025, Environment/Nature, Print/Digital - Large Newsroom, Third Place
 Link: https://www.kqed.org/news/12001249/what-are-heat-islands-and-where-are-they-in-the-bay-area
 Note: KQED explains urban heat islands and reports which Bay Area cities and neighborhoods face more heat and what residents and officials are doing about it.
@@ -1078,7 +1054,7 @@ Note: KQED explains urban heat islands and reports which Bay Area cities and nei
   - When the city approved the plan for In Chan Kaajal Park -> City approval of In Chan Kaajal Park plan (2012)
 
 ### Story 387: He was lost to drugs for a decade. Here’s how homeless S.F. man escaped the grip of fentanyl
-Outlet: SF Chronicle | About San Francisco: yes
+Outlet: San Francisco Chronicle | About San Francisco: yes
 Awards: California Journalism Awards (California News Publishers Association), 2025, Homelessness Reporting, Division 1, Second Place
 Link: https://www.sfchronicle.com/video/article/sf-drug-fentanyl-recovery-21225883.php
 Note: The San Francisco Chronicle reports on a homeless San Francisco man with a 10-year opioid addiction who got sober at the Salvation Army’s Harbor Light rehab center.
@@ -1093,18 +1069,18 @@ Note: The San Francisco Chronicle reports on a homeless San Francisco man with a
 
 ### Story 407: ABC7 NEWS EXCLUSIVE | Bad Business Brings Down a City Supervisor
 Award entry title: ABC7 NEWS EXCLUSIVE | Bad Business Brings Down a City Supervisor
-Headline: EXCLUSIVE: Resigned San Francisco supervisor Beya Alcaraz speaks on texts detailing questionable business practices
+Headline: EXCLUSIVE: Resigned SF supervisor responds to texts detailing questionable business practices
 Outlet: ABC7 KGO-TV | About San Francisco: yes
 Awards: Regional Edward R. Murrow Awards: Region 2 (Radio Television Digital News Association), 2026, Hard News, Television | Large Market, Winner
 Link: https://abc7news.com/post/exclusive-resigned-san-francisco-supervisor-beya-alcaraz-speaks-texts-detailing-questionable-business-practices/18155618/
-Note: ABC7 reports on filthy conditions and tax questions at the former pet store of Beya Alcaraz, who resigned as San Francisco supervisor a week after her appointment.
+Note: ABC7 reports that the new owner of Beya Alcaraz’s former pet store says she found it in squalor, and that texts and financial records raise tax questions about Alcaraz, who resigned as San Francisco supervisor a week after her appointment.
 - Internal Revenue Service records requests [records request]
   - Whether Alcaraz claimed a net $20,748 loss on her business tax return for 2023 -> Beya Alcaraz’s business tax return and IRS filings
 - Office of the Mayor of San Francisco press office [press office]
   - What the mayor said about Alcaraz’s resignation and the appointment vetting -> Statement and Nov. 14 press conference remarks from Mayor Daniel Lurie
 
 ### Story 408: ‘The luckiest unlucky guy’: 20-year-old escapes homelessness by busking at BART
-Outlet: SF Chronicle | About San Francisco: yes
+Outlet: San Francisco Chronicle | About San Francisco: yes
 Awards: California Journalism Awards (California News Publishers Association), 2025, Profile Story, Division 1, Third Place
 Link: https://www.sfchronicle.com/entertainment/article/bart-station-piano-mark-dyson-21026831.php
 Note: The San Francisco Chronicle reports that a 20-year-old pianist moved from his car into an apartment with tips he earns from playing keyboard in BART stations.
@@ -1114,10 +1090,10 @@ Note: The San Francisco Chronicle reports that a 20-year-old pianist moved from 
   - What child welfare officials found when they visited his family’s home after his school complaints -> 2017 Lorain County Children Services report
 
 ### Story 410: Grading for Equity coming to San Francisco high schools this fall
-Outlet: The Voice of SF | About San Francisco: yes
+Outlet: The Voice of San Francisco | About San Francisco: yes
 Awards: California Journalism Awards (California News Publishers Association), 2025, Coverage of Youth and Education, Division 7, Third Place
 Link: https://thevoicesf.org/grading-for-equity-coming-to-san-francisco-high-schools-this-fall/
-Note: The Voice of SF reports that San Francisco Unified plans Grading for Equity at 14 high schools this fall without a school board vote, with grades based on final exams.
+Note: The Voice of San Francisco reports that in May 2025 the superintendent planned to start Grading for Equity at 14 high schools in fall 2025 without school board approval, with semester grades based on final exams.
 - San Francisco Unified School District website [agency website]
   - What a school board member wrote about the Grading for Equity plan -> School board member’s document on Grading for Equity
   - Whether the district’s Office of Equity homepage mentions Grading for Equity -> SFUSD Office of Equity homepage
@@ -1132,7 +1108,7 @@ Note: The Voice of SF reports that San Francisco Unified plans Grading for Equit
   - Whether the plan appeared on the last page of a slide deck inside the school board meeting’s 25-page agenda -> School board meeting agenda with embedded slide presentation
 
 ### Story 418: San Francisco’s first ‘equity’ weed store was an epic failure. City Hall insiders may still pocket millions
-Outlet: SF Chronicle | About San Francisco: yes
+Outlet: San Francisco Chronicle | About San Francisco: yes
 Awards: California Journalism Awards (California News Publishers Association), 2025, Writing, Division 1, Fifth Place
 Link: https://www.sfchronicle.com/bayarea/article/marijuana-weed-legal-shop-haight-21063653.php
 Note: The San Francisco Chronicle reports that Berner’s on Haight, San Francisco’s first cannabis store under its social equity program, failed, yet its well-connected owners may still collect millions from Cookies.
@@ -1191,881 +1167,866 @@ Note: KQED reports that Yemeni coffee shops have grown from one in San Francisco
 - Oakland Public Library website [agency website]
   - How Yemeni farmworkers took part in the farm labor movement in California -> Oakland Public Library blog post on Arab immigration to San Francisco and Oakland
 
-## 3. Entry points
+## 3. Sources
 
-Sorted by number of stories that used each one. Format: name; kind, level, stories; where to get it; tools by their own statement; stated limits, which are what a naming tool’s own pages say it leaves out for this source.
+Sorted by number of stories that used each one. Format: name; type, level, stories; where to get it; tools by their own statement; stated limits, which are what a tool’s own pages say it leaves out for this source.
 
 ### unidentifiable: City and County of San Francisco
-Kind: unidentifiable | Level: city | Used by 8 stories: 19, 76, 78, 105, 134, 207, 321, 383
+Type: unidentifiable | Level: city | Used by 8 stories: 19, 76, 78, 105, 134, 207, 321, 383
 Where to get it: The story does not say where this information came from.
 
 ### California Legislative Information
-Kind: system | Level: state | Used by 7 stories: 1, 19, 105, 156, 207, 353, 418
+Type: system | Level: state | Used by 7 stories: 1, 19, 105, 156, 207, 353, 418
 Where to get it: Find it online at https://leginfo.legislature.ca.gov/faces/home.xhtml, also available through an official bulk download (https://downloads.leginfo.legislature.ca.gov/); Open States API (bills, votes; free key) (https://docs.openstates.org/api-v3/), a free outside service, says it offers these records.
 Tools that name this source: OpenCivicQuery
-Tools that say they cover this kind of source: BillTrack50; LegiScan API; legiscan-mcp (sh-patterson); Open States / Plural (openstates-scrapers, API v3, bulk data); openstates-mcp-server (cyanheads); OpenStates.org; Plural Policy
+Tools that say they cover a whole group this source belongs to: BillTrack50; LegiScan API; legiscan-mcp (sh-patterson); Open States / Plural (openstates-scrapers, API v3, bulk data); openstates-mcp-server (cyanheads); OpenStates.org; Plural Policy
 Stated limits: OpenCivicQuery: the text of California’s codes
 
 ### San Francisco Board of Supervisors meetings
-Kind: meetings | Level: city | Used by 7 stories: 76, 134, 190, 221, 277, 321, 418
-Where to get it: Find it online at https://sfgov.legistar.com/Calendar.aspx; the official API at https://webapi.legistar.com/v1/sfgov/events no longer carries new records, so use the web pages.
+Type: meetings | Level: city | Used by 7 stories: 76, 134, 190, 221, 277, 321, 418
+Where to get it: Find it online at https://sfgov.legistar.com/Calendar.aspx; the official API at https://webapi.legistar.com/v1/sfgov/events does not carry new records, so use the web pages.
 Tools that name this source: CivicBand (civic.band) and clerk-fetchers; Hamlet; MyTown MCP (mytown-mcp); OpenCivicQuery; pygranicus; SF Quorum
-Tools that say they cover this kind of source: granicus-archiver; python-legistar-scraper (PyPI: scraper-legistar); Quorum Local Government
+Tools that say they cover a whole group this source belongs to: civic-ai-recap; granicus-archiver; python-legistar-scraper (PyPI: scraper-legistar); Quorum Local Government
 
 ### San Francisco Board of Supervisors legislation (Legistar)
-Kind: system | Level: city | Used by 6 stories: 105, 109, 134, 284, 293, 418
-Where to get it: Find it online at https://sfgov.legistar.com/Legislation.aspx; the official API at https://webapi.legistar.com/v1/sfgov/matters no longer carries new records, so use the web pages.
+Type: system | Level: city | Used by 6 stories: 105, 109, 134, 284, 293, 418
+Where to get it: Find it online at https://sfgov.legistar.com/Legislation.aspx; the official API at https://webapi.legistar.com/v1/sfgov/matters does not carry new records, so use the web pages.
 Tools that name this source: convene; OpenCivicQuery; SF Quorum
-Tools that say they cover this kind of source: python-legistar-scraper (PyPI: scraper-legistar)
+Tools that say they cover a whole group this source belongs to: python-legistar-scraper (PyPI: scraper-legistar)
 
 ### Congress.gov
-Kind: system | Level: federal | Used by 5 stories: 88, 121, 126, 219, 324
-Where to get it: Find it online at https://www.congress.gov/, also available through an official API (https://api.congress.gov/); GovInfo (GPO) bills and Congressional Record API/bulk (https://api.govinfo.gov/docs/), a free outside service, says it offers these records.
+Type: system | Level: federal | Used by 5 stories: 88, 121, 126, 219, 324
+Where to get it: Find it online at https://www.congress.gov/, also available through an official API (https://api.congress.gov/); GovInfo (GPO) API for bills and the Congressional Record, bulk download for bills (https://api.govinfo.gov/docs/), a free outside service, says it offers these records.
 Tools that name this source: BillTrack50; congress (R package); congressgov-mcp-server (cyanheads); CongressMCP; US Government Open Data MCP (lzinga)
-Tools that say they cover this kind of source: LegiScan API; legiscan-mcp (sh-patterson); OpenCivicQuery
+Tools that say they cover a whole group this source belongs to: LegiScan API; legiscan-mcp (sh-patterson); OpenCivicQuery
 Stated limits: congressgov-mcp-server (cyanheads): House roll call votes before 2017 and Senate roll call votes before 1989; US Government Open Data MCP (lzinga): amendment text before the 117th Congress; US Government Open Data MCP (lzinga): House roll call votes before 1990; US Government Open Data MCP (lzinga): Senate roll call votes before 1989
 
 ### Office of the Mayor of San Francisco press office
-Kind: press office | Level: city | Used by 5 stories: 19, 72, 76, 105, 407
+Type: press office | Level: city | Used by 5 stories: 19, 72, 76, 105, 407
 Where to get it: Contact the Office of the Mayor of San Francisco press office and ask your question.
 
 ### San Francisco Municipal Transportation Agency press office
-Kind: press office | Level: city | Used by 5 stories: 1, 42, 109, 134, 221
+Type: press office | Level: city | Used by 5 stories: 1, 42, 109, 134, 221
 Where to get it: Contact the San Francisco Municipal Transportation Agency press office and ask your question.
 
 ### San Francisco Municipal Transportation Agency website
-Kind: agency website | Level: city | Used by 5 stories: 1, 109, 134, 221, 383
+Type: agency website | Level: city | Used by 5 stories: 1, 109, 134, 221, 383
 Where to get it: Find it online at https://www.sfmta.com/.
 
 ### Donald J. Trump on Truth Social
-Kind: agency website | Level: federal | Used by 3 stories: 72, 88, 126
+Type: agency website | Level: federal | Used by 3 stories: 72, 88, 126
 Where to get it: Find it online at https://truthsocial.com/@realDonaldTrump; Trump’s Truth archive (trumpstruth.org) RSS feed (https://trumpstruth.org/feed), a free outside service, says it offers these records.
 Tools that name this source: Trump's Truth archive
 
 ### Federal Register
-Kind: system | Level: federal | Used by 3 stories: 126, 219, 324
+Type: system | Level: federal | Used by 3 stories: 126, 219, 324
 Where to get it: Find it online at https://www.federalregister.gov/, also available through an official API (https://www.federalregister.gov/developers/documentation/api/v1).
 Tools that name this source: federal-register-mcp; federalregister (R package, rOpenGov); US Government Open Data MCP (lzinga)
 Stated limits: federal-register-mcp: documents before 1994; federalregister (R package, rOpenGov): contents before 1994; US Government Open Data MCP (lzinga): executive orders before 1994
 
 ### National Archives and Records Administration records requests
-Kind: records request | Level: federal | Used by 3 stories: 76, 324, 383
+Type: records request | Level: federal | Used by 3 stories: 76, 324, 383
 Where to get it: File a public records request with the National Archives and Records Administration.
 
 ### Office of the Mayor of San Francisco website
-Kind: agency website | Level: city | Used by 3 stories: 134, 258, 418
+Type: agency website | Level: city | Used by 3 stories: 134, 258, 418
 Where to get it: Find it online at https://www.sf.gov/departments--office-mayor.
 Tools that name this source: OpenCivicQuery
 Stated limits: OpenCivicQuery: files attached to single agenda items
 
 ### San Francisco Board of Supervisors records requests
-Kind: records request | Level: city | Used by 3 stories: 134, 198, 324
+Type: records request | Level: city | Used by 3 stories: 134, 198, 324
 Where to get it: File a public records request with the San Francisco Board of Supervisors.
 
 ### San Francisco Board of Supervisors website
-Kind: agency website | Level: city | Used by 3 stories: 6, 134, 190
+Type: agency website | Level: city | Used by 3 stories: 6, 134, 190
 Where to get it: Find it online at https://sfbos.org/.
 Tools that name this source: OpenCivicQuery
+Stated limits: OpenCivicQuery: files attached to single agenda items
 
 ### San Francisco Department of Elections website
-Kind: agency website | Level: city | Used by 3 stories: 48, 221, 387
+Type: agency website | Level: city | Used by 3 stories: 48, 221, 387
 Where to get it: Find it online at https://www.sf.gov/departments--department-elections.
 Tools that name this source: OpenCivicQuery
 
 ### San Francisco Department of Public Health press office
-Kind: press office | Level: city | Used by 3 stories: 284, 383, 387
+Type: press office | Level: city | Used by 3 stories: 284, 383, 387
 Where to get it: Contact the San Francisco Department of Public Health press office and ask your question.
 
 ### San Francisco Municipal Transportation Agency Board of Directors meetings
-Kind: meetings | Level: city | Used by 3 stories: 42, 134, 221
+Type: meetings | Level: city | Used by 3 stories: 42, 134, 221
 Where to get it: Find it online at https://www.sfmta.com/about-us/sfmta-board-directors.
-Tools that name this source: CivicBand (civic.band) and clerk-fetchers
+Tools that say they cover a whole group this source belongs to: civic-ai-recap; granicus-archiver; pygranicus
 
 ### San Francisco Police Department press office
-Kind: press office | Level: city | Used by 3 stories: 188, 284, 353
+Type: press office | Level: city | Used by 3 stories: 188, 284, 353
 Where to get it: Contact the San Francisco Police Department press office and ask your question.
 
 ### San Francisco Superior Court
-Kind: court | Level: city | Used by 3 stories: 156, 272, 418
-Where to get it: Find it online at https://sf.courts.ca.gov/online-services/case-information; UniCourt (https://unicourt.com), a paid outside service, says it offers these records.
+Type: court | Level: city | Used by 3 stories: 156, 272, 418
+Where to get it: Find it online at https://sf.courts.ca.gov/online-services/case-information; UniCourt (https://unicourt.com), a paid service, says it offers these records.
 Tools that name this source: CourtListener; Docket Alarm; UniCourt
 Stated limits: CourtListener: current records from this court, which CourtListener’s court list marks as not in use, with 375 items for it
 
 ### San Francisco Unified School District website
-Kind: agency website | Level: city | Used by 3 stories: 291, 324, 410
+Type: agency website | Level: city | Used by 3 stories: 291, 324, 410
 Where to get it: Find it online at https://www.sfusd.edu/.
 
 ### Supreme Court of the United States
-Kind: court | Level: federal | Used by 3 stories: 70, 88, 324
+Type: court | Level: federal | Used by 3 stories: 70, 88, 324
 Where to get it: Find it online at https://www.supremecourt.gov/; CourtListener (Free Law Project) opinions API (https://www.courtlistener.com/help/api/), a free outside service, says it offers these records.
-Tools that name this source: CourtListener; Docket Alarm; legal-court-mcp-server (PyPI); RECAP browser extension and RECAP Archive; UniCourt
-Tools that say they cover this kind of source: courtlistener-mcp (DefendTheDisabled); courtlistener-mcp-server (cyanheads); juriscraper
+Tools that name this source: CourtListener; courtlistener-mcp-server (cyanheads); Docket Alarm; legal-court-mcp-server (PyPI); RECAP browser extension and RECAP Archive; UniCourt
+Tools that say they cover a whole group this source belongs to: courtlistener-mcp (DefendTheDisabled); juriscraper
 Stated limits: RECAP browser extension and RECAP Archive: Supreme Court cases before 2000
 
 ### The White House website
-Kind: agency website | Level: federal | Used by 3 stories: 219, 245, 258
+Type: agency website | Level: federal | Used by 3 stories: 219, 245, 258
 Where to get it: Find it online at https://www.whitehouse.gov/; GovInfo Compilation of Presidential Documents API (https://api.govinfo.gov/docs/), a free outside service, says it offers these records.
 
 ### U.S. Census Bureau website
-Kind: agency website | Level: federal | Used by 3 stories: 232, 258, 383
+Type: agency website | Level: federal | Used by 3 stories: 232, 258, 383
 Where to get it: Find it online at https://www.census.gov/, also available through an official API (https://www.census.gov/data/developers/data-sets.html); Census Reporter (https://censusreporter.org/), a free outside service, says it offers these records.
 Tools that name this source: Census MCP server; Census Reporter; Data Commons MCP server; GovData MCP server (kenstott); OpenCivicQuery; US Government Open Data MCP (lzinga); USAFacts Data MCP
 
 ### U.S. Citizenship and Immigration Services website
-Kind: agency website | Level: federal | Used by 3 stories: 19, 88, 112
-Where to get it: Find it online at https://www.uscis.gov/.
+Type: agency website | Level: federal | Used by 3 stories: 19, 88, 112
+Where to get it: Find it online at https://www.uscis.gov/, also available through an official bulk download (https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data).
 
 ### U.S. District Court for the Northern District of California
-Kind: court | Level: federal | Used by 3 stories: 70, 88, 238
-Where to get it: Find it online at https://www.cand.uscourts.gov/; CourtListener RECAP archive (Free Law Project) (https://www.courtlistener.com/recap/), a free outside service, says it offers these records and PACER (federal judiciary), per-page fee (https://pacer.uscourts.gov/), a paid outside service, says it offers these records.
+Type: court | Level: federal | Used by 3 stories: 70, 88, 238
+Where to get it: Find it online at https://www.cand.uscourts.gov/; CourtListener RECAP archive (Free Law Project) (https://www.courtlistener.com/recap/), a free outside service, says it offers these records and PACER (the federal courts’ own system), per-page fee (https://pacer.uscourts.gov/), a paid service, says it offers these records.
 Tools that name this source: CourtListener; courtlistener-mcp-server (cyanheads); juriscraper; RECAP browser extension and RECAP Archive; UniCourt
-Tools that say they cover this kind of source: Bloomberg Law Dockets and Enterprise Dockets API; courtlistener-mcp (DefendTheDisabled); Docket Alarm; PacerMonitor
+Tools that say they cover a whole group this source belongs to: Bloomberg Law Dockets and Enterprise Dockets API; courtlistener-mcp (DefendTheDisabled); Docket Alarm; PacerMonitor
+Stated limits: PacerMonitor: cases other than district civil and Chapter 11 bankruptcy
 
 ### American Legal Publishing San Francisco municipal codes
-Kind: system | Level: city | Used by 2 stories: 134, 418
+Type: system | Level: city | Used by 2 stories: 134, 418
 Where to get it: Find it online at https://codelibrary.amlegal.com/codes/san_francisco/latest/overview.
 
 ### California Court of Appeal, First Appellate District
-Kind: court | Level: state | Used by 2 stories: 134, 272
-Where to get it: Find it online at https://appellatecases.courtinfo.ca.gov/search.cfm?dist=1; CourtListener (API serves California appellate opinions) (https://www.courtlistener.com/help/api/), a free outside service, says it offers these records and Westlaw and Lexis (commercial case law) (https://legal.thomsonreuters.com/en/westlaw), a paid outside service, says it offers these records.
+Type: court | Level: state | Used by 2 stories: 134, 272
+Where to get it: Find it online at https://appellatecases.courtinfo.ca.gov/search.cfm?dist=1; CourtListener (API serves California appellate opinions) (https://www.courtlistener.com/help/api/), a free outside service, says it offers these records and Lexis+ (LexisNexis) (https://www.lexisnexis.com/en-us/case-law-research/california-case-law.page), a paid service, says it offers these records.
 Tools that name this source: CourtListener; courtlistener-mcp-server (cyanheads); Docket Alarm; UniCourt
-Tools that say they cover this kind of source: courtlistener-mcp (DefendTheDisabled)
+Tools that say they cover a whole group this source belongs to: courtlistener-mcp (DefendTheDisabled)
 Stated limits: courtlistener-mcp-server (cyanheads): current records from this court, whose identifier the court list in its code marks as inactive
 
 ### California Department of Finance website
-Kind: agency website | Level: state | Used by 2 stories: 126, 232
+Type: agency website | Level: state | Used by 2 stories: 126, 232
 Where to get it: Find it online at https://dof.ca.gov/, also available through an official bulk download (https://dof.ca.gov/forecasting/demographics/projections/).
 
 ### California Department of Fish and Wildlife website
-Kind: agency website | Level: state | Used by 2 stories: 293, 320
+Type: agency website | Level: state | Used by 2 stories: 293, 320
 Where to get it: Find it online at https://wildlife.ca.gov/.
 
 ### California Occupational Safety and Health Standards Board website
-Kind: agency website | Level: state | Used by 2 stories: 152, 383
+Type: agency website | Level: state | Used by 2 stories: 152, 383
 Where to get it: Find it online at https://www.dir.ca.gov/oshsb/.
 
+### Executive Office for Immigration Review records requests
+Type: records request | Level: federal | Used by 2 stories: 112, 340
+Where to get it: The Executive Office for Immigration Review does not release one person’s immigration court file to the public. The stories do not say how the reporters got the files.
+
 ### IRS Tax Exempt Organization Search
-Kind: system | Level: federal | Used by 2 stories: 277, 321
+Type: system | Level: federal | Used by 2 stories: 277, 321
 Where to get it: Find it online at https://apps.irs.gov/app/eos/, also available through an official bulk download (https://www.irs.gov/charities-non-profits/tax-exempt-organization-search-bulk-data-downloads); ProPublica Nonprofit Explorer API (https://projects.propublica.org/nonprofits/api), a free outside service, says it offers these records.
 
 ### National Oceanic and Atmospheric Administration website
-Kind: agency website | Level: federal | Used by 2 stories: 189, 383
+Type: agency website | Level: federal | Used by 2 stories: 189, 383
 Where to get it: Find it online at https://www.noaa.gov/, also available through an official API (https://www.ncei.noaa.gov/support/access-data-service-api-user-documentation).
 Tools that name this source: US Government Open Data MCP (lzinga)
 
 ### Office of the Governor of California press office
-Kind: press office | Level: state | Used by 2 stories: 72, 353
+Type: press office | Level: state | Used by 2 stories: 72, 353
 Where to get it: Contact the Office of the Governor of California press office and ask your question.
 
 ### Office of the Governor of California website
-Kind: agency website | Level: state | Used by 2 stories: 156, 418
+Type: agency website | Level: state | Used by 2 stories: 156, 418
 Where to get it: Find it online at https://www.gov.ca.gov/.
 
 ### San Francisco Bay Area Rapid Transit District website
-Kind: agency website | Level: other local | Used by 2 stories: 77, 408
-Where to get it: Find it online at https://www.bart.gov/, also available through an official bulk download (https://www.bart.gov/schedules/developers/gtfs).
+Type: agency website | Level: other local | Used by 2 stories: 77, 408
+Where to get it: Find it online at https://www.bart.gov/.
 
 ### San Francisco Police Department records requests
-Kind: records request | Level: city | Used by 2 stories: 156, 188
+Type: records request | Level: city | Used by 2 stories: 156, 188
 Where to get it: File a public records request with the San Francisco Police Department.
 
 ### San Francisco Recreation and Park Department website
-Kind: agency website | Level: city | Used by 2 stories: 320, 383
+Type: agency website | Level: city | Used by 2 stories: 320, 383
 Where to get it: Find it online at https://sfrecpark.org/.
 
 ### San Francisco Superior Court press office
-Kind: press office | Level: city | Used by 2 stories: 185, 272
+Type: press office | Level: city | Used by 2 stories: 185, 272
 Where to get it: Contact the San Francisco Superior Court press office and ask your question.
 
 ### SF.gov website
-Kind: agency website | Level: city | Used by 2 stories: 192, 387
+Type: agency website | Level: city | Used by 2 stories: 192, 387
 Where to get it: Find it online at https://www.sf.gov/.
 Tools that name this source: OpenCivicQuery
 Stated limits: OpenCivicQuery: files attached to single agenda items
 
 ### U.S. Department of Homeland Security website
-Kind: agency website | Level: federal | Used by 2 stories: 88, 324
+Type: agency website | Level: federal | Used by 2 stories: 88, 324
 Where to get it: Find it online at https://www.dhs.gov/.
 
 ### U.S. Department of Justice records requests
-Kind: records request | Level: federal | Used by 2 stories: 238, 258
+Type: records request | Level: federal | Used by 2 stories: 238, 258
 Where to get it: File a public records request with the U.S. Department of Justice.
 
 ### U.S. Environmental Protection Agency website
-Kind: agency website | Level: federal | Used by 2 stories: 76, 383
+Type: agency website | Level: federal | Used by 2 stories: 76, 383
 Where to get it: Find it online at https://www.epa.gov/, also available through an official API (https://www.epa.gov/enviro/envirofacts-data-service-api).
 Tools that name this source: US Government Open Data MCP (lzinga)
 
 ### U.S. Food and Drug Administration website
-Kind: agency website | Level: federal | Used by 2 stories: 345, 359
-Where to get it: Find it online at https://www.fda.gov/, also available through an official API (https://open.fda.gov/apis/).
+Type: agency website | Level: federal | Used by 2 stories: 345, 359
+Where to get it: Find it online at https://www.fda.gov/.
 Tools that name this source: US Government Open Data MCP (lzinga)
 
 ### U.S. Immigration and Customs Enforcement records requests
-Kind: records request | Level: federal | Used by 2 stories: 112, 340
+Type: records request | Level: federal | Used by 2 stories: 112, 340
 Where to get it: File a public records request with the U.S. Immigration and Customs Enforcement.
 
 ### U.S. Immigration and Customs Enforcement website
-Kind: agency website | Level: federal | Used by 2 stories: 88, 340
+Type: agency website | Level: federal | Used by 2 stories: 88, 340
 Where to get it: Find it online at https://www.ice.gov/.
 
 ### unidentifiable: U.S. federal court
-Kind: unidentifiable | Level: federal | Used by 2 stories: 76, 112
+Type: unidentifiable | Level: federal | Used by 2 stories: 76, 112
 Where to get it: The story does not say where this information came from.
 
-### Association of Bay Area Governments website
-Kind: agency website | Level: other local | Used by 1 story: 370
-Where to get it: Find it online at https://abag.ca.gov/.
-
 ### Bay Area Water Supply and Conservation Agency website
-Kind: agency website | Level: other local | Used by 1 story: 320
+Type: agency website | Level: other local | Used by 1 story: 320
 Where to get it: Find it online at https://bawsca.org/.
 
 ### California Department of Cannabis Control website
-Kind: agency website | Level: state | Used by 1 story: 418
+Type: agency website | Level: state | Used by 1 story: 418
 Where to get it: Find it online at https://cannabis.ca.gov/.
 
 ### California Department of Corrections and Rehabilitation press office
-Kind: press office | Level: state | Used by 1 story: 156
+Type: press office | Level: state | Used by 1 story: 156
 Where to get it: Contact the California Department of Corrections and Rehabilitation press office and ask your question.
 
 ### California Department of Corrections and Rehabilitation records requests
-Kind: records request | Level: state | Used by 1 story: 156
+Type: records request | Level: state | Used by 1 story: 156
 Where to get it: File a public records request with the California Department of Corrections and Rehabilitation.
 
 ### California Department of Finance press office
-Kind: press office | Level: state | Used by 1 story: 126
+Type: press office | Level: state | Used by 1 story: 126
 Where to get it: Contact the California Department of Finance press office and ask your question.
 
 ### California Department of Forestry and Fire Protection website
-Kind: agency website | Level: state | Used by 1 story: 320
+Type: agency website | Level: state | Used by 1 story: 320
 Where to get it: Find it online at https://www.fire.ca.gov/, also available through an official API (https://incidents.fire.ca.gov/umbraco/api/IncidentApi/List).
 
 ### California Department of Health Care Services website
-Kind: agency website | Level: state | Used by 1 story: 126
+Type: agency website | Level: state | Used by 1 story: 126
 Where to get it: Find it online at https://www.dhcs.ca.gov/.
 
 ### California Department of Justice press office
-Kind: press office | Level: state | Used by 1 story: 258
+Type: press office | Level: state | Used by 1 story: 258
 Where to get it: Contact the California Department of Justice press office and ask your question.
 
 ### California Department of Public Health records requests
-Kind: records request | Level: state | Used by 1 story: 353
+Type: records request | Level: state | Used by 1 story: 353
 Where to get it: File a public records request with the California Department of Public Health.
 
 ### California Department of Public Health website
-Kind: agency website | Level: state | Used by 1 story: 152
-Where to get it: Find it online at https://www.cdph.ca.gov/.
+Type: agency website | Level: state | Used by 1 story: 152
+Where to get it: Find it online at https://www.cdph.ca.gov/, also available through an official bulk download (https://www.cdph.ca.gov/Programs/CCDPHP/DEODC/OHB/Pages/essdashboard.aspx).
 
 ### California Department of Social Services website
-Kind: agency website | Level: state | Used by 1 story: 192
+Type: agency website | Level: state | Used by 1 story: 192
 Where to get it: Find it online at https://www.cdss.ca.gov/.
 
 ### California Department of Tax and Fee Administration data portal
-Kind: system | Level: state | Used by 1 story: 418
+Type: system | Level: state | Used by 1 story: 418
 Where to get it: Find it online at https://cdtfa.ca.gov/dataportal/, also available through an official API (https://cdtfa.ca.gov/dataportal/api/odata/Catalog).
 
 ### California Division of Occupational Safety and Health website
-Kind: agency website | Level: state | Used by 1 story: 152
+Type: agency website | Level: state | Used by 1 story: 152
 Where to get it: Find it online at https://www.dir.ca.gov/dosh/.
 
 ### California Highway Patrol press office
-Kind: press office | Level: state | Used by 1 story: 72
+Type: press office | Level: state | Used by 1 story: 72
 Where to get it: Contact the California Highway Patrol press office and ask your question.
 
 ### California Occupational Safety and Health Standards Board meetings
-Kind: meetings | Level: state | Used by 1 story: 152
-Where to get it: Find it online at https://www.dir.ca.gov/oshsb/.
+Type: meetings | Level: state | Used by 1 story: 152
+Where to get it: Find it online at https://www.dir.ca.gov/oshsb/mtgsch.html.
 
 ### California Office of the Attorney General records requests
-Kind: records request | Level: state | Used by 1 story: 293
+Type: records request | Level: state | Used by 1 story: 293
 Where to get it: File a public records request with the California Office of the Attorney General.
 
 ### California Secretary of State Business Search
-Kind: system | Level: state | Used by 1 story: 418
-Where to get it: Find it online at https://bizfileonline.sos.ca.gov/search/business, also available through an official API (https://calico.sos.ca.gov/); SOS bulk data order (fee) (https://www.sos.ca.gov/business-programs/bizfile), a paid outside service, says it offers these records.
+Type: system | Level: state | Used by 1 story: 418
+Where to get it: Find it online at https://bizfileonline.sos.ca.gov/search/business, also available through an official bulk download (https://www.sos.ca.gov/administration/public-records-act-requests/business-entity-records).
 Tools that name this source: OpenCorporates; OpenCorporates API
 Stated limits: OpenCorporates API: officer date of birth outside the UK
 
 ### California State Library website
-Kind: agency website | Level: state | Used by 1 story: 324
+Type: agency website | Level: state | Used by 1 story: 324
 Where to get it: Find it online at https://www.library.ca.gov/.
 
 ### City of Bloomington City Council meetings
-Kind: meetings | Level: other local | Used by 1 story: 418
-Where to get it: Find it online at https://www.bloomingtonil.gov/government/city-council/meetings-agendas, also available through an official API (https://bloomingtonil.api.civicclerk.com/v1/Events).
+Type: meetings | Level: other local | Used by 1 story: 418
+Where to get it: Find it online at https://www.bloomingtonil.gov/government/city-council/meetings-agendas.
 Tools that name this source: CivicBand (civic.band) and clerk-fetchers; MyTown MCP (mytown-mcp); OpenCityRecord MCP
-Tools that say they cover this kind of source: Quorum Local Government
+Tools that say they cover a whole group this source belongs to: Quorum Local Government
 
 ### City of Oakland Department of Public Works press office
-Kind: press office | Level: other local | Used by 1 story: 383
+Type: press office | Level: other local | Used by 1 story: 383
 Where to get it: Contact the City of Oakland Department of Public Works press office and ask your question.
 
 ### City of Oakland website
-Kind: agency website | Level: other local | Used by 1 story: 383
+Type: agency website | Level: other local | Used by 1 story: 383
 Where to get it: Find it online at https://www.oaklandca.gov/, also available through an official API (https://data.oaklandca.gov/api/views).
 
 ### City of San Jose website
-Kind: agency website | Level: other local | Used by 1 story: 383
-Where to get it: Find it online at https://www.sanjoseca.gov/, also available through an official API (https://data.sanjoseca.gov/api/3/action/package_list).
+Type: agency website | Level: other local | Used by 1 story: 383
+Where to get it: Find it online at https://www.sanjoseca.gov/.
 
 ### Congressional Budget Office website
-Kind: agency website | Level: federal | Used by 1 story: 126
+Type: agency website | Level: federal | Used by 1 story: 126
 Where to get it: Find it online at https://www.cbo.gov/.
 
 ### Daly City Police Department press office
-Kind: press office | Level: other local | Used by 1 story: 156
+Type: press office | Level: other local | Used by 1 story: 156
 Where to get it: Contact the Daly City Police Department press office and ask your question.
 
 ### Daly City Police Department records requests
-Kind: records request | Level: other local | Used by 1 story: 156
+Type: records request | Level: other local | Used by 1 story: 156
 Where to get it: File a public records request with the Daly City Police Department.
 
 ### DataSF open data portal
-Kind: system | Level: city | Used by 1 story: 331
+Type: system | Level: city | Used by 1 story: 331
 Where to get it: Find it online at https://data.sf.gov/, also available through an official API (https://dev.socrata.com/foundry/data.sf.gov/gnap-fj3t).
 Tools that name this source: OpenCivicQuery; OpenGov MCP Server; Socrata MCP server
-Tools that say they cover this kind of source: socrata-mcp (jcscocca)
+Tools that say they cover a whole group this source belongs to: socrata-mcp (jcscocca); Whatcha_got
 
 ### Defense Technical Information Center
-Kind: system | Level: federal | Used by 1 story: 76
+Type: system | Level: federal | Used by 1 story: 76
 Where to get it: Find it online at https://discover.dtic.mil/.
 
 ### DOE OpenNet
-Kind: system | Level: federal | Used by 1 story: 76
-Where to get it: Find it online at https://www.osti.gov/opennet/, also available through an official API (https://www.osti.gov/api/v1/docs).
-
-### East Bay Regional Park District website
-Kind: agency website | Level: other local | Used by 1 story: 370
-Where to get it: Find it online at https://www.ebparks.org/.
+Type: system | Level: federal | Used by 1 story: 76
+Where to get it: Find it online at https://www.osti.gov/opennet/.
 
 ### Executive Office for Immigration Review press office
-Kind: press office | Level: federal | Used by 1 story: 88
+Type: press office | Level: federal | Used by 1 story: 88
 Where to get it: Contact the Executive Office for Immigration Review press office and ask your question.
 
 ### Executive Office for Immigration Review website
-Kind: agency website | Level: federal | Used by 1 story: 88
-Where to get it: Find it online at https://www.justice.gov/eoir; TRAC Immigration (Syracuse University) court backlog tool (https://trac.syr.edu/phptools/immigration/court_backlog/), a free outside service, says it offers these records.
+Type: agency website | Level: federal | Used by 1 story: 88
+Where to get it: Find it online at https://www.justice.gov/eoir, also available through an official bulk download (https://www.justice.gov/eoir/foia-library-0); TRAC Reports immigration court backlog tool (https://tracreports.org/phptools/immigration/backlog/), a free outside service, says it offers these records.
 
 ### FDA Import Alerts
-Kind: system | Level: federal | Used by 1 story: 359
+Type: system | Level: federal | Used by 1 story: 359
 Where to get it: Find it online at https://www.accessdata.fda.gov/cms_ia/ialist.html.
 
 ### Heat Ready CA website
-Kind: agency website | Level: state | Used by 1 story: 383
+Type: agency website | Level: state | Used by 1 story: 383
 Where to get it: Find it online at https://heatreadyca.com/.
 
 ### HOPE SF website
-Kind: agency website | Level: city | Used by 1 story: 190
+Type: agency website | Level: city | Used by 1 story: 190
 Where to get it: Find it online at https://www.hope-sf.org/.
 
 ### ICE Online Detainee Locator System
-Kind: system | Level: federal | Used by 1 story: 340
+Type: system | Level: federal | Used by 1 story: 340
 Where to get it: Find it online at https://locator.ice.gov/odls/.
 
 ### Illinois Department of Commerce and Economic Opportunity website
-Kind: agency website | Level: state | Used by 1 story: 418
+Type: agency website | Level: state | Used by 1 story: 418
 Where to get it: Find it online at https://dceo.illinois.gov/.
 
 ### Internal Revenue Service records requests
-Kind: records request | Level: federal | Used by 1 story: 407
+Type: records request | Level: federal | Used by 1 story: 407
 Where to get it: The Internal Revenue Service does not release one person’s tax returns or tax filings to the public. The story does not say how the reporter got them.
 
 ### Lawrence Berkeley National Laboratory records requests
-Kind: records request | Level: federal | Used by 1 story: 76
+Type: records request | Level: federal | Used by 1 story: 76
 Where to get it: File a public records request with the Lawrence Berkeley National Laboratory.
 
 ### Library of Congress website
-Kind: agency website | Level: federal | Used by 1 story: 219
+Type: agency website | Level: federal | Used by 1 story: 219
 Where to get it: Find it online at https://www.loc.gov/, also available through an official API (https://www.loc.gov/apis/).
 
 ### Lorain County Children Services records requests
-Kind: records request | Level: other local | Used by 1 story: 408
+Type: records request | Level: other local | Used by 1 story: 408
 Where to get it: Lorain County Children Services does not release its case reports on a family to the public. The story does not say how the reporter got the report.
 
 ### Los Angeles County Department of Health Services website
-Kind: agency website | Level: other local | Used by 1 story: 359
+Type: agency website | Level: other local | Used by 1 story: 359
 Where to get it: Find it online at https://dhs.lacounty.gov/.
 
 ### Mayor of San Jose on X
-Kind: agency website | Level: other local | Used by 1 story: 72
-Where to get it: Find it online at https://x.com/MattMahanSJ; X API paid tiers (https://docs.x.com/), a paid outside service, says it offers these records.
-Tools that say they cover this kind of source: Scoutpost
+Type: agency website | Level: other local | Used by 1 story: 72
+Where to get it: Find it online at https://x.com/MattMahanSJ; X API, pay-per-use (https://docs.x.com/x-api/getting-started/pricing), a paid service, says it offers these records.
+Tools that say they cover a whole group this source belongs to: Scoutpost
 
 ### Mayor's Office of Housing and Community Development press office
-Kind: press office | Level: city | Used by 1 story: 190
+Type: press office | Level: city | Used by 1 story: 190
 Where to get it: Contact the Mayor’s Office of Housing and Community Development press office and ask your question.
 
 ### Mayor's Office of Housing and Community Development website
-Kind: agency website | Level: city | Used by 1 story: 190
+Type: agency website | Level: city | Used by 1 story: 190
 Where to get it: Find it online at https://www.sf.gov/departments--mayors-office-housing-and-community-development.
 
 ### National Archives and Records Administration website
-Kind: agency website | Level: federal | Used by 1 story: 219
-Where to get it: Find it online at https://www.archives.gov/, also available through an official API (https://catalog.archives.gov/api/v2/).
+Type: agency website | Level: federal | Used by 1 story: 219
+Where to get it: Find it online at https://www.archives.gov/, also available through an official API (https://www.archives.gov/research/catalog/help/api).
 
 ### National Institute on Drug Abuse press office
-Kind: press office | Level: federal | Used by 1 story: 78
+Type: press office | Level: federal | Used by 1 story: 78
 Where to get it: Contact the National Institute on Drug Abuse press office and ask your question.
 
 ### National Park Service website
-Kind: agency website | Level: federal | Used by 1 story: 320
-Where to get it: Find it online at https://www.nps.gov/, also available through an official API (https://www.nps.gov/subjects/developer/api-documentation.htm).
+Type: agency website | Level: federal | Used by 1 story: 320
+Where to get it: Find it online at https://www.nps.gov/.
 
 ### Naval Facilities Engineering Systems Command press office
-Kind: press office | Level: federal | Used by 1 story: 76
+Type: press office | Level: federal | Used by 1 story: 76
 Where to get it: Contact the Naval Facilities Engineering Systems Command press office and ask your question.
 
 ### Oakland Public Library website
-Kind: agency website | Level: other local | Used by 1 story: 420
+Type: agency website | Level: other local | Used by 1 story: 420
 Where to get it: Find it online at https://oaklandlibrary.org/.
 
 ### Office of Community Investment and Infrastructure website
-Kind: agency website | Level: city | Used by 1 story: 76
+Type: agency website | Level: city | Used by 1 story: 76
 Where to get it: Find it online at https://sfocii.org/.
 
 ### Office of Supervisor Connie Chan press office
-Kind: press office | Level: city | Used by 1 story: 321
+Type: press office | Level: city | Used by 1 story: 321
 Where to get it: Contact the Office of Supervisor Connie Chan press office and ask your question.
 
 ### Office of Supervisor Jackie Fielder press office
-Kind: press office | Level: city | Used by 1 story: 105
+Type: press office | Level: city | Used by 1 story: 105
 Where to get it: Contact the Office of Supervisor Jackie Fielder press office and ask your question.
 
 ### Office of the Mayor of Oakland press office
-Kind: press office | Level: other local | Used by 1 story: 72
+Type: press office | Level: other local | Used by 1 story: 72
 Where to get it: Contact the Office of the Mayor of Oakland press office and ask your question.
 
 ### Office of U.S. Representative Nancy Pelosi press office
-Kind: press office | Level: federal | Used by 1 story: 76
+Type: press office | Level: federal | Used by 1 story: 76
 Where to get it: Contact the Office of U.S. Representative Nancy Pelosi press office and ask your question.
 
 ### Riverside County Superior Court
-Kind: court | Level: other local | Used by 1 story: 194
-Where to get it: Find it online at https://www.riverside.courts.ca.gov/; UniCourt and Trellis (paid case data) (https://unicourt.com/), a paid outside service, says it offers these records.
+Type: court | Level: other local | Used by 1 story: 194
+Where to get it: Find it online at https://www.riverside.courts.ca.gov/; UniCourt (https://unicourt.com/courts/state/riverside-county-superior-courts-33), a paid service, says it offers these records.
 Tools that name this source: CourtListener; Docket Alarm; UniCourt
-Stated limits: CourtListener: current records from this court, which CourtListener’s court list marks as not in use, with no items for it
+Stated limits: CourtListener: records from this court, which CourtListener’s court list shows with no items and marks as not in use
 
 ### San Francisco Airport Commission meetings
-Kind: meetings | Level: city | Used by 1 story: 188
+Type: meetings | Level: city | Used by 1 story: 188
 Where to get it: Find it online at https://www.flysfo.com/about/airport-commission.
-Tools that name this source: CivicBand (civic.band) and clerk-fetchers
 
 ### San Francisco Animal Care and Control press office
-Kind: press office | Level: city | Used by 1 story: 293
+Type: press office | Level: city | Used by 1 story: 293
 Where to get it: Contact the San Francisco Animal Care and Control press office and ask your question.
 
 ### San Francisco Assessment Appeals Board website
-Kind: agency website | Level: city | Used by 1 story: 207
+Type: agency website | Level: city | Used by 1 story: 207
 Where to get it: Find it online at https://www.sf.gov/departments--assessment-appeals-board.
 
 ### San Francisco Bay Area Rapid Transit District press office
-Kind: press office | Level: other local | Used by 1 story: 77
+Type: press office | Level: other local | Used by 1 story: 77
 Where to get it: Contact the San Francisco Bay Area Rapid Transit District press office and ask your question.
 
-### San Francisco Bay Regional Water Quality Control Board press office
-Kind: press office | Level: state | Used by 1 story: 370
-Where to get it: Contact the San Francisco Bay Regional Water Quality Control Board press office and ask your question.
-
-### San Francisco Bay Restoration Authority website
-Kind: agency website | Level: other local | Used by 1 story: 370
-Where to get it: Find it online at https://www.sfbayrestore.org/.
-
 ### San Francisco Board of Education meetings
-Kind: meetings | Level: city | Used by 1 story: 410
+Type: meetings | Level: city | Used by 1 story: 410
 Where to get it: Find it online at https://go.boarddocs.com/ca/sfusd/Board.nsf/Public.
 Tools that name this source: OpenCivicQuery; sfusd-boarddocs
+Tools that say they cover a whole group this source belongs to: boarddocs-site-mirror; civic-ai-recap; granicus-archiver; pygranicus
 Stated limits: OpenCivicQuery: agenda item details and attachments
 
 ### San Francisco Budget and Legislative Analyst's Office records requests
-Kind: records request | Level: city | Used by 1 story: 321
+Type: records request | Level: city | Used by 1 story: 321
 Where to get it: File a public records request with the San Francisco Budget and Legislative Analyst’s Office.
 
 ### San Francisco County Transportation Authority website
-Kind: agency website | Level: city | Used by 1 story: 221
+Type: agency website | Level: city | Used by 1 story: 221
 Where to get it: Find it online at https://www.sfcta.org/.
 
 ### San Francisco Department of Building Inspection complaint tracking system
-Kind: system | Level: city | Used by 1 story: 190
+Type: system | Level: city | Used by 1 story: 190
 Where to get it: Find it online at https://dbiweb02.sfgov.org/dbipts/, also available through an official API (https://data.sf.gov/resource/gm2e-bten.json).
 
 ### San Francisco Department of Building Inspection records requests
-Kind: records request | Level: city | Used by 1 story: 277
+Type: records request | Level: city | Used by 1 story: 277
 Where to get it: File a public records request with the San Francisco Department of Building Inspection.
 Tools that name this source: OpenCivicQuery
 
 ### San Francisco Department of Building Inspection website
-Kind: agency website | Level: city | Used by 1 story: 190
+Type: agency website | Level: city | Used by 1 story: 190
 Where to get it: Find it online at https://www.sf.gov/departments--department-building-inspection.
 Tools that name this source: Shovels Permits API
 
 ### San Francisco Department of Homelessness and Supportive Housing records requests
-Kind: records request | Level: city | Used by 1 story: 134
+Type: records request | Level: city | Used by 1 story: 134
 Where to get it: File a public records request with the San Francisco Department of Homelessness and Supportive Housing.
 
 ### San Francisco Department of Homelessness and Supportive Housing website
-Kind: agency website | Level: city | Used by 1 story: 134
+Type: agency website | Level: city | Used by 1 story: 134
 Where to get it: Find it online at https://www.sf.gov/departments--homelessness-and-supportive-housing.
 Tools that name this source: OpenCivicQuery
 Stated limits: OpenCivicQuery: files attached to single agenda items
 
 ### San Francisco Department of Public Health records requests
-Kind: records request | Level: city | Used by 1 story: 121
+Type: records request | Level: city | Used by 1 story: 121
 Where to get it: File a public records request with the San Francisco Department of Public Health.
 Tools that name this source: OpenCivicQuery
 
 ### San Francisco Department of Public Health website
-Kind: agency website | Level: city | Used by 1 story: 23
+Type: agency website | Level: city | Used by 1 story: 23
 Where to get it: Find it online at https://www.sf.gov/departments--department-public-health.
 Tools that name this source: OpenCivicQuery
 Stated limits: OpenCivicQuery: files attached to single agenda items
 
 ### San Francisco District Attorney's Office press office
-Kind: press office | Level: city | Used by 1 story: 272
+Type: press office | Level: city | Used by 1 story: 272
 Where to get it: Contact the San Francisco District Attorney’s Office press office and ask your question.
 
 ### San Francisco Ethics Commission campaign finance filings (NetFile)
-Kind: system | Level: city | Used by 1 story: 192
-Where to get it: Find it online at https://sfethics.org/disclosures, also available through an official API (https://netfile.com/Connect2/api/public/campaign/search/transaction/query).
+Type: system | Level: city | Used by 1 story: 192
+Where to get it: Find it online at https://sfethics.org/disclosures/campaign-finance-disclosure, also available through an official API (https://data.sf.gov/resource/pitq-e56w.json).
 Tools that name this source: CivicBand (civic.band) and clerk-fetchers
+Tools that say they cover a whole group this source belongs to: netfile-etl (daguar/netfile-etl)
 
 ### San Francisco Housing Authority Board of Commissioners meetings
-Kind: meetings | Level: city | Used by 1 story: 190
-Where to get it: Find it online at https://www.sfha.org/.
-
-### San Francisco Immigration Court
-Kind: court | Level: federal | Used by 1 story: 112
-Where to get it: Find it online at https://acis.eoir.justice.gov/.
+Type: meetings | Level: city | Used by 1 story: 190
+Where to get it: Find it online at https://sfha.org/about/commission.
+Tools that say they cover a whole group this source belongs to: civic-ai-recap; granicus-archiver; pygranicus
 
 ### San Francisco International Airport press office
-Kind: press office | Level: city | Used by 1 story: 188
+Type: press office | Level: city | Used by 1 story: 188
 Where to get it: Contact the San Francisco International Airport press office and ask your question.
 
 ### San Francisco International Airport records requests
-Kind: records request | Level: city | Used by 1 story: 188
+Type: records request | Level: city | Used by 1 story: 188
 Where to get it: File a public records request with the San Francisco International Airport.
 
 ### San Francisco International Airport website
-Kind: agency website | Level: city | Used by 1 story: 188
+Type: agency website | Level: city | Used by 1 story: 188
 Where to get it: Find it online at https://www.flysfo.com/.
 
 ### San Francisco Municipal Transportation Agency records requests
-Kind: records request | Level: city | Used by 1 story: 134
+Type: records request | Level: city | Used by 1 story: 134
 Where to get it: File a public records request with the San Francisco Municipal Transportation Agency.
 Tools that name this source: OpenCivicQuery
 
 ### San Francisco Office of Cannabis records requests
-Kind: records request | Level: city | Used by 1 story: 418
+Type: records request | Level: city | Used by 1 story: 418
 Where to get it: File a public records request with the San Francisco Office of Cannabis.
 
 ### San Francisco Office of Resilience and Capital Planning press office
-Kind: press office | Level: city | Used by 1 story: 383
+Type: press office | Level: city | Used by 1 story: 383
 Where to get it: Contact the San Francisco Office of Resilience and Capital Planning press office and ask your question.
 
 ### San Francisco Office of Resilience and Capital Planning website
-Kind: agency website | Level: city | Used by 1 story: 383
-Where to get it: Find it online at https://onesanfrancisco.org/.
+Type: agency website | Level: city | Used by 1 story: 383
+Where to get it: Find it online at https://www.sf.gov/department-office-of-resilience-and-capital-planning.
 
 ### San Francisco Office of the Assessor-Recorder press office
-Kind: press office | Level: city | Used by 1 story: 207
+Type: press office | Level: city | Used by 1 story: 207
 Where to get it: Contact the San Francisco Office of the Assessor-Recorder press office and ask your question.
 
 ### San Francisco Office of the Assessor-Recorder records requests
-Kind: records request | Level: city | Used by 1 story: 207
+Type: records request | Level: city | Used by 1 story: 207
 Where to get it: File a public records request with the San Francisco Office of the Assessor-Recorder.
 
 ### San Francisco Office of the Assessor-Recorder website
-Kind: agency website | Level: city | Used by 1 story: 207
+Type: agency website | Level: city | Used by 1 story: 207
 Where to get it: Find it online at https://sfassessor.org/.
 Tools that name this source: Regrid Parcel API
 
 ### San Francisco Office of the Chief Medical Examiner records requests
-Kind: records request | Level: city | Used by 1 story: 353
+Type: records request | Level: city | Used by 1 story: 353
 Where to get it: File a public records request with the San Francisco Office of the Chief Medical Examiner.
 
 ### San Francisco Office of the City Attorney records requests
-Kind: records request | Level: city | Used by 1 story: 134
+Type: records request | Level: city | Used by 1 story: 134
 Where to get it: File a public records request with the San Francisco Office of the City Attorney.
 
 ### San Francisco Office of the Controller press office
-Kind: press office | Level: city | Used by 1 story: 232
+Type: press office | Level: city | Used by 1 story: 232
 Where to get it: Contact the San Francisco Office of the Controller press office and ask your question.
 
 ### San Francisco Office of the Controller website
-Kind: agency website | Level: city | Used by 1 story: 207
+Type: agency website | Level: city | Used by 1 story: 207
 Where to get it: Find it online at https://www.sf.gov/departments--controllers-office.
 Tools that name this source: OpenCivicQuery
 Stated limits: OpenCivicQuery: files attached to single agenda items
 
 ### San Francisco Office of the Treasurer and Tax Collector website
-Kind: agency website | Level: city | Used by 1 story: 207
+Type: agency website | Level: city | Used by 1 story: 207
 Where to get it: Find it online at https://sftreasurer.org/.
 
 ### San Francisco Planning Commission meetings
-Kind: meetings | Level: city | Used by 1 story: 418
+Type: meetings | Level: city | Used by 1 story: 418
 Where to get it: Find it online at https://sfplanning.org/planning-commission.
-Tools that name this source: CivicBand (civic.band) and clerk-fetchers; Hamlet
+Tools that name this source: Hamlet
+Tools that say they cover a whole group this source belongs to: civic-ai-recap; granicus-archiver; pygranicus
 
 ### San Francisco Planning Department records requests
-Kind: records request | Level: city | Used by 1 story: 198
+Type: records request | Level: city | Used by 1 story: 198
 Where to get it: File a public records request with the San Francisco Planning Department.
 
 ### San Francisco Planning Department website
-Kind: agency website | Level: city | Used by 1 story: 383
+Type: agency website | Level: city | Used by 1 story: 383
 Where to get it: Find it online at https://sfplanning.org/.
 
 ### San Francisco Public Defender's Office press office
-Kind: press office | Level: city | Used by 1 story: 272
+Type: press office | Level: city | Used by 1 story: 272
 Where to get it: Contact the San Francisco Public Defender’s Office press office and ask your question.
 
 ### San Francisco Public Library records requests
-Kind: records request | Level: city | Used by 1 story: 260
+Type: records request | Level: city | Used by 1 story: 260
 Where to get it: File a public records request with the San Francisco Public Library.
 
 ### San Francisco Public Utilities Commission press office
-Kind: press office | Level: city | Used by 1 story: 320
+Type: press office | Level: city | Used by 1 story: 320
 Where to get it: Contact the San Francisco Public Utilities Commission press office and ask your question.
 
 ### San Francisco Public Utilities Commission website
-Kind: agency website | Level: city | Used by 1 story: 320
+Type: agency website | Level: city | Used by 1 story: 320
 Where to get it: Find it online at https://www.sfpuc.gov/.
 
 ### San Francisco Public Works press office
-Kind: press office | Level: city | Used by 1 story: 6
+Type: press office | Level: city | Used by 1 story: 6
 Where to get it: Contact the San Francisco Public Works press office and ask your question.
 
 ### San Francisco Public Works records requests
-Kind: records request | Level: city | Used by 1 story: 134
+Type: records request | Level: city | Used by 1 story: 134
 Where to get it: File a public records request with the San Francisco Public Works.
 
 ### San Francisco Public Works website
-Kind: agency website | Level: city | Used by 1 story: 6
+Type: agency website | Level: city | Used by 1 story: 6
 Where to get it: Find it online at https://sfpublicworks.org/.
 
 ### San Francisco Recreation and Park Department press office
-Kind: press office | Level: city | Used by 1 story: 284
+Type: press office | Level: city | Used by 1 story: 284
 Where to get it: Contact the San Francisco Recreation and Park Department press office and ask your question.
 
 ### San Francisco State University Police Department records requests
-Kind: records request | Level: state | Used by 1 story: 156
+Type: records request | Level: state | Used by 1 story: 156
 Where to get it: File a public records request with the San Francisco State University Police Department.
 
 ### San Francisco Superior Court website
-Kind: agency website | Level: city | Used by 1 story: 185
+Type: agency website | Level: city | Used by 1 story: 185
 Where to get it: Find it online at https://sf.courts.ca.gov/.
 
 ### San Francisco Unified School District press office
-Kind: press office | Level: city | Used by 1 story: 291
+Type: press office | Level: city | Used by 1 story: 291
 Where to get it: Contact the San Francisco Unified School District press office and ask your question.
 
 ### San Francisco Unified School District records requests
-Kind: records request | Level: city | Used by 1 story: 291
+Type: records request | Level: city | Used by 1 story: 291
 Where to get it: File a public records request with the San Francisco Unified School District.
 
-### San Francisco Veterans Affairs Commission press office
-Kind: press office | Level: city | Used by 1 story: 70
-Where to get it: Contact the San Francisco Veterans Affairs Commission press office and ask your question.
+### San Francisco Veterans Affairs Council press office
+Type: press office | Level: city | Used by 1 story: 70
+Where to get it: Contact the San Francisco Veterans Affairs Council press office and ask your question.
 
 ### San Jose Department of Transportation press office
-Kind: press office | Level: other local | Used by 1 story: 383
+Type: press office | Level: other local | Used by 1 story: 383
 Where to get it: Contact the San Jose Department of Transportation press office and ask your question.
 
 ### San Leandro Unified School District website
-Kind: agency website | Level: other local | Used by 1 story: 410
+Type: agency website | Level: other local | Used by 1 story: 410
 Where to get it: Find it online at https://www.slusd.us/.
 
 ### San Mateo County District Attorney's Office press office
-Kind: press office | Level: other local | Used by 1 story: 315
+Type: press office | Level: other local | Used by 1 story: 315
 Where to get it: Contact the San Mateo County District Attorney’s Office press office and ask your question.
 
 ### San Mateo County Superior Court
-Kind: court | Level: other local | Used by 1 story: 315
-Where to get it: Find it online at https://www.sanmateocourt.org/; UniCourt and Trellis (paid case data) (https://unicourt.com/), a paid outside service, says it offers these records.
+Type: court | Level: other local | Used by 1 story: 315
+Where to get it: Find it online at https://sanmateo.courts.ca.gov/; UniCourt (https://unicourt.com/courts/state/san-mateo-county-superior-courts-54), a paid service, says it offers these records.
 Tools that name this source: court-scraper; CourtListener; Docket Alarm; UniCourt
-Stated limits: CourtListener: current records from this court, which CourtListener’s court list marks as not in use, with no items for it
+Stated limits: CourtListener: records from this court, which CourtListener’s court list shows with no items and marks as not in use
 
 ### Social Security Administration records requests
-Kind: records request | Level: federal | Used by 1 story: 126
+Type: records request | Level: federal | Used by 1 story: 126
 Where to get it: The Social Security Administration does not release one person’s earnings record or its letters to that person to the public. The story does not say how the reporter got the earnings record.
 
 ### Superior Court of California, County of Los Angeles
-Kind: court | Level: other local | Used by 1 story: 152
-Where to get it: Find it online at https://www.lacourt.ca.gov/; UniCourt (https://unicourt.com/), a paid outside service, says it offers these records.
+Type: court | Level: other local | Used by 1 story: 152
+Where to get it: Find it online at https://www.lacourt.ca.gov/; UniCourt (https://unicourt.com/courts/state/los-angeles-county-superior-courts-6), a paid service, says it offers these records.
 Tools that name this source: CourtListener; Docket Alarm; UniCourt
-Stated limits: CourtListener: current records from this court, which CourtListener’s court list marks as not in use, with no items for it
+Stated limits: CourtListener: records from this court, which CourtListener’s court list shows with no items and marks as not in use; Docket Alarm: criminal cases
 
 ### Supreme Court of California
-Kind: court | Level: state | Used by 1 story: 238
-Where to get it: Find it online at https://supreme.courts.ca.gov/; CourtListener (API serves California Supreme Court opinions) (https://www.courtlistener.com/help/api/), a free outside service, says it offers these records and Westlaw and Lexis (https://legal.thomsonreuters.com/en/westlaw), a paid outside service, says it offers these records.
+Type: court | Level: state | Used by 1 story: 238
+Where to get it: Find it online at https://supreme.courts.ca.gov/; CourtListener (API serves California Supreme Court opinions) (https://www.courtlistener.com/help/api/), a free outside service, says it offers these records and Lexis+ (LexisNexis) (https://www.lexisnexis.com/en-us/case-law-research/california-case-law.page), a paid service, says it offers these records.
 Tools that name this source: CourtListener; courtlistener-mcp-server (cyanheads); Docket Alarm; UniCourt
-Tools that say they cover this kind of source: courtlistener-mcp (DefendTheDisabled); juriscraper
+Tools that say they cover a whole group this source belongs to: courtlistener-mcp (DefendTheDisabled); juriscraper
 
 ### U.S. Army records requests
-Kind: records request | Level: federal | Used by 1 story: 76
+Type: records request | Level: federal | Used by 1 story: 76
 Where to get it: File a public records request with the U.S. Army.
 
 ### U.S. Attorney's Office, Central District of California website
-Kind: agency website | Level: federal | Used by 1 story: 418
+Type: agency website | Level: federal | Used by 1 story: 418
 Where to get it: Find it online at https://www.justice.gov/usao-cdca, also available through an official API (https://www.justice.gov/developer/api-documentation/api_v1).
 
 ### U.S. Bureau of Labor Statistics website
-Kind: agency website | Level: federal | Used by 1 story: 192
+Type: agency website | Level: federal | Used by 1 story: 192
 Where to get it: Find it online at https://www.bls.gov/, also available through an official API (https://www.bls.gov/developers/).
 Tools that name this source: BLS Labor MCP server (cyanheads); BLS MCP server (shawndrake2); GovData MCP server (kenstott); US Government Open Data MCP (lzinga); USAFacts Data MCP
 
 ### U.S. Coast Guard press office
-Kind: press office | Level: federal | Used by 1 story: 189
+Type: press office | Level: federal | Used by 1 story: 189
 Where to get it: Contact the U.S. Coast Guard press office and ask your question.
 
 ### U.S. Court of Appeals for the Ninth Circuit
-Kind: court | Level: federal | Used by 1 story: 238
-Where to get it: Find it online at https://www.ca9.uscourts.gov/; CourtListener (Free Law Project) opinions API and RECAP (https://www.courtlistener.com/help/api/), a free outside service, says it offers these records and PACER (federal judiciary), per-page fee (https://pacer.uscourts.gov/), a paid outside service, says it offers these records.
-Tools that name this source: CourtListener; courtlistener-mcp-server (cyanheads); RECAP browser extension and RECAP Archive; UniCourt
-Tools that say they cover this kind of source: Bloomberg Law Dockets and Enterprise Dockets API; courtlistener-mcp (DefendTheDisabled); Docket Alarm; juriscraper
+Type: court | Level: federal | Used by 1 story: 238
+Where to get it: Find it online at https://www.ca9.uscourts.gov/; CourtListener (Free Law Project) opinions API and RECAP (https://www.courtlistener.com/help/api/), a free outside service, says it offers these records and PACER (the federal courts’ own system), per-page fee (https://pacer.uscourts.gov/), a paid service, says it offers these records.
+Tools that name this source: CourtListener; courtlistener-mcp (DefendTheDisabled); courtlistener-mcp-server (cyanheads); RECAP browser extension and RECAP Archive; UniCourt
+Tools that say they cover a whole group this source belongs to: Bloomberg Law Dockets and Enterprise Dockets API; Docket Alarm; juriscraper
 
 ### U.S. Customs and Border Protection website
-Kind: agency website | Level: federal | Used by 1 story: 359
+Type: agency website | Level: federal | Used by 1 story: 359
 Where to get it: Find it online at https://www.cbp.gov/.
 
 ### U.S. Department of Defense records requests
-Kind: records request | Level: federal | Used by 1 story: 76
+Type: records request | Level: federal | Used by 1 story: 76
 Where to get it: File a public records request with the U.S. Department of Defense.
 
 ### U.S. Department of Homeland Security press office
-Kind: press office | Level: federal | Used by 1 story: 72
+Type: press office | Level: federal | Used by 1 story: 72
 Where to get it: Contact the U.S. Department of Homeland Security press office and ask your question.
 
 ### U.S. Department of Justice press office
-Kind: press office | Level: federal | Used by 1 story: 258
+Type: press office | Level: federal | Used by 1 story: 258
 Where to get it: Contact the U.S. Department of Justice press office and ask your question.
-Tools that name this source: US Government Open Data MCP (lzinga)
 
 ### U.S. Department of Justice, Office of Justice Programs website
-Kind: agency website | Level: federal | Used by 1 story: 258
+Type: agency website | Level: federal | Used by 1 story: 258
 Where to get it: Find it online at https://www.ojp.gov/; USAspending.gov API (Treasury) (https://api.usaspending.gov/), a free outside service, says it offers these records.
 
 ### U.S. Department of Veterans Affairs press office
-Kind: press office | Level: federal | Used by 1 story: 70
+Type: press office | Level: federal | Used by 1 story: 70
 Where to get it: Contact the U.S. Department of Veterans Affairs press office and ask your question.
 
 ### U.S. Department of Veterans Affairs website
-Kind: agency website | Level: federal | Used by 1 story: 70
+Type: agency website | Level: federal | Used by 1 story: 70
 Where to get it: Find it online at https://www.va.gov/.
 
 ### U.S. District Court for the District of Nevada
-Kind: court | Level: federal | Used by 1 story: 238
-Where to get it: Find it online at https://www.nvd.uscourts.gov/; CourtListener RECAP archive (Free Law Project) (https://www.courtlistener.com/recap/), a free outside service, says it offers these records and PACER (federal judiciary), per-page fee (https://pacer.uscourts.gov/), a paid outside service, says it offers these records.
+Type: court | Level: federal | Used by 1 story: 238
+Where to get it: Find it online at https://www.nvd.uscourts.gov/; CourtListener RECAP archive (Free Law Project) (https://www.courtlistener.com/recap/), a free outside service, says it offers these records and PACER (the federal courts’ own system), per-page fee (https://pacer.uscourts.gov/), a paid service, says it offers these records.
 Tools that name this source: CourtListener; courtlistener-mcp-server (cyanheads); juriscraper; RECAP browser extension and RECAP Archive; UniCourt
-Tools that say they cover this kind of source: Bloomberg Law Dockets and Enterprise Dockets API; courtlistener-mcp (DefendTheDisabled); Docket Alarm; PacerMonitor
+Tools that say they cover a whole group this source belongs to: Bloomberg Law Dockets and Enterprise Dockets API; courtlistener-mcp (DefendTheDisabled); Docket Alarm; PacerMonitor
+Stated limits: PacerMonitor: cases other than district civil and Chapter 11 bankruptcy
 
 ### U.S. Forest Service website
-Kind: agency website | Level: federal | Used by 1 story: 383
+Type: agency website | Level: federal | Used by 1 story: 383
 Where to get it: Find it online at https://www.fs.usda.gov/; USAspending.gov API (Treasury) (https://api.usaspending.gov/), a free outside service, says it offers these records.
 
 ### U.S. Government Accountability Office website
-Kind: agency website | Level: federal | Used by 1 story: 70
-Where to get it: Find it online at https://www.gao.gov/; GovInfo GAO reports collection API (https://api.govinfo.gov/docs/), a free outside service, says it offers these records.
+Type: agency website | Level: federal | Used by 1 story: 70
+Where to get it: Find it online at https://www.gao.gov/.
 
 ### U.S. House Committee on the Judiciary meetings
-Kind: meetings | Level: federal | Used by 1 story: 152
-Where to get it: Find it online at https://judiciary.house.gov/, also available through an official API (https://api.congress.gov/); GovInfo congressional hearings API (https://api.govinfo.gov/docs/), a free outside service, says it offers these records.
+Type: meetings | Level: federal | Used by 1 story: 152
+Where to get it: Find it online at https://judiciary.house.gov/committee-activity/hearings, also available through an official API (https://api.congress.gov/); GovInfo congressional hearings API (https://api.govinfo.gov/docs/), a free outside service, says it offers these records.
 Tools that name this source: CongressMCP
 
-### U.S. immigration courts (Executive Office for Immigration Review)
-Kind: court | Level: federal | Used by 1 story: 340
-Where to get it: Find it online at https://acis.eoir.justice.gov/.
-
 ### U.S. Navy press office
-Kind: press office | Level: federal | Used by 1 story: 76
+Type: press office | Level: federal | Used by 1 story: 76
 Where to get it: Contact the U.S. Navy press office and ask your question.
 
 ### U.S. Navy records requests
-Kind: records request | Level: federal | Used by 1 story: 76
+Type: records request | Level: federal | Used by 1 story: 76
 Where to get it: File a public records request with the U.S. Navy.
 
 ### U.S. Nuclear Regulatory Commission records requests
-Kind: records request | Level: federal | Used by 1 story: 76
+Type: records request | Level: federal | Used by 1 story: 76
 Where to get it: File a public records request with the U.S. Nuclear Regulatory Commission.
 
 ### U.S. Senate Committee on the Judiciary meetings
-Kind: meetings | Level: federal | Used by 1 story: 258
-Where to get it: Find it online at https://www.judiciary.senate.gov/, also available through an official API (https://api.congress.gov/); GovInfo congressional hearings API (https://api.govinfo.gov/docs/), a free outside service, says it offers these records.
+Type: meetings | Level: federal | Used by 1 story: 258
+Where to get it: Find it online at https://www.judiciary.senate.gov/committee-activity/hearings, also available through an official API (https://api.congress.gov/); GovInfo congressional hearings API (https://api.govinfo.gov/docs/), a free outside service, says it offers these records.
 Tools that name this source: CongressMCP
 
 ### unidentifiable: California state courts (court not named)
-Kind: unidentifiable | Level: state | Used by 1 story: 152
+Type: unidentifiable | Level: state | Used by 1 story: 152
 Where to get it: The story does not say where this information came from.
 
 ### unidentifiable: City of San Francisco (approving body not named)
-Kind: unidentifiable | Level: city | Used by 1 story: 198
+Type: unidentifiable | Level: city | Used by 1 story: 198
 Where to get it: The story does not say where this information came from.
 
 ### unidentifiable: County government
-Kind: unidentifiable | Level: other local | Used by 1 story: 353
+Type: unidentifiable | Level: other local | Used by 1 story: 353
 Where to get it: The story does not say where this information came from.
 
 ### unidentifiable: Court not named in story
-Kind: unidentifiable | Level: city | Used by 1 story: 418
+Type: unidentifiable | Level: city | Used by 1 story: 418
 Where to get it: The story does not say where this information came from.
 
 ### unidentifiable: Defense Nuclear Agency
-Kind: unidentifiable | Level: federal | Used by 1 story: 76
+Type: unidentifiable | Level: federal | Used by 1 story: 76
 Where to get it: The story does not say where this information came from.
 
 ### unidentifiable: Federal court (court not named)
-Kind: unidentifiable | Level: federal | Used by 1 story: 258
+Type: unidentifiable | Level: federal | Used by 1 story: 258
 Where to get it: The story does not say where this information came from.
 
 ### unidentifiable: Local police departments (not named)
-Kind: unidentifiable | Level: other local | Used by 1 story: 353
+Type: unidentifiable | Level: other local | Used by 1 story: 353
 Where to get it: The story does not say where this information came from.
 
 ### unidentifiable: Not stated (business registry not named)
-Kind: unidentifiable | Level: state | Used by 1 story: 345
+Type: unidentifiable | Level: state | Used by 1 story: 345
 Where to get it: The story does not say where this information came from.
 
 ### unidentifiable: Not stated (court not named)
-Kind: unidentifiable | Level: federal | Used by 1 story: 238
+Type: unidentifiable | Level: federal | Used by 1 story: 238
 Where to get it: The story does not say where this information came from.
 
 ### unidentifiable: Not stated (courts not named)
-Kind: unidentifiable | Level: federal | Used by 1 story: 238
+Type: unidentifiable | Level: federal | Used by 1 story: 238
 Where to get it: The story does not say where this information came from.
 
 ### unidentifiable: Not stated in the story
-Kind: unidentifiable | Level: city | Used by 1 story: 19
+Type: unidentifiable | Level: city | Used by 1 story: 19
 Where to get it: The story does not say where this information came from.
 
 ### unidentifiable: San Francisco Department of Public Health
-Kind: unidentifiable | Level: city | Used by 1 story: 387
+Type: unidentifiable | Level: city | Used by 1 story: 387
 Where to get it: The story does not say where this information came from.
 
 ### unidentifiable: State of California
-Kind: unidentifiable | Level: state | Used by 1 story: 353
+Type: unidentifiable | Level: state | Used by 1 story: 353
 Where to get it: The story does not say where this information came from.
 
 ### unidentifiable: State of California (agency not named)
-Kind: unidentifiable | Level: state | Used by 1 story: 353
+Type: unidentifiable | Level: state | Used by 1 story: 353
 Where to get it: The story does not say where this information came from.
 
 ### unidentifiable: State of Illinois
-Kind: unidentifiable | Level: state | Used by 1 story: 418
+Type: unidentifiable | Level: state | Used by 1 story: 418
 Where to get it: The story does not say where this information came from.
 
 ### unidentifiable: State of Washington (agency not named)
-Kind: unidentifiable | Level: state | Used by 1 story: 345
+Type: unidentifiable | Level: state | Used by 1 story: 345
 Where to get it: The story does not say where this information came from.
 
 ### unidentifiable: United States Congress and U.S. Department of Justice
-Kind: unidentifiable | Level: federal | Used by 1 story: 238
+Type: unidentifiable | Level: federal | Used by 1 story: 238
 Where to get it: The story does not say where this information came from.
 
 ### Washington State Department of Health records requests
-Kind: records request | Level: state | Used by 1 story: 345
+Type: records request | Level: state | Used by 1 story: 345
 Where to get it: File a public records request with the Washington State Department of Health.
 
 ### Zuckerberg San Francisco General Hospital website
-Kind: agency website | Level: city | Used by 1 story: 78
+Type: agency website | Level: city | Used by 1 story: 78
 Where to get it: Find it online at https://zuckerbergsanfranciscogeneral.org/.
 
 ## 4. Tools
@@ -2078,7 +2039,7 @@ Says it covers: public meeting documents (agendas and minutes); places: official
 Gives: content | Link: https://agendawatch.org/
 
 ### Alaveteli
-Kind: open-source code | Price: free (free) | AI interface: not stated | Status: operating
+Kind: open-source code | Price: free (free) | AI interface: api | Status: operating
 Says it covers: public records request platform (requests and responses published online); places: deployments in 25+ jurisdictions, started as UK WhatDoTheyKnow; period: not stated
 Gives: both | Link: https://alaveteli.org/
 
@@ -2089,8 +2050,8 @@ Gives: content | Link: https://www.attomdata.com/
 
 ### BetaNYC MCP servers
 Kind: ai connector | Price: free (free (some servers need a free API key)) | AI interface: mcp | Status: operating
-Says it covers: NYC 311 services, City Council legislation and votes, procurement, spending, charter and laws, NY State legislation, Council budget data; places: New York City and New York State only; period: not stated (Council budget data since FY2009)
-Gives: content | Link: https://www.beta.nyc/
+Says it covers: NYC 311 services, City Council legislation and votes, procurement, spending, charter and laws, NY State legislation, Council budget data, New York open data catalogs (portals, datasets and columns); places: New York City and New York State only; period: not stated overall; Council discretionary awards since FY2009; budget PDF data FY2018 to FY2027
+Gives: both | Link: https://www.beta.nyc/featured-tools/ai-tools-for-nyc-democracy/
 
 ### Big Local News data platform (biglocalnews.org) and bln Python client
 Kind: service | Price: free (free) | AI interface: not stated | Status: operating
@@ -2109,13 +2070,13 @@ Gives: content | Link: https://pro.bloomberglaw.com/products/court-dockets-searc
 
 ### BLS Labor MCP server (cyanheads)
 Kind: ai connector | Price: free (free (BLS API key optional; hosted public server listed)) | AI interface: mcp | Status: operating
-Says it covers: US labor statistics series: CPI, unemployment, wages, JOLTS, PPI; places: US Bureau of Labor Statistics series; areas by state, CBSA, county, place codes; period: not stated (catalog snapshot years per series)
+Says it covers: US labor statistics series: CPI, unemployment, wages, JOLTS, PPI; places: US Bureau of Labor Statistics series; areas by state, CBSA, county, place codes; period: not stated; up to 20 years per query (the three most recent calendar years by default); the catalog lists start and end years per series
 Gives: content | Link: https://github.com/cyanheads/bls-labor-mcp-server
 
 ### BLS MCP server (shawndrake2)
 Kind: ai connector | Price: free (free) | AI interface: mcp | Status: operating
 Says it covers: Bureau of Labor Statistics series: employment, unemployment, CPI, wages, QCEW, occupational employment; places: national and state-level BLS data; period: 10 years of data without an API key, 20 years with a key
-Gives: content | Link: https://glama.ai/mcp/servers/@shawndrake2/mcp-bls
+Gives: content | Link: https://github.com/shawndrake2/mcp-bls
 
 ### boarddocs-site-mirror
 Kind: open-source code | Price: free (free) | AI interface: none | Status: operating
@@ -2124,7 +2085,7 @@ Gives: content | Link: https://github.com/njvack/boarddocs-site-mirror
 
 ### CalMatters Digital Democracy API
 Kind: service | Price: price not public (not stated (every endpoint needs an API key)) | AI interface: api | Status: operating
-Says it covers: state bills, legislators, committees, hearings, lobbying, campaign finance, hearing testimony; places: state legislatures by jurisdiction code; docs example is California (ca); no full list; period: not stated
+Says it covers: state bills, legislators, committees, hearings, lobbying, campaign finance, hearing testimony; places: jurisdiction codes for all 50 states and DC; which ones a key may read depends on its grants; docs examples use California (ca); period: not stated
 Gives: content | Link: https://develop-api.digitaldemocracy.org/
 
 ### Candid APIs (Premier API)
@@ -2154,7 +2115,7 @@ Gives: content | Link: https://censusreporter.org
 
 ### City Scrapers (City Bureau) and city-scrapers-ca fork
 Kind: open-source code | Price: free (free) | AI interface: none | Status: operating
-Says it covers: public meeting listings (title, time, location, agenda links); places: README says the repo is focused on Chicago; a template repo is offered for other areas; period: not stated
+Says it covers: public meeting listings (title, time, location, agenda links); places: Chicago; a template repo is offered for other areas; the city-scrapers-ca fork covers the Los Angeles and San Francisco Boards of Supervisors and the City of Los Angeles; period: not stated
 Gives: both | Link: https://github.com/City-Bureau/city-scrapers
 
 ### citymeetings.nyc
@@ -2173,9 +2134,9 @@ Says it covers: public hearing and committee meeting video, transcripts, LLM sum
 Gives: content | Link: https://pypi.org/project/civic-ai-recap/0.10.4/
 
 ### CivicBand (civic.band) and clerk-fetchers
-Kind: service | Price: free (free (BSD 3-Clause code; the site lists no prices)) | AI interface: not stated | Status: operating
-Says it covers: municipal meeting agendas and minutes (PDF text) and campaign finance records; places: 1,235 municipalities in the US and Canada, 109 with campaign finance data; period: not stated
-Gives: content | Link: https://github.com/civicband/clerk-fetchers
+Kind: service | Price: free (free (BSD 3-Clause code; the site lists no prices)) | AI interface: api | Status: operating
+Says it covers: municipal meeting agendas and minutes (PDF text) and campaign finance records; places: 1,243 municipalities in the US and Canada, 109 with campaign finance data; period: not stated
+Gives: content | Link: https://civic.band/
 
 ### CivicSearch
 Kind: service | Price: free (free (open site, no account)) | AI interface: not stated | Status: operating
@@ -2188,9 +2149,9 @@ Says it covers: police body camera video and other files from police department 
 Gives: content | Link: https://github.com/biglocalnews/clean-scraper
 
 ### Cloverleaf AI
-Kind: service | Price: price not public (not stated (demo request only)) | AI interface: not stated | Status: operating
-Says it covers: public-sector meetings, hearings, agendas, budgets, minutes, and meeting video and audio, for sales teams selling to government; places: public-sector meetings and hearings generally; no places listed; period: not stated
-Gives: not stated | Link: https://www.carahsoft.com/cloverleaf-ai
+Kind: service | Price: price not public (not stated (demo request only)) | AI interface: both | Status: operating
+Says it covers: public-sector meetings and hearings (agendas, minutes, transcripts, speakers, video and audio), budgets and funding, procurement and contracts, legislation and municipal code, plans and reports, for sales teams selling to government; places: public-sector meetings and hearings generally; no places listed; period: not stated
+Gives: both | Link: https://www.cloverleaf.ai/
 
 ### codelibrary-amlegal-com-documentation
 Kind: open-source code | Price: free (free) | AI interface: none | Status: operating
@@ -2198,7 +2159,7 @@ Says it covers: municipal codes from American Legal Publishing as plain-text exp
 Gives: content | Link: https://github.com/Tech-Trailblazers/codelibrary-amlegal-com-documentation
 
 ### congress (R package)
-Kind: open-source code | Price: free (free) | AI interface: api | Status: operating
+Kind: open-source code | Price: free (free) | AI interface: none | Status: operating
 Says it covers: federal bills, amendments, members, summaries, reports, communications, nominations, treaties; places: U.S. Congress via Congress.gov API v3; period: not stated
 Gives: content | Link: https://cran.r-project.org/web/packages/congress/index.html
 
@@ -2218,8 +2179,8 @@ Says it covers: meetings, agenda items, roll-call votes, legislation matters, bo
 Gives: content | Link: https://github.com/c-tonneslan/convene
 
 ### Council Data Project (cdp-backend, cdp-scrapers)
-Kind: open-source code | Price: free (free) | AI interface: api | Status: operating
-Says it covers: council meeting data and pipelines for "CDP instances"; places: says the municipalities it serves are listed on councildataproject.org; period: not stated
+Kind: open-source code | Price: free (free) | AI interface: none | Status: operating
+Says it covers: city council meetings: session video and captions, minutes items, legislation with sponsors, votes, and council members; places: says the municipalities it serves are listed on councildataproject.org; period: not stated
 Gives: content | Link: https://github.com/CouncilDataProject/cdp-backend
 
 ### court-scraper
@@ -2228,14 +2189,14 @@ Says it covers: county court case information (raw HTML and JSON case files); pl
 Gives: content | Link: https://github.com/biglocalnews/court-scraper
 
 ### CourtListener
-Kind: service | Price: free tier plus paid (free tier (free account API: 5 requests a minute, 50 an hour, 125 a day); membership from $10 a month or $100 a year) | AI interface: api | Status: operating
-Says it covers: case law, federal filings in the RECAP Archive, Supreme Court and state court cases and filings, oral arguments, judges, financial disclosures; places: American case law; tens of millions of federal filings in RECAP; a growing database of Supreme Court and state court cases; the court list has one catch-all California Superior Court entry; period: archives go back to the 1650s
+Kind: service | Price: free tier plus paid (free tier (free account API: 5 requests a minute, 50 an hour, 125 a day); membership from $10 a month or $100 a year) | AI interface: both | Status: operating
+Says it covers: case law, federal filings in the RECAP Archive, Supreme Court and state court cases and filings, oral arguments, judges, financial disclosures; places: American case law; tens of millions of federal filings in RECAP; a growing database of Supreme Court and state court cases; the court list has a general California Superior Court entry and an entry for each county’s superior court, San Francisco included; period: archives go back to the 1650s
 Gives: content | Link: https://www.courtlistener.com/help/coverage/
 
 ### courtlistener-mcp (DefendTheDisabled)
 Kind: ai connector | Price: free tier plus paid (free tier (needs a free CourtListener token: 5 requests a minute, 50 an hour, 125 a day); CourtListener membership from $10 a month raises the limits) | AI interface: mcp | Status: operating
 Says it covers: court opinions, dockets, judges, oral arguments, citation checks; places: CourtListener data: 3,353 courts across all jurisdictions, 9+ million cases; period: not stated
-Gives: content | Link: https://glama.ai/mcp/servers/DefendTheDisabled/courtlistener-mcp
+Gives: content | Link: https://github.com/DefendTheDisabled/courtlistener-mcp
 
 ### courtlistener-mcp-server (cyanheads)
 Kind: ai connector | Price: free tier plus paid (free tier (needs a free CourtListener token: 5 requests a minute, 50 an hour, 125 a day); CourtListener membership from $10 a month raises the limits) | AI interface: mcp | Status: operating
@@ -2252,7 +2213,7 @@ Kind: ai connector | Price: free (free (needs a free Data Commons API key)) | AI
 Says it covers: statistical variables and observations (time series) for places; places: Data Commons knowledge graph (datacommons.org); countries, states and contained-in places; examples span many countries; period: not stated (tool returns available dates per variable)
 Gives: content | Link: https://docs.datacommons.org/mcp/
 
-### Data Desk (United Robots)
+### DataDesk (United Robots)
 Kind: service | Price: price not public (not stated (sales meeting only)) | AI interface: not stated | Status: operating
 Says it covers: court records, restaurant inspections, DOT traffic, public-health alerts, civic notices, transit data; places: no places or agencies named; users select sources; period: not stated
 Gives: pointer | Link: https://www.unitedrobots.ai/datadesk-v1
@@ -2260,7 +2221,7 @@ Gives: pointer | Link: https://www.unitedrobots.ai/datadesk-v1
 ### DataTalk
 Kind: service | Price: free (free (no login)) | AI interface: not stated | Status: operating
 Says it covers: federal campaign finance (FEC bulk data) answered through a chat agent; places: federal (FEC); no places listed; period: not stated
-Gives: content | Link: https://www.datatalk.genie.stanford.edu/
+Gives: content | Link: https://datatalk.biglocalnews.org/
 
 ### Disclosure Alert (openoakland/disclosure-alert)
 Kind: open-source code | Price: free (free) | AI interface: none | Status: operating
@@ -2278,9 +2239,9 @@ Says it covers: state campaign finance and lobbying data; places: California Sec
 Gives: content | Link: https://github.com/palewire/django-calaccess-raw-data
 
 ### Docket Alarm
-Kind: service | Price: free tier plus paid (free tier (5 actions a week); paid from $39.99 a month plus usage fees) | AI interface: not stated | Status: operating
-Says it covers: court dockets and documents, litigation analytics, alerts; places: federal courts (PACER), appellate, SCOTUS, ITC, PTAB, TTAB, and state courts in 34 or 40 states (page gives both figures); states not named; period: not stated
-Gives: content | Link: https://vlex.com/docket-alarm
+Kind: service | Price: free tier plus paid (free tier (5 actions a week); paid from $39.99 a month plus usage fees) | AI interface: api | Status: operating
+Says it covers: court dockets and documents, litigation analytics, alerts; places: federal courts (all of PACER), appellate, bankruptcy, SCOTUS, ITC, USPTO, PTAB, TTAB, and state courts in 45+ states; the coverage page lists covered courts by state, with full or partial coverage; period: not stated
+Gives: content | Link: https://www.docketalarm.com/
 
 ### DocumentCloud API and python-documentcloud
 Kind: service | Price: free (free (public search; verified newsrooms upload and publish)) | AI interface: api | Status: operating
@@ -2298,14 +2259,14 @@ Says it covers: proposed rules, final rules, notices, executive orders, comment 
 Gives: content | Link: https://pypi.org/project/federal-register-mcp
 
 ### federalregister (R package, rOpenGov)
-Kind: open-source code | Price: free (free) | AI interface: api | Status: operating
+Kind: open-source code | Price: free (free) | AI interface: none | Status: operating
 Says it covers: Federal Register articles, executive orders, public inspection documents; places: U.S. Federal Register (federal); period: all contents since 1994
 Gives: content | Link: https://github.com/rOpenGov/federalregister
 
 ### GDELT DOC 2.0 API
 Kind: service | Price: free (free) | AI interface: api | Status: operating
-Says it covers: news articles and news images; full text search; places: global news in 65 machine-translated languages; no city list; period: rolling window of the last 3 months; the 2017 launch post says search went back to January 2017 at the time
-Gives: pointer | Link: https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/
+Says it covers: news articles and news images; full text search; places: global news in 65 machine-translated languages; no city list; period: last 3 months by default; up to the past year when a timespan or start and end dates are set
+Gives: both | Link: https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/
 
 ### gdelt-mcp-server (cyanheads)
 Kind: ai connector | Price: free (free) | AI interface: mcp | Status: operating
@@ -2313,13 +2274,13 @@ Says it covers: global news article search and tone, US TV news closed captions 
 Gives: both | Link: https://github.com/cyanheads/gdelt-mcp-server
 
 ### gdeltdoc (Python client for GDELT DOC API)
-Kind: open-source code | Price: free (free (MIT license)) | AI interface: api | Status: operating
-Says it covers: news articles and timelines via GDELT 2.0 Doc API; places: whatever the GDELT DOC API covers; no list of its own; period: not stated
-Gives: pointer | Link: https://github.com/alex9smith/gdelt-doc-api
+Kind: open-source code | Price: free (free (MIT license)) | AI interface: none | Status: operating
+Says it covers: news articles and timelines via GDELT 2.0 Doc API; places: global news covered by the GDELT DOC API; filters by source country and language; period: most recent 3 months officially; earlier dates may return data but are not guaranteed
+Gives: both | Link: https://github.com/alex9smith/gdelt-doc-api
 
 ### GovData MCP server (kenstott)
 Kind: ai connector | Price: free (free (self-hosted; needs free source API keys, Java, S3 storage)) | AI interface: mcp | Status: operating
-Says it covers: US Census data, SEC filings, economic indicators, geographic data; places: federal sources (Census, SEC, FRED, BLS, BEA; optional FBI, NHTSA, FEMA, HUD); period: not stated
+Says it covers: US Census data, SEC filings, economic indicators, geographic data; places: federal sources (Census, SEC, FRED, BLS, BEA, Treasury); FBI, NHTSA, FEMA and HUD with optional keys; period: set by the data model; the full model holds 2010 to 2025 data for 30 DJIA companies; year ranges can be changed
 Gives: content | Link: https://github.com/kenstott/govdata-mcp-server
 
 ### granicus-archiver
@@ -2328,14 +2289,14 @@ Says it covers: meeting agendas, packets, minutes, video, audio, WebVTT timestam
 Gives: content | Link: https://github.com/MansfieldTX-MattR/granicus-archiver
 
 ### Hamlet
-Kind: service | Price: free tier plus paid (free tier (public meeting search; free API for verified journalists); team plans from about $1,000 a month) | AI interface: api | Status: operating
-Says it covers: local government meeting video, transcripts, remarks by officials and public speakers; places: 1,700+ cities and counties with searchable meetings (2,191 places with meetings on file); 91,000+ meetings; 5,500+ officials; period: not stated
+Kind: service | Price: free tier plus paid (free tier (public meeting search; free API for verified journalists); team plans from about $1,000 a month) | AI interface: both | Status: operating
+Says it covers: local government meeting video, transcripts, remarks by officials and public speakers; places: 1,700+ cities and counties with searchable meetings (2,191 places with meetings on file); 94,000+ meetings; 6,600+ officials; period: not stated
 Gives: content | Link: https://www.myhamlet.com
 
 ### judyrecords
-Kind: service | Price: free (free (search page titled Free Public Records Search; API terms not stated)) | AI interface: api | Status: operating
-Says it covers: US court cases and lawsuits, full text; structured case and party data via API; places: United States court cases, nationwide, 700 million+ cases; no list of courts; period: not stated (a Texas appeals court dataset goes back to 1900)
-Gives: content | Link: https://www.judyrecords.com
+Kind: service | Price: free (free (search page titled Free Public Records Search; API terms not stated)) | AI interface: both | Status: operating
+Says it covers: US court cases and lawsuits, full text; structured case and party data via API; detail varies by court, and federal results give the case title and court with a link to the full docket; places: United States court cases, nationwide, 700 million+ cases; no list of courts; period: not stated (a Texas appeals court dataset goes back to 1900)
+Gives: both | Link: https://www.judyrecords.com
 
 ### juriscraper
 Kind: open-source code | Price: free (free) | AI interface: none | Status: operating
@@ -2355,12 +2316,12 @@ Gives: content | Link: https://legiscan.com/legiscan
 ### legiscan-mcp (sh-patterson)
 Kind: ai connector | Price: free tier plus paid (free tier (free LegiScan Public API key, 10,000 queries a month); LegiScan Flex from $1,000 a year for more queries) | AI interface: mcp | Status: operating
 Says it covers: bills, full text, sponsors, roll-call votes, legislators, sessions; places: all 50 US states and Congress; period: not stated
-Gives: content | Link: https://glama.ai/mcp/servers/@sh-patterson/legiscan-mcp
+Gives: content | Link: https://github.com/sh-patterson/legiscan-mcp
 
 ### Lexis
 Kind: service | Price: paid (paid (free trial; no public price)) | AI interface: not stated | Status: operating
 Says it covers: legal research: case law, practical guidance, litigation analytics, legal news; places: not stated; period: not stated
-Gives: content | Link: https://www.lexisnexis.com
+Gives: content | Link: https://www.lexisnexis.com/en-us/products/lexis-plus.page
 
 ### lobby (R package)
 Kind: open-source code | Price: free (free) | AI interface: none | Status: operating
@@ -2375,12 +2336,12 @@ Gives: content | Link: https://github.com/biglocalnews/local-election-results-et
 ### MCP OpenFEC Server
 Kind: ai connector | Price: free (free) | AI interface: mcp | Status: operating
 Says it covers: federal campaign finance: candidates, committees, individual contributions, independent expenditures, filings, audit cases, bulk download links; places: FEC data through the OpenFEC API (federal only); period: not stated
-Gives: content | Link: https://mcp.so/servers/mcp-openfec
+Gives: content | Link: https://github.com/psalzman/mcp-openfec
 
 ### Media Cloud
 Kind: service | Price: free tier plus paid (free tier (4,000 API requests a week); paid plans case by case, no public price) | AI interface: api | Status: operating
-Says it covers: online news stories; Wayback Machine title search; places: Online News Archive of 200 million+ stories; hundreds of sources and collections; no city list; period: not stated
-Gives: both | Link: https://www.mediacloud.org/documentation/search-api-guide
+Says it covers: online news stories; Wayback Machine title search; places: global news in about 20 languages; Online News Archive of 200 million+ stories; hundreds of sources and collections; no city list; period: not stated
+Gives: pointer | Link: https://www.mediacloud.org/documentation/search-api-guide
 
 ### MuckRock
 Kind: service | Price: free tier plus paid (free tier (browse public requests and released records); Professional plan $40 a month) | AI interface: api | Status: operating
@@ -2388,22 +2349,17 @@ Says it covers: public records requests filed through the site and the pages age
 Gives: content | Link: https://www.muckrock.com/
 
 ### MuckRock API and agency database
-Kind: service | Price: free (free (some endpoints need no sign-in)) | AI interface: not stated | Status: operating
-Says it covers: public records requests (platform code); places: not stated; period: not stated
-Gives: not stated | Link: https://github.com/MuckRock/muckrock
-
-### MuniMind MCP (munimind-mcp)
-Kind: ai connector | Price: price not public (not stated (first 5,000 credits free)) | AI interface: mcp | Status: operating
-Says it covers: NYC civic datasets (housing violations, DOB, property, ownership, CPC/BSA/LPC cases); SQL queries; places: New York City only so far; says more cities are coming; period: not stated
-Gives: content | Link: https://pypi.org/project/munimind-mcp/
+Kind: service | Price: free (free (some endpoints need no sign-in)) | AI interface: api | Status: operating
+Says it covers: public records requests and agency directory records (response times, fee and success rates, request counts); places: not stated; period: not stated
+Gives: content | Link: https://github.com/MuckRock/API-examples
 
 ### MyTown MCP (mytown-mcp)
 Kind: ai connector | Price: free (free (no key needed)) | AI interface: mcp | Status: operating
 Says it covers: local government meeting summaries, decisions, official source links, place context (demographics, finances, permits, officials); places: US and Canadian local governments; coverage described as uneven; period: not stated
-Gives: pointer | Link: https://pypi.org/project/mytown-mcp/
+Gives: pointer | Link: https://search.theboringparts.com/v2/info
 
 ### NetFile Campaign API Sync Client (NetFile/campaign-api-client)
-Kind: open-source code | Price: price not public (not stated (NetFile issues the access credentials)) | AI interface: api | Status: operating
+Kind: open-source code | Price: price not public (not stated (NetFile issues the access credentials)) | AI interface: none | Status: operating
 Says it covers: campaign filing, element and transaction sync feeds from the NetFile Campaign API; places: not stated; works with credentials issued by NetFile; period: not stated
 Gives: content | Link: https://github.com/NetFile/campaign-api-client
 
@@ -2414,7 +2370,7 @@ Gives: content | Link: https://github.com/daguar/netfile-etl
 
 ### NewsCatcher News API
 Kind: service | Price: free tier plus paid (free tier (10,000 credits every 30 days); paid from $25) | AI interface: both | Status: operating
-Says it covers: news articles, grouped into stories; event and company research tables; places: news in every language; no list of outlets or places; period: last 30 days ranked, 12 months by boolean query, back to 2019 on Enterprise plans
+Says it covers: news articles, grouped into stories; places: 140,000+ news sources in 50+ languages and 100+ countries; no list of outlets or places; period: last 30 days ranked, 12 months by boolean query, back to 2019 on Enterprise plans
 Gives: content | Link: https://www.newscatcherapi.com/
 
 ### OCCRP Aleph
@@ -2424,22 +2380,22 @@ Gives: content | Link: https://aleph.occrp.org/
 
 ### Open Disclosure backend (caciviclab/disclosure-backend-static)
 Kind: open-source code | Price: free (free) | AI interface: none | Status: operating
-Says it covers: campaign finance data (NetFile exports plus hand-curated CSV) turned into JSON for opendisclosure.io; places: Oakland NetFile data; period: not stated
+Says it covers: Oakland campaign finance filings from the NetFile V2 Campaign API plus hand-curated CSV, turned into JSON for opendisclosure.io; places: Oakland NetFile data; period: not stated
 Gives: content | Link: https://github.com/caciviclab/disclosure-backend-static
 
 ### Open States / Plural (openstates-scrapers, API v3, bulk data)
 Kind: service | Price: free (free (free API key; bulk data)) | AI interface: api | Status: operating
-Says it covers: state legislative information: bills, votes, legislators, committees, events; places: state legislatures; period: not stated
-Gives: content | Link: https://github.com/openstates/openstates-scrapers
+Says it covers: state legislative information: bills, votes, legislators, committees, events; places: state legislatures of all 50 states, DC and Puerto Rico; limited support for some municipal governments; period: not stated
+Gives: content | Link: https://docs.openstates.org/api-v3/
 
 ### OpenCityRecord MCP
 Kind: ai connector | Price: free tier plus paid (free tier (one city); paid from $9 a month) | AI interface: both | Status: operating
-Says it covers: meeting transcripts, roll-call votes, agendas, minutes, staff reports, packets, ordinances, resolutions, officials, development applications; places: 2,684 cities and counties in 50 states (296 cities in California); city councils, planning commissions, county boards and other public bodies; period: not stated (says updated within hours of a meeting being published)
-Gives: content | Link: https://opencityrecord.org/mcp
+Says it covers: meeting transcripts, roll-call votes, agendas, minutes, staff reports, packets, ordinances, resolutions, officials, development applications; places: 3,501 cities and counties in 50 states (333 cities in California); city councils, planning commissions, county boards and other public bodies; period: not stated (says updated within hours of a meeting being published)
+Gives: both | Link: https://opencityrecord.org/mcp
 
 ### OpenCivicQuery
 Kind: ai connector | Price: free (free) | AI interface: mcp | Status: operating
-Says it covers: open data portal datasets (Socrata), Legistar meetings and votes and legislation, SF.gov news and meeting pages, SF public records requests (NextRequest) and MuckRock requests, SFGovTV videos and captions, Budget and Legislative Analyst reports, SF election results, SFUSD board agendas, state bills of the 50 states, DC and Puerto Rico (Open States), Congress bills and votes, bill text (LegiScan), federal court opinions, federal awards, SEC filings, nonprofit 990s, NYC contracts, Census data and geocoder; places: every Socrata portal (cities, counties, states, federal agencies); source packs for San Francisco, New York City and Cook County; any Legistar client; SF.gov, SFGovTV, SF elections, SFUSD board; every state legislature, DC and Puerto Rico; Congress; federal sources; period: federal court opinions generally from 2004; otherwise not stated
+Says it covers: open data portal datasets (Socrata), Legistar meetings and votes and legislation, SF.gov news and meeting pages, SF public records requests (NextRequest) and MuckRock requests, SFGovTV meeting video links and caption text, links to Budget and Legislative Analyst reports, SF election results, SFUSD board agendas, state bills of the 50 states, DC and Puerto Rico (Open States), Congress bills and votes, bill text (LegiScan), federal court opinions, federal awards, SEC filing lists, nonprofit 990s, NYC contracts, Census data and geocoder; places: every Socrata portal (cities, counties, states, federal agencies); source packs for San Francisco, New York City and Cook County; Legistar clients (most need no key; New York City and Philadelphia need their own token); SF.gov, SFGovTV, SF elections, SFUSD board; every state legislature, DC and Puerto Rico; Congress; federal sources; period: federal court opinions generally from 2004; otherwise not stated
 Gives: both | Link: https://jdzhrch.github.io/Open-Civic-Query/
 
 ### OpenCorporates
@@ -2458,14 +2414,14 @@ Says it covers: datasets on Socrata-powered open data portals; places: any Socra
 Gives: content | Link: https://github.com/srobbin/opengov-mcp-server
 
 ### OpenSanctions
-Kind: service | Price: free tier plus paid (free tier (bulk data free for non-commercial use; free API keys for journalists); API credits from €50) | AI interface: api | Status: operating
-Says it covers: sanctions lists, politically exposed people, company and people records; places: not stated; period: not stated
+Kind: service | Price: free tier plus paid (free tier (bulk data free for non-commercial use; free API keys for journalists); API credits from €50) | AI interface: both | Status: operating
+Says it covers: sanctions lists, politically exposed people, company and people records; places: global; period: not stated
 Gives: content | Link: https://api.opensanctions.org/
 
 ### openstates-mcp-server (cyanheads)
 Kind: ai connector | Price: free (free (needs a free Open States API key)) | AI interface: mcp | Status: operating
 Says it covers: state bills, legislators, committees, hearings and floor sessions; places: all 50 states, DC and 5 US territories (56 jurisdictions); committees and events marked experimental; period: not stated
-Gives: content | Link: https://glama.ai/mcp/servers/cyanheads/openstates-mcp-server
+Gives: content | Link: https://github.com/cyanheads/openstates-mcp-server
 
 ### OpenStates.org
 Kind: service | Price: free (free (free API key)) | AI interface: api | Status: operating
@@ -2473,9 +2429,9 @@ Says it covers: state legislative bills, legislators, committees, events, votes;
 Gives: content | Link: https://openstates.org/
 
 ### Other BLN repos (property, federal, Legistar demos)
-Kind: open-source code | Price: free (free) | AI interface: api | Status: operating
+Kind: open-source code | Price: free (free) | AI interface: none | Status: operating
 Says it covers: scrapers for local government agendas and minutes (civic-scraper), US county court case information (court-scraper), WARN layoff notices, election results, police bodycam files; free archiving platform at biglocalnews.org; places: local governments and "U.S. county courts" generally; WARN notices from state governments; period: not stated
-Gives: content | Link: https://github.com/biglocalnews
+Gives: content | Link: https://github.com/biglocalnews/civic-scraper
 
 ### PacerMonitor
 Kind: service | Price: free tier plus paid (free tier (free account with basic search); paid from $49 a month) | AI interface: api | Status: operating
@@ -2485,7 +2441,7 @@ Gives: both | Link: https://www.pacermonitor.com/features
 ### Perigon
 Kind: service | Price: paid (paid from $25 a month (1,000 free credits on sign-up)) | AI interface: both | Status: operating
 Says it covers: news articles and stories, social posts, entities (people, companies, journalists, sources); places: 240,000+ global sources including local and specialist; no list of bodies; period: 6 months (Individual plan), 3 years (Launch), 10+ years (Growth)
-Gives: content | Link: https://www.perigon.io/
+Gives: both | Link: https://www.perigon.io/
 
 ### Plural Policy
 Kind: service | Price: paid (paid from $59 a month) | AI interface: not stated | Status: operating
@@ -2500,7 +2456,7 @@ Gives: pointer | Link: https://github.com/Police-Data-Accessibility-Project/data
 ### political-finance-mcp-server
 Kind: ai connector | Price: free (free) | AI interface: mcp | Status: operating
 Says it covers: US campaign contributions, PAC spending, lobbying records, congress member votes; places: US federal data through the FEC API and ProPublica Congress API; period: not stated
-Gives: content | Link: https://pypi.org/project/political-finance-mcp-server/
+Gives: content | Link: https://github.com/AiAgentKarl/political-finance-mcp-server
 
 ### ProPublica MCP Server
 Kind: ai connector | Price: free (free) | AI interface: mcp | Status: operating
@@ -2535,7 +2491,7 @@ Gives: content | Link: https://regrid.com/api
 ### reichaves/fec-mcp-server
 Kind: ai connector | Price: free (free (needs a free api.data.gov key)) | AI interface: mcp | Status: operating
 Says it covers: federal campaign finance: candidates, committee finances, donors, independent expenditures, official filings; places: US federal candidates and committees via the OpenFEC API; period: not stated
-Gives: content | Link: https://glama.ai/mcp/servers/reichaves/fec-mcp-server
+Gives: content | Link: https://github.com/reichaves/fec-mcp-server
 
 ### Scoutpost
 Kind: ai connector | Price: free tier plus paid (free tier (100 credits a month); paid from $10 a month (Pro; Civic Scout needs Pro)) | AI interface: both | Status: operating
@@ -2544,8 +2500,8 @@ Gives: both | Link: https://scoutpost.ai
 
 ### Scoutpost OS (formerly coJournalist V2)
 Kind: open-source code | Price: paid (paid (code free under AGPL-3.0; self-hosting needs a pay-per-use OpenRouter key)) | AI interface: both | Status: operating
-Says it covers: web pages, social accounts, local news, council agendas, minutes and PDFs (Page, Beat, Social and Civic Scouts); places: no places or bodies named; period: not stated
-Gives: not stated | Link: https://github.com/buriedsignals/scoutpost-os
+Says it covers: web pages, social accounts, local news, council agendas, minutes and PDFs, watched vessels and aircraft (Page, Beat, Social, Civic and Fleet Scouts); places: no places or bodies named; period: not stated
+Gives: both | Link: https://github.com/buriedsignals/scoutpost-os
 
 ### scrapers-us-municipal (archived San Francisco scraper)
 Kind: open-source code | Price: free (free) | AI interface: none | Status: operating
@@ -2554,8 +2510,8 @@ Gives: content | Link: https://github.com/opencivicdata/scrapers-us-municipal
 
 ### sec-api (Python package)
 Kind: service | Price: paid (paid from $49 a month (first 100 calls free)) | AI interface: api | Status: operating
-Says it covers: SEC EDGAR filings (all 500+ form types), insider trades, 13F, XBRL; places: 20M+ EDGAR filings, 1.1M+ SEC filer entities; period: not stated
-Gives: content | Link: https://github.com/janlukasschroeder/sec-api-python
+Says it covers: SEC EDGAR filings (all 500+ form types), insider trades, 13F, XBRL; places: 20M+ EDGAR filings, 1.1M+ SEC filer entities; period: filings 1993 to present
+Gives: content | Link: https://github.com/SEC-API-io/sec-api-python
 
 ### SEC-API.io MCP Server
 Kind: ai connector | Price: paid (paid from $49 a month (first 100 calls free)) | AI interface: mcp | Status: operating
@@ -2565,42 +2521,42 @@ Gives: content | Link: https://sec-api.io/docs/mcp-server
 ### sec-edgar-mcp
 Kind: ai connector | Price: free (free) | AI interface: mcp | Status: operating
 Says it covers: SEC EDGAR company filings and XBRL financial data; places: SEC EDGAR (public companies); period: not stated
-Gives: content | Link: https://pypi.org/project/sec-edgar-mcp/
+Gives: content | Link: https://github.com/stefanoamorelli/sec-edgar-mcp
 
 ### SeeGov
 Kind: service | Price: free tier plus paid (free tier (Hyperlocal plan: up to 3 bodies, 3 months of history); paid from $49 a month) | AI interface: not stated | Status: operating
-Says it covers: transcripts, moment-by-moment summaries and video highlights of local government meetings; places: local elected bodies that have meeting video, listed by state (California is in the state list); period: not stated
+Says it covers: transcripts, moment-by-moment summaries and video highlights of local government meetings; places: local elected bodies that have meeting video, listed by state (California is in the state list); period: meeting history by plan: up to 3 months (Hyperlocal), subscribed months (Local), all available (Regional)
 Gives: content | Link: https://seegov.org
 
 ### SF Quorum
-Kind: open-source code | Price: free (free (optional summaries need an OpenAI key)) | AI interface: not stated | Status: operating
+Kind: open-source code | Price: free (free (optional summaries need an OpenAI key)) | AI interface: none | Status: operating
 Says it covers: San Francisco Board of Supervisors legislation, sponsors, action history and per-supervisor roll-call votes; places: San Francisco Board of Supervisors and its committees, read from sfgov.legistar.com; period: not stated
 Gives: content | Link: https://github.com/mmoncada1/sf-quorum
 
 ### sfusd-boarddocs
 Kind: open-source code | Price: free (free) | AI interface: none | Status: operating
-Says it covers: school board meeting agendas and attachments (minutes) from BoardDocs; places: San Francisco Unified School District (from the repository’s name); period: date range set by option (--since/--until); no earliest date stated
+Says it covers: school board meeting agendas and attachments (minutes) from BoardDocs; places: San Francisco Unified School District; period: date range set by option (--since/--until); no earliest date stated
 Gives: content | Link: https://github.com/yonran/sfusd-boarddocs
 
 ### sh-patterson/fec-mcp-server
 Kind: ai connector | Price: free (free (needs a free OpenFEC API key)) | AI interface: mcp | Status: operating
 Says it covers: federal campaign finance: candidates, committee finances, itemized receipts and disbursements, independent expenditures, donors; places: US federal campaigns via the OpenFEC API; period: not stated
-Gives: content | Link: https://glama.ai/mcp/servers/sh-patterson/fec-mcp-server
+Gives: content | Link: https://github.com/sh-patterson/fec-mcp-server
 
 ### Shovels Permits API
-Kind: service | Price: free tier plus paid (free tier (500 credits a month, one year of history, 10 results per query); paid from $599 a month) | AI interface: both | Status: operating
-Says it covers: building permits, contractors, land-use decisions, properties; places: 3,600+ jurisdictions covered (210M+ permits); docs mention 20k+ U.S. jurisdictions in a permit availability guide; period: not stated
+Kind: service | Price: free tier plus paid (free tier (500 credits a month, one year of history, 10 results per query); paid from $599 a month) | AI interface: api | Status: operating
+Says it covers: building permits, contractors, land-use decisions, properties; places: 4,150+ jurisdictions in all 50 states (217M+ permits); period: not stated
 Gives: content | Link: https://www.shovels.ai/
 
 ### Socrata MCP server
 Kind: ai connector | Price: free (free (open source, Apache 2.0; public hosted server; optional app token)) | AI interface: mcp | Status: operating
-Says it covers: open data datasets on Socrata portals (search, schema, SoQL queries); places: curated catalog of 39 city, county, state and federal Socrata portals; San Francisco named as publishing through a data hub; period: not stated
+Says it covers: open data datasets on Socrata portals (search, schema, SoQL queries); places: every Socrata portal through the Discovery API; curated catalog of 39 city, county, state and federal portals; San Francisco named as publishing through a data hub; period: not stated
 Gives: content | Link: https://github.com/cyanheads/socrata-mcp-server
 
 ### socrata-mcp (jcscocca)
 Kind: ai connector | Price: free (free) | AI interface: mcp | Status: operating
 Says it covers: datasets on Socrata civic open-data portals (search, query, profile, CSV export); places: Socrata civic open-data portals generally; example given is data.seattle.gov; period: not stated
-Gives: content | Link: https://glama.ai/mcp/servers/jcscocca/socrata-mcp
+Gives: content | Link: https://github.com/jcscocca/socrata-mcp
 
 ### The Accountability Project (TAP)
 Kind: service | Price: free (free (account via MuckRock, sign-up described as free)) | AI interface: none | Status: operating
@@ -2609,8 +2565,8 @@ Gives: content | Link: https://publicaccountability.org/
 
 ### TownBrief
 Kind: ai connector | Price: free tier plus paid (free tier (25 tool calls; 5 questions a month); paid $0.001 per call, $29 a month minimum) | AI interface: both | Status: operating
-Says it covers: municipal board meeting articles and transcripts, bylaws, news roundups, event calendars, town archives; places: 351 Massachusetts towns and cities, 14 counties; period: 10+ years of historical archives; town archive documents 1985 to present
-Gives: both | Link: https://glama.ai/mcp/servers/j6vnax5yak
+Says it covers: municipal board meeting articles and transcripts, bylaws, news roundups, event calendars, town archives; places: 351 Massachusetts towns and cities, plus Connecticut, New Hampshire, New Jersey, New York and Pennsylvania; period: 10+ years of historical archives; town archive documents 1985 to present
+Gives: both | Link: https://www.townbrief.com/tools
 
 ### Trump's Truth archive
 Kind: service | Price: free (free (open site)) | AI interface: not stated | Status: operating
@@ -2625,17 +2581,17 @@ Gives: content | Link: https://github.com/uclalawcovid19behindbars/covid19_behin
 ### UniCourt
 Kind: service | Price: paid (paid from $59 a month; API on an Enterprise plan, price on request) | AI interface: api | Status: operating
 Says it covers: court dockets, documents, parties, attorneys, judges, litigation analytics; places: 5,000+ state and federal courts across 46 states; the state list is in a separate download; period: not stated
-Gives: content | Link: https://unicourt.com
+Gives: both | Link: https://unicourt.com
 
 ### unitedstates/congress
 Kind: open-source code | Price: free (free) | AI interface: none | Status: operating
-Says it covers: federal bills, amendments, roll call votes, nominations, committee meetings, bill text; places: U.S. Congress (House and Senate) via govinfo and chamber sites; period: not stated
+Says it covers: federal bills, amendments, roll call votes, committee meetings, bill text; nominations scraper defunct; places: U.S. Congress (House and Senate) via govinfo and chamber sites; period: not stated
 Gives: content | Link: https://github.com/unitedstates/congress
 
 ### US Government Open Data MCP (lzinga)
 Kind: ai connector | Price: free (free (MIT license; 20+ APIs need no key, others free keys)) | AI interface: mcp | Status: operating
-Says it covers: federal agency APIs: economic, fiscal, health, legislative, lobbying, campaign finance, procurement, environment, weather, justice news, census, courts not listed; places: 40+ U.S. federal government APIs (e.g. Congress.gov, Federal Register, GovInfo, Regulations.gov, FEC, SEC, FDA, EPA, NOAA, BLS, Census, DOJ News); no state or local bodies listed; period: not stated
-Gives: content | Link: https://glama.ai/mcp/servers/lzinga/us-government-open-data-mcp
+Says it covers: federal agency APIs: economic, fiscal, health, legislative, lobbying, campaign finance, procurement, environment, weather, justice news, census, courts not listed; places: 40+ U.S. federal government APIs (e.g. Congress.gov, Federal Register, GovInfo, Regulations.gov, FEC, SEC, FDA, EPA, NOAA, BLS, Census, DOJ News) plus the World Bank; no state or local bodies listed; period: not stated
+Gives: content | Link: https://github.com/lzinga/us-gov-open-data-mcp
 
 ### USAFacts Data MCP
 Kind: ai connector | Price: free (free) | AI interface: mcp | Status: operating
@@ -2645,19 +2601,24 @@ Gives: content | Link: https://usafacts.org/mcp/
 ### USAspending MCP (1102tools)
 Kind: ai connector | Price: free (free) | AI interface: mcp | Status: operating
 Says it covers: federal contracts, grants, loans, subawards, recipients, agencies, federal accounts; places: USAspending.gov (federal spending); period: not stated
-Gives: content | Link: https://pypi.org/project/usaspending-gov-mcp/
+Gives: content | Link: https://1102tools.com/mcp/usaspending
 
 ### warn-scraper / warn-transformer / warn-github-flow (California WARN)
 Kind: open-source code | Price: free (free) | AI interface: none | Status: operating
-Says it covers: WARN Act notices of plant closings and mass layoffs; places: state government websites: scrapers for 39 of 56 states and territories, California among them (excel, historical); period: historical files for California listed; range not stated
+Says it covers: WARN Act notices of plant closings and mass layoffs; places: state government websites: scrapers for 40 of 56 states and territories, California among them (Excel for the current fiscal year, PDFs for earlier years); period: historical files for California listed; range not stated
 Gives: content | Link: https://github.com/biglocalnews/warn-scraper
 
 ### Westlaw
 Kind: service | Price: paid (paid from $256.75 a month (Westlaw Advantage, firms of up to 10 attorneys)) | AI interface: not stated | Status: operating
-Says it covers: case law, legal research, AI legal research (CoCounsel); places: not stated; period: not stated
+Says it covers: case law, legal research, AI legal research (CoCounsel); places: U.S. federal and state law; period: not stated
 Gives: content | Link: https://legal.thomsonreuters.com/en/westlaw
 
 ### Whatcha_got
-Kind: open-source code | Price: free (free (GPL-3.0)) | AI interface: not stated | Status: operating
-Says it covers: keyword search across all datasets on a Socrata open data portal, exports matches to xlsx; places: any Socrata portal; its README names the Chicago and texas.data.gov portals; period: not stated
+Kind: open-source code | Price: free (free (GPL-3.0)) | AI interface: none | Status: operating
+Says it covers: keyword search across all datasets on a Socrata open data portal, exports matches to xlsx; places: Socrata portals; its README names Chicago and texas.data.gov as tested; period: not stated
 Gives: content | Link: https://github.com/anthonymoser/whatcha_got
+
+### Zonable MCP (formerly MuniMind)
+Kind: ai connector | Price: price not public (not stated (first 5,000 credits free)) | AI interface: mcp | Status: operating
+Says it covers: NYC civic datasets (housing violations, DOB, property, ownership, CPC/BSA/LPC cases); SQL queries; places: New York City and Nashville; period: not stated
+Gives: content | Link: https://zonable.com/developers/mcp

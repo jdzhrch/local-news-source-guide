@@ -169,7 +169,11 @@ def test_method_text_states_the_stories_records_and_sources_as_the_data_counts_t
         f"{USES_BY_KIND['agency website']} times in all.",
     ):
         assert sentence in text, sentence
-    assert f"4. The {n} stories name or link to {records} government records" in text
+    assert f"4. The {n} stories use {records} government records" in text
+    assert (
+        "I recorded a record when the story links to it, names it, or describes it clearly "
+        "enough to identify it."
+    ) in text
     assert f"5. The {records} records come from {len(POINTS)} sources" in text
 
 
@@ -203,14 +207,18 @@ def test_method_text_states_the_two_findings_on_sources_as_the_data_counts_them(
     ask_stories = len({sid for sid, name in USES if kind(name) in ASK})
     single = REACH[1]
     single_uses = sum(1 for _, name in USES if len(set(POINTS[name]["stories"])) == 1)
-    top, second = sorted(set(REACH), reverse=True)[:2]
+    # The most-used source a reporter can go to: the not-identified bucket is
+    # left out.
+    top = max(len(set(p["stories"])) for p in POINTS.values() if p["kind"] != "unidentifiable")
     for sentence in (
-        f"Of the {len(USES)} uses, {ask} ({pct(ask, len(USES))}%) went to a press office or a "
+        "First finding: in a third of the uses, the source is one where a reporter has to ask "
+        "someone or file a request.",
+        f"Of the {len(USES)} uses, {ask} ({pct(ask, len(USES))}%) are uses of a press office or a "
         f"records request channel. Of the {n} stories, {ask_stories} ({pct(ask_stories, n)}%) "
         "used at least one source of these two types.",
         f"Of the {len(POINTS)} sources, {single} ({pct(single, len(POINTS))}%) appear in only "
         f"one story. Together they make up {pct(single_uses, len(USES))}% of all uses.",
-        f"Even the most-used sources appear in only {second} or {top} stories.",
+        f"Even the most-used sources appear in only {top} stories.",
     ):
         assert sentence in text, sentence
     assert "each appear in 7." in text
@@ -247,12 +255,11 @@ def test_method_text_states_the_tools_as_the_data_counts_them(site):
     free = sum(t["price_category"] == "free" for t in TOOLS)
     ai = sum(t["ai_interface"] in ("mcp", "both") for t in TOOLS)
     for sentence in (
-        f"6. Of 319 candidates, {len(TOOLS)} are tools: {free} are free, and {ai} work with AI "
-        "assistants",
+        f"6. The list has {len(TOOLS)} tools: {free} are free, and {ai} offer an AI connector",
         f"AI connector ({kinds['ai connector']} tools), Service ({kinds['service']}) and "
         f"Open-source code ({kinds['open-source code']}).",
         f"Finding: {free} tools ({pct(free, len(TOOLS))}%) are free for reporters.",
-        f"And {ai} ({pct(ai, len(TOOLS))}%) work directly with AI assistants.",
+        f"And {ai} ({pct(ai, len(TOOLS))}%) offer an AI connector,",
     ):
         assert sentence in text, sentence
 
@@ -265,6 +272,8 @@ def test_method_text_states_what_tools_say_they_cover_as_the_data_counts_it(site
     cov_uses_wo = sum(name in COVERED[True] for _, name in USES)
     c = {k: covered_of(k, False, "sources") for k in SOURCES_BY_KIND}
     assert c["unidentifiable"][0] == 0
+    # The copy says that no tool covers a press office.
+    assert c["press office"][0] == 0
     assert covered_of("records request", True, "sources")[0] == 0
     only = COVERED[False] - COVERED[True]
     only_kinds = Counter(kind(name) for name in only)
@@ -274,14 +283,15 @@ def test_method_text_states_what_tools_say_they_cover_as_the_data_counts_it(site
     court = POINTS["U.S. District Court for the Northern District of California"]
     for sentence in (
         f"cluster in court records, meetings and databases: {cov} of the {sources} sources, and "
-        f"only {c['press office'][0]} of the {c['press office'][1]} press offices",
+        f"none of the {c['press office'][1]} press offices",
         f"Finding: of the {sources} sources, {cov} ({pct(cov, sources)}%) have at least one tool "
         f"that says it covers them. By uses, that is {cov_uses} of {uses} "
         f"({pct(cov_uses, uses)}%).",
         f"The types differ a lot: {of(*c['court'])} courts, {of(*c['meetings'])} meeting sources "
-        f"and {of(*c['system'])} databases; {of(*c['agency website'])} agency websites, "
-        f"{of(*c['records request'])} records request channels, {of(*c['press office'])} press "
-        f"offices, and none of the {c['unidentifiable'][1]} sources the stories don’t identify.",
+        f"and {of(*c['system'])} databases; {of(*c['agency website'])} agency websites and "
+        f"{of(*c['records request'])} records request channels. No tool says it covers any of "
+        f"the {c['press office'][1]} press offices or any of the {c['unidentifiable'][1]} sources "
+        "the stories don’t identify.",
         f"By story: in only {every['every']} of the {n} stories, every use has a tool that says "
         f"it covers it. In {every['none']}, no use does.",
         f"For {len(only)} sources, OpenCivicQuery is the only tool that says it covers them: "
@@ -304,7 +314,11 @@ def test_method_text_states_what_tools_say_they_cover_as_the_data_counts_it(site
 def test_method_limits_state_the_records_and_uses_as_the_data_counts_them(site):
     text = words(site["/method"])
     obtained = Counter(r["obtained"] for r in RECORDS)
-    limits = sum(len(p.get("tool_limits") or []) for p in POINTS.values())
+    # One claims row can name several things the tool leaves out; the copy
+    # counts rows, so count each tool and source pair once.
+    limits = len(
+        {(name, lim["tool"]) for name, p in POINTS.items() for lim in p.get("tool_limits") or []}
+    )
     assert f"{limits} state what the tool leaves out." in text
     assert (
         f"Of {len(RECORDS)} records, {obtained['not stated']} don’t say, and only "
@@ -405,10 +419,16 @@ def test_figure_5_1_counts_uses_by_how_a_reporter_gets_them(site):
     stories = len({sid for sid, name in USES if kind(name) in ASK})
     # The caption uses the same words as the finding in the text.
     assert (
-        f"Figure 5-1: {ask} of {len(USES)} uses went to a press office or a records request "
-        "channel</figcaption>"
+        f"Figure 5-1: In {ask} of {len(USES)} uses, the source is one where a reporter has to "
+        "ask someone or file a request</figcaption>"
     ) in part
-    finding = f"{ask} ({pct(ask, len(USES))}%) went to a press office or a records request channel."
+    assert (
+        "in a third of the uses, the source is one where a reporter has to ask someone or file "
+        "a request"
+    ) in words(site["/method"])
+    finding = (
+        f"{ask} ({pct(ask, len(USES))}%) are uses of a press office or a records request channel."
+    )
     assert finding in words(site["/method"])
     assert f'<span class="stat-n">{stories} of {len(STORIES)} stories</span>' in part
 
@@ -449,7 +469,7 @@ def test_figure_6_counts_tools_by_type_and_price(site):
     ai = sum(t["ai_interface"] in ("mcp", "both") for t in TOOLS)
     assert f'<span class="stat-n">{ai} of {len(TOOLS)} tools</span>' in part
     assert (
-        f"Figure 6: {totals[0]} of {len(TOOLS)} tools are free, and {ai} work with AI assistants"
+        f"Figure 6: {totals[0]} of {len(TOOLS)} tools are free, and {ai} offer an AI connector"
         in part
     )
 
@@ -559,14 +579,10 @@ def repo_rows(path: str) -> list[dict[str, str]]:
 def test_readme_counts_match_the_data_repository_readme():
     readme = repo_readme()
     c = README_COUNTS
+    assert set(c) == {"entries", "stories", "read"}
+    entries = repo_rows("awards/entries.tsv")
+    assert sum(row["place"] == "San Francisco" for row in entries) == c["entries"]
     assert f"The {c['entries']} entries give {c['stories']} stories" in readme
-    assert f"Of the {c['stories']} stories, " in readme
-    assert f"which leaves {c['screened']}." in readme
-    assert (
-        f"Of the {c['screened']}, {c['about_city']} are about the city or partly about it."
-        in readme
-    )
-    assert f"The full text of {c['read']} of those could be read." in readme
     assert len(repo_rows("inventory/stories.tsv")) == c["read"]
 
 
@@ -578,16 +594,14 @@ def test_method_award_numbers_match_the_data_repository():
     entries = repo_rows("awards/entries.tsv")
     places = Counter(row["place_status"] for row in entries)
     in_sample = sum(row["in_sample"] == "yes" for row in programs)
-    assert f"I listed U.S. journalism awards under a public rule and found {len(programs)}." in text
-    assert f"Journalism organizations run {in_sample} of them." in text
-    assert f"which gave me {len(entries):,} award entries." in text
+    assert f"The list has {len(programs)} award contests." in text
+    assert f"Journalism organizations run {in_sample} of the award contests." in text
+    assert f"That gave me {len(entries):,} award entries." in text
     assert (
         f"The result: {places['sure']:,} sure, {places['suspected']:,} suspected and "
         f"{places['none']:,} with no place."
     ) in text
-    assert (
-        "a list of 319 candidate entries" in readme and "118 entries have the role tool" in readme
-    )
+    assert f"{len(TOOLS)} tools." in readme
     assert len(repo_rows("tools/tools.tsv")) == len(TOOLS)
 
 
@@ -596,7 +610,10 @@ def test_method_claim_counts_match_the_data_repository():
     claims = repo_rows("tools/claims.tsv")
     text = words_of_method()
     with_limit = sum(bool(row["leaves_out"].strip()) for row in claims)
-    assert f"Of {len(claims)} claims, {with_limit} state what the tool leaves out." in text
+    assert (
+        f"Of the {len(claims)} rows in the tool claims table, {with_limit} state what the tool "
+        "leaves out."
+    ) in text
     # The guide holds the named and class claims; the rest are unclear.
     named_or_class = sum(row["claim"] in ("named", "class") for row in claims)
     assert named_or_class == sum(len(tools_of(p)) for p in POINTS.values())
@@ -661,7 +678,7 @@ def test_dataset_files_table_counts_what_the_guide_data_also_holds(site):
     assert rows["inventory/entry-points.tsv"] == f"{len(POINTS)}"
     assert rows["tools/tools.tsv"] == f"{len(TOOLS)}"
     assert rows["inventory/stories.tsv"] == f"{README_COUNTS['read']}"
-    assert rows["inventory/uses.tsv"].endswith(f" ({len(USES)} of them on government sources)")
+    assert rows["inventory/uses.tsv"].endswith(f" ({len(USES)} of them are uses of the sources)")
 
 
 @needs_repo
@@ -679,9 +696,7 @@ def test_dataset_example_story_matches_the_data_repository(site):
         row for row in repo_rows("inventory/government-sources.tsv") if row["story_id"] == "1"
     ]
     assert (len(uses), len(government), len(records)) == (9, 3, 6)
-    assert (
-        "This story has 9 rows in inventory/uses.tsv. Three of them are government sources." in text
-    )
+    assert "This story has 9 rows in inventory/uses.tsv. Three of them are uses of sources." in text
     assert "This story has 6 government records in inventory/government-sources.tsv." in text
     point = next(
         r
@@ -696,7 +711,7 @@ def test_dataset_example_story_matches_the_data_repository(site):
     ]
     tally = Counter(r["claim"] for r in claims)
     assert (len(claims), tally["named"], tally["class"], tally["unclear"]) == (9, 1, 7, 1)
-    assert "9 tools make a claim about this site. OpenCivicQuery names it. Seven tools say" in text
+    assert "9 tools have a row for this site. OpenCivicQuery names it. Seven tools say" in text
     for tool, claim in (
         ("OpenCivicQuery", "named"),
         ("OpenStates.org", "class"),
@@ -732,29 +747,16 @@ def test_home_page_says_what_the_guide_draws_on_from_the_data(site):
     assert "#ask.asked > .basis" in STYLE
 
 
-def test_footer_says_how_to_add_to_the_data_and_nothing_about_errors(site):
+def test_footer_says_how_to_add_to_the_data(site):
     footer = html.unescape(site["/"].split("<footer", 1)[1].split("</footer>", 1)[0])
     assert (
         "<p>A tool’s coverage is the tool’s own claim. I did not check those claims.</p>" in footer
     )
     assert (
-        "Your question: it goes to an AI model, Claude by Anthropic, to find the matching stories."
-        in footer
-    )
-    assert (
-        "Made by Rongcheng Zhang. To add to the data or update it, open an issue on "
+        "Made by Rongcheng Zhang. To add to the data or update it, go to "
         f'<a href="{GITHUB}/issues" target="_blank" rel="noopener noreferrer">the data '
-        "repository’s issues page</a>."
+        "repository’s Issues page</a> and click New issue. You need a free GitHub account."
     ) in footer
-    for gone in ("can be wrong", "Found an error", "Tell me on"):
-        assert gone not in footer
-
-
-@pytest.mark.parametrize("path", ["/", "/method", "/dataset", "/sources"])
-def test_no_page_says_the_work_may_be_wrong(site, path):
-    text = words(site[path]).lower()
-    for word in ("wrong", "error", "mistake", "inaccura", "incorrect"):
-        assert word not in text, (path, word)
 
 
 # ---- In a browser: the switches and the list of stories ------------------------------
@@ -839,7 +841,7 @@ def test_story_list_has_every_story_with_its_awards_place_and_sources(browser):
         "Outlet",
         "Awards",
         "About San Francisco",
-        "Government sources",
+        "Sources used",
         "Summary",
     ]
     assert shown["count"] == f"Showing {len(STORIES)} of {len(STORIES)} stories"

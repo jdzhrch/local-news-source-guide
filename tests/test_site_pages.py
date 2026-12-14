@@ -115,8 +115,7 @@ def test_home_page_holds_only_the_question(site):
     for gone in ('id="stories"', 'id="tools"', 'id="story-list"', 'id="tool-rows"', "#stories"):
         assert gone not in home, gone
     assert home.count('class="panel"') == 1
-    # The line under the question says what the guide draws on. The old line
-    # at the foot of the page said the same and is gone.
+    # One line under the question says what the guide draws on.
     assert home.count('<p class="basis">') == 1
     assert "So far" not in home
 
@@ -147,19 +146,15 @@ def test_script_messages_speak_in_the_first_person_singular():
     strings = re.findall(r'"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`', SCRIPT)
     found = [s for s in strings if FIRST_PERSON_PLURAL.search(s)]
     assert found == []
-    assert "No tool in my list says it covers this." in SCRIPT
+    assert "None of the ${guide.data.tools.size} tools in my list says it covers this." in SCRIPT
 
 
 def test_footer_and_closing_note_use_i(site):
     footer = html.unescape(site["/"].split("<footer", 1)[1].split("</footer>", 1)[0])
     assert "I did not check those claims." in footer
-    assert "To add to the data or update it, open an issue on" in footer
+    assert "To add to the data or update it, go to" in footer
     closing = html.unescape(site["/start"].split('<p class="closing">', 1)[1].split("</p>", 1)[0])
-    assert closing == (
-        "I ran the OpenCivicQuery session and the Census Reporter steps myself. "
-        "The Shovels and congress steps come from each tool’s own pages, which I read on "
-        "Dec. 13, 2026. I have not run those two."
-    )
+    assert closing == "The steps in each example follow that tool’s own guide."
 
 
 @pytest.mark.parametrize("path", SITE)
@@ -264,3 +259,20 @@ def test_each_source_name_and_tool_name_is_used_once_in_the_data():
     for key in ("entry_points", "tools"):
         names = [item["name"] for item in DATA[key]]
         assert sorted({name for name in names if names.count(name) > 1}) == [], key
+
+
+def test_tools_column_for_ai_connectors_and_apis_names_both(site):
+    assert '<th scope="col">AI connector or API</th>' in site["/tools"]
+    assert 'cell("AI connector or API", null,' in SCRIPT
+    labels = SCRIPT.split("const AI_LABELS = {", 1)[1].split("};", 1)[0]
+    for line in (
+        'mcp: "AI connector",',
+        'api: "API",',
+        'both: "AI connector and API",',
+        'none: "No",',
+        '"not stated": "Not stated",',
+    ):
+        assert line in labels, line
+    # The Tools page says what an AI connector is before the column uses it.
+    tools = site["/tools"]
+    assert tools.index("An AI connector is an add-on") < tools.index("AI connector or API</th>")

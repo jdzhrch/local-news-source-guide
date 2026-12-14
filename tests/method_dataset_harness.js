@@ -89,7 +89,7 @@ const set = (w, node, v) => {
       outlet: value(tr.querySelector('td[data-label="Outlet"]')),
       awards: [...tr.querySelectorAll('td[data-label="Awards"] li')].map(text),
       about: value(tr.querySelector('td[data-label="About San Francisco"]')),
-      sources: value(tr.querySelector('td[data-label="Government sources"]')),
+      sources: value(tr.querySelector('td[data-label="Sources used"]')),
       summary: value(tr.querySelector('td[data-label="Summary"]')),
     };
   };

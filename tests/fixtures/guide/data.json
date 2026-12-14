@@ -26,7 +26,7 @@
       "free tier plus paid": 1,
       "price not public": 1
     },
-    "tools_method": "Tool descriptions come from each tool’s own pages. Nothing about a tool was verified by using it."
+    "tools_method": "I described each tool from its own pages. I did not verify a tool’s coverage by using the tool."
   },
   "stories": [
     {
@@ -229,7 +229,7 @@
       "tools_named": [],
       "tools_class": [],
       "tool_limits": [],
-      "how_to_get": "Find it online at https://legislature.example.gov/; the official bulk download at https://legislature.example.gov/bulk no longer carries new records, so use the web pages; also available through a free outside service, Sample Free Bills (https://freebills.example/), and a paid outside service, Sample Paid Bills (https://paidbills.example/)."
+      "how_to_get": "Find it online at https://legislature.example.gov/; the official bulk download at https://legislature.example.gov/bulk no longer carries new records, so use the web pages; also available through a free outside service, Sample Free Bills (https://freebills.example/), and a paid service, Sample Paid Bills (https://paidbills.example/)."
     },
     {
       "name": "unidentifiable: Not stated in the story",

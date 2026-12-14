@@ -173,6 +173,9 @@ function toolLabel(name) {
   ];
 }
 
+// The line for a source no tool covers, with the size of the tool list.
+const noToolText = () => `None of the ${guide.data.tools.size} tools in my list says it covers this.`;
+
 const limitText = (limits) => el("span", { class: "tool-limit" }, ` (its own pages say it leaves out ${limits.join("; ")})`);
 
 // A list that shows its first rows and opens the rest in place at once.
@@ -197,7 +200,7 @@ function expandable(items, shown, noun, tag = "ul", cls = "rows") {
 function toolTags(point) {
   const names = pointTools(point);
   const limits = limitsOf(point);
-  if (!names.length) return el("p", { class: "tools-line none" }, "No tool in my list says it covers this.");
+  if (!names.length) return el("p", { class: "tools-line none" }, noToolText());
   const item = (name) => el("li", { class: "tool" }, el("span", { class: "tag" }, toolLabel(name)),
     limits.has(name) ? limitText(limits.get(name)) : null);
   const line = el("ul", { class: "tools-line tags", "aria-label": "Tools" }, names.slice(0, SHOWN_TOOLS).map(item));
@@ -447,7 +450,7 @@ function subjectCard(match) {
   const link = showsTools(sources.map(([name]) => guide.data.points.get(name) || {})) ? startLink() : null;
   const one = ids.length === 1;
   const summary = `${plural(ids.length, "story")} ${one ? "matches" : "match"}${partly ? `, ${partly} partly about San Francisco` : ""}. ` +
-    `${one ? "It" : "They"} used ${plural(sources.length, "government source")}.`;
+    `${one ? "It" : "They"} used ${plural(sources.length, "source")}.`;
   if (!one && ids.length <= MATRIX_MAX) {
     const [matrix, keyPart] = storyMatrix(ids, sources);
     return [el("p", { class: "summary" }, summary), matrix, link, keyPart];
@@ -472,8 +475,8 @@ function recordCard(match) {
   const points = match.entry_points.map((name) => guide.data.points.get(name)).filter(Boolean);
   const rows = points.map((p) => pointRow(p, plural(list(p.stories).length, "story") + " used it"));
   return [
-    el("p", { class: "summary" }, `${plural(points.length, "place")} to get this.`),
-    el("section", { class: "part" }, expandable(rows, SHOWN_ROWS, "places")),
+    el("p", { class: "summary" }, `${plural(points.length, "source")} to get this.`),
+    el("section", { class: "part" }, expandable(rows, SHOWN_ROWS, "sources")),
     showsTools(points) ? startLink() : null,
     storyList(pointsUsedBy(points)),
   ];
@@ -506,20 +509,20 @@ function toolsForKindCard(match) {
   const bare = points.filter((p) => !pointTools(p).length);
   const bareRows = bare.map((p) => pointRow(p, ""));
   const covered = points.length - bare.length;
-  // With one place, "all" and "any of" read wrong, so name it as "the 1 place".
-  const places = plural(points.length, "place");
+  // With one source, "all" and "any of" read wrong, so name it as "the 1 source".
+  const places = plural(points.length, "source");
   const every = points.length === 1 ? `the ${places}` : `all ${places}`;
   const anyOf = points.length === 1 ? `the ${places}` : `any of the ${places}`;
   const summary = !names.length
     ? `No tool in my list says it covers ${anyOf} to get this.`
     : `${plural(names.length, "tool")} in my list ${names.length === 1 ? "says it covers" : "say they cover"} ` +
       `${covered === points.length ? every : `${covered} of the ${places}`} to get this` +
-      (bare.length ? `; no tool covers the other ${bare.length}.` : ".");
+      (bare.length ? `; no tool says it covers the other ${bare.length}.` : ".");
   return [
     el("p", { class: "summary" }, summary),
     names.length ? el("section", { class: "part" }, el("h3", null, "Tools"), expandable(toolRows, SHOWN_ROWS, "tools")) : null,
     names.length ? startLink() : null,
-    bare.length ? el("section", { class: "part" }, el("h3", null, "No tool in my list says it covers these"), expandable(bareRows, SHOWN_ROWS, "places")) : null,
+    bare.length ? el("section", { class: "part" }, el("h3", null, "No tool in my list says it covers these"), expandable(bareRows, SHOWN_ROWS, "sources")) : null,
   ];
 }
 
@@ -535,6 +538,11 @@ function toolPlaces(name) {
   const byUse = (a, b) => list(b.stories).length - list(a.stories).length || str(a.name).localeCompare(str(b.name));
   return [named.sort(byUse), sameKind.sort(byUse)];
 }
+
+// A tool card and a Tools page row list the sources a tool names, then those
+// it covers through a claim on a whole class of sources.
+const GROUP_SOURCES = "Sources in this guide that belong to a group it says it covers";
+const NO_SOURCE = "No source in this guide is named by it or belongs to a group it says it covers.";
 
 function toolCard(match) {
   const tool = guide.data.tools.get(match.tool);
@@ -554,11 +562,11 @@ function toolCard(match) {
       el("p", null, label("Places: "), str(tool.places)),
       period && period !== "not stated" ? el("p", null, label("Period: "), period) : null),
     startLink(startPart(tool)),
-    named.length ? el("section", { class: "part" }, el("h3", null, "Places in this guide it names"),
-      expandable(named.map(row), SHOWN_ROWS, "places")) : null,
-    sameKind.length ? el("section", { class: "part" }, el("h3", null, "Places in this guide of a kind it says it covers"),
-      expandable(sameKind.map(row), SHOWN_ROWS, "places")) : null,
-    !named.length && !sameKind.length ? el("p", null, "No place in this guide is named by it or of a kind it says it covers.") : null,
+    named.length ? el("section", { class: "part" }, el("h3", null, "Sources in this guide it names"),
+      expandable(named.map(row), SHOWN_ROWS, "sources")) : null,
+    sameKind.length ? el("section", { class: "part" }, el("h3", null, GROUP_SOURCES),
+      expandable(sameKind.map(row), SHOWN_ROWS, "sources")) : null,
+    !named.length && !sameKind.length ? el("p", null, NO_SOURCE) : null,
   ];
 }
 
@@ -738,11 +746,11 @@ const KIND_LABELS = {
   court: "Court records",
   unidentifiable: "Not identified",
 };
-const LEVEL_LABELS = { city: "city", state: "state", federal: "federal", "other local": "other local" };
+const LEVEL_LABELS = { city: "city", state: "state", federal: "federal", "other local": "other local government" };
 const AI_LABELS = {
-  mcp: "Yes, as an MCP connector",
-  api: "Through an API",
-  both: "API and MCP connector",
+  mcp: "AI connector",
+  api: "API",
+  both: "AI connector and API",
   none: "No",
   "not stated": "Not stated",
 };
@@ -761,7 +769,7 @@ const OBTAINED_LABELS = {
   "archive visit": "archive visit",
 };
 const STATUS_LABELS = {
-  "not reachable": "Website not reachable when this list was made",
+  "not reachable": "Website not reachable on the days I read its pages",
   closed: "Closed",
 };
 // Raw price texts that say nothing beyond the price category.
@@ -871,12 +879,12 @@ function toolGroups(point) {
   const limits = limitsOf(point);
   const named = [...new Set(list(point.tools_named).map(str))].sort(compareTools);
   const sameKind = [...new Set(list(point.tools_class).map(str))].filter((name) => !named.includes(name)).sort(compareTools);
-  if (!named.length && !sameKind.length) return [el("p", { class: "detail-part none" }, "No tool in my list says it covers this.")];
+  if (!named.length && !sameKind.length) return [el("p", { class: "detail-part none" }, noToolText())];
   const item = (name) => el("li", null, toolLink(name), limits.has(name) ? limitText(limits.get(name)) : null);
   const group = (title, names) => (names.length
     ? el("section", { class: "detail-part" }, el("h2", null, title), el("ul", { class: "tool-list" }, names.map(item)))
     : null);
-  return [group("Tools that say they cover this source", named), group("Tools that say they cover this kind of source", sameKind)];
+  return [group("Tools that say they cover this source", named), group("Tools that say they cover a whole group this source belongs to", sameKind)];
 }
 
 function sourceDetail(point) {
@@ -983,9 +991,9 @@ function toolDetail(tool) {
   const step = type && type.querySelector(".first-step");
   return el("div", { class: "detail" },
     places("Sources in this guide it names", named),
-    places("Sources in this guide of a kind it says it covers", sameKind),
+    places(GROUP_SOURCES, sameKind),
     !named.length && !sameKind.length
-      ? el("p", { class: "detail-part none" }, "No source in this guide is named by it or of a kind it says it covers.") : null,
+      ? el("p", { class: "detail-part none" }, NO_SOURCE) : null,
     el("section", { class: "detail-part" }, el("h2", null, "How to start"), step ? step.cloneNode(true) : startLink(startPart(tool))),
     tool.url ? el("p", { class: "detail-part official" }, label("Official website: "), safeLink(tool.url, shortUrl(tool.url))) : null);
 }
@@ -1017,9 +1025,11 @@ function renderTools(data) {
         PLAIN_PRICES.has(rawPrice.trim().toLowerCase()) ? null : el("span", { class: "price-detail" }, rawPrice)),
       cell("What the tool says it covers", null, covers),
       cell("What it gives", null, lookup(GIVES_LABELS, tool.gives) || str(tool.gives)),
-      cell("Works with AI assistants", null, lookup(AI_LABELS, tool.ai_interface) || str(tool.ai_interface)));
+      cell("AI connector or API", null, lookup(AI_LABELS, tool.ai_interface) || str(tool.ai_interface)));
     const text = searchable([name, tool.record_types, tool.places, period, category, rawPrice, status,
-      lookup(TOOL_KIND_LABELS, tool.kind), lookup(GIVES_LABELS, tool.gives), lookup(AI_LABELS, tool.ai_interface)].map(str).join(" "));
+      lookup(TOOL_KIND_LABELS, tool.kind), lookup(GIVES_LABELS, tool.gives), lookup(AI_LABELS, tool.ai_interface),
+      // A maker may call an AI connector an MCP server, so a search for "MCP" finds these too.
+      /^(mcp|both)$/.test(str(tool.ai_interface)) ? "MCP server" : ""].map(str).join(" "));
     return { id, node, toggle, text, price: category, kind: str(tool.kind) };
   });
   const apply = () => {
@@ -1055,7 +1065,7 @@ function renderTools(data) {
 // ---- Dataset page -----------------------------------------------------------
 // The stories that used government records, in story number order: the
 // headline linked to the story, the outlet, each award, whether the story is
-// about San Francisco or partly about it, how many government sources it used
+// about San Francisco or partly about it, how many sources it used
 // and its one-sentence summary. The search covers the headline, the outlet
 // and the summary.
 
@@ -1082,7 +1092,7 @@ function renderStories(data) {
       cell("Outlet", null, str(story.outlet)),
       cell("Awards", null, awards.length ? el("ul", { class: "awards" }, awards.map((line) => el("li", null, line))) : null),
       cell("About San Francisco", null, lookup(ABOUT_LABELS, story.about_city) || str(story.about_city)),
-      cell("Government sources", { class: "num" }, String(objects(story.uses).length)),
+      cell("Sources used", { class: "num" }, String(objects(story.uses).length)),
       cell("Summary", null, str(story.note)));
     return { node, text: searchable([headline, story.outlet, story.note].map(str).join(" ")) };
   });

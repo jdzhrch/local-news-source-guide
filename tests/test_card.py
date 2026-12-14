@@ -58,8 +58,7 @@ def test_downgraded_match_says_nothing_matched(page):
 
 def test_tools_for_a_kind_say_how_many_places_they_cover_and_show_limits(page):
     assert page["kindSummary"] == (
-        "11 tools in my list say they cover 10 of the 12 places to get this; "
-        "no tool covers the other 2."
+        "11 tools in my list say they cover all 10 sources to get this."
     )
     recap = [r for r in page["kindRows"] if r.startswith("RECAP")]
     assert recap and "its own pages say it leaves out" in recap[0]
@@ -68,16 +67,24 @@ def test_tools_for_a_kind_say_how_many_places_they_cover_and_show_limits(page):
 def test_tools_for_a_kind_with_one_place_name_it_as_the_one_place(page):
     cases = page["kindCases"]
     summary, tools = cases["oneMany"]
-    assert summary == f"{tools} tools in my list say they cover the 1 place to get this."
-    assert cases["oneSingle"] == "1 tool in my list says it covers the 1 place to get this."
-    assert cases["oneBare"] == "No tool in my list says it covers the 1 place to get this."
+    assert summary == f"{tools} tools in my list say they cover the 1 source to get this."
+    assert cases["oneSingle"] == "1 tool in my list says it covers the 1 source to get this."
+    assert cases["oneBare"] == "No tool in my list says it covers the 1 source to get this."
 
 
 def test_tools_for_a_kind_with_two_or_no_places_keep_their_wording(page):
     cases = page["kindCases"]
     summary, tools = cases["two"]
-    assert summary == f"{tools} tools in my list say they cover all 2 places to get this."
-    assert cases["zero"] == "No tool in my list says it covers any of the 0 places to get this."
+    assert summary == f"{tools} tools in my list say they cover all 2 sources to get this."
+    assert cases["zero"] == "No tool in my list says it covers any of the 0 sources to get this."
+
+
+def test_tools_for_a_kind_say_which_part_no_tool_covers(page):
+    summary, tools = page["kindCases"]["partial"]
+    assert summary == (
+        f"{tools} tools in my list say they cover 1 of the 2 sources to get this; "
+        "no tool says it covers the other 1."
+    )
 
 
 def test_an_unidentified_source_always_goes_last(page):
@@ -93,8 +100,8 @@ def test_within_a_count_sources_with_tools_come_first(page):
     for a, b in zip(rows, rows[1:], strict=False):
         if a["uses"] == b["uses"]:
             assert a["tools"] or not b["tools"], (a, b)
-    # The transportation card's first five used to include a press office
-    # with no tool while sources with tools waited behind "Show all".
+    # On the transportation card, sources with tools come before a press
+    # office with no tool, so they show before "Show all".
     first_five = page["transport"][:5]
     assert all(r["tools"] for r in first_five if "1 of 5 stories" in r["uses"])
     assert "press office" not in first_five[-1]["name"]

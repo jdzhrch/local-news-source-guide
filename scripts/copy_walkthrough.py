@@ -3,8 +3,8 @@
 Usage:
     uv run python scripts/copy_walkthrough.py [WALKTHROUGH_MD]
 
-WALKTHROUGH_MD is the walkthrough in the OpenCivicQuery repo, by default
-../opencivicquery/docs/walkthrough.md next to this repo. That repo is only
+WALKTHROUGH_MD is docs/walkthrough.md in a copy of the OpenCivicQuery repo.
+By default the script looks for that copy beside this repo. That repo is only
 read. The script writes three things:
 
     content/walkthrough.md      the Markdown, byte for byte
@@ -34,7 +34,11 @@ from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_SOURCE = ROOT.parent / "opencivicquery" / "docs" / "walkthrough.md"
+# A clone of the repository is named Open-Civic-Query; an older local copy may
+# be named opencivicquery.
+_REPO_NAMES = ("Open-Civic-Query", "opencivicquery")
+_SOURCES = [ROOT.parent / name / "docs" / "walkthrough.md" for name in _REPO_NAMES]
+DEFAULT_SOURCE = next((path for path in _SOURCES if path.exists()), _SOURCES[0])
 MARKDOWN_OUT = ROOT / "content" / "walkthrough.md"
 IMAGES_OUT = ROOT / "static" / "walkthrough"
 HTML_OUT = ROOT / "templates" / "walkthrough.html"

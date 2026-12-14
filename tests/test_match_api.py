@@ -312,9 +312,6 @@ def test_page_has_site_name_limits_and_security_headers(make_client):
     version = re.search(r'/static/app\.js\?v=([0-9a-f]{12})"', response.text).group(1)
     assert f'/static/style.css?v={version}"' in response.text
     assert "default-src 'self'" in response.headers["content-security-policy"]
-    # The only note about where questions go is the footer's line.
-    assert "Anthropic" not in response.text.split("<footer", 1)[0]
-    assert response.text.count("Anthropic") == 1
 
 
 def test_static_files_and_health(client):

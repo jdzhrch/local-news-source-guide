@@ -23,16 +23,14 @@ from typing import Any
 # coverage numbers with it and without it.
 AUTHOR_TOOL = "OpenCivicQuery"
 
-# Steps of "How the data was made" in the data repository's README that the
-# guide data file does not hold: San Francisco's award entries, the stories
-# they make, the stories left after the form screen, those about the city,
-# and those whose full text was read (the rows of inventory/stories.tsv).
+# Steps of the San Francisco funnel that the guide data file does not hold:
+# San Francisco's award entries, the stories they make, and the stories whose
+# full text was read (the rows of inventory/stories.tsv). Each one can be
+# counted from the public tables.
 README_COUNTS = {
     "entries": 457,
     "stories": 421,
-    "screened": 215,
-    "about_city": 100,
-    "read": 83,
+    "read": 81,
 }
 
 KIND_LABELS = {
@@ -331,20 +329,15 @@ def figure_3(n: dict[str, Any]) -> str:
         (c["entries"], "award entries", None),
         (c["stories"], "stories", "repeat entries for the same story across several awards."),
         (
-            c["screened"],
+            c["read"],
             "stories",
             "work other than single stories and series with named stories (awards for a whole "
             "outlet or a whole career; photo, design and headline awards; opinion and reviews; "
-            "student divisions; portfolios with no named story), and repeats under another title.",
+            "student divisions; portfolios with no named story); repeats under another title; "
+            "stories that are not about San Francisco; and stories whose full text I couldn’t "
+            "read.",
         ),
-        (c["about_city"], "stories", "stories that are not about San Francisco."),
-        (c["read"], "stories", "stories whose full text I couldn’t read."),
-        (
-            n["stories"],
-            "stories",
-            "stories that used no government records, mostly arts, sports, religion and profile "
-            "features.",
-        ),
+        (n["stories"], "stories", "stories that used no government records."),
     ]
     rows = []
     for value, unit, removed in steps:
@@ -378,8 +371,8 @@ def figure_5_1(n: dict[str, Any]) -> str:
             rows += [[esc(KIND_LABELS[k]), esc(_num(by[k]))] for k in ordered]
     ask = sum(by[k] for k in ASK)
     title = (
-        f"Figure 5-1: {_num(ask)} of {_num(n['uses'])} uses went to a press office "
-        "or a records request channel"
+        f"Figure 5-1: In {_num(ask)} of {_num(n['uses'])} uses, the source is one where a "
+        "reporter has to ask someone or file a request"
     )
     visual = (
         '<div class="fig-split"><div class="fig-main">'
@@ -489,20 +482,20 @@ def figure_6(n: dict[str, Any]) -> str:
     legend = _legend([(fills[p], f"{label} {_num(price_totals[p])}") for p, label in PRICES])
     title = (
         f"Figure 6: {_num(price_totals['free'])} of {_num(n['tools'])} tools are free, "
-        f"and {_num(n['ai_tools'])} work with AI assistants"
+        f"and {_num(n['ai_tools'])} offer an AI connector"
     )
     visual = (
         '<div class="fig-split"><div class="fig-main">'
         + legend
         + f'<ul class="hbars">{"".join(rows_html)}</ul></div>'
-        + _stat(f"{_num(n['ai_tools'])} of {_num(n['tools'])} tools", "work with AI assistants")
+        + _stat(f"{_num(n['ai_tools'])} of {_num(n['tools'])} tools", "offer an AI connector")
         + "</div>"
     )
     table = _table(
         ["Type", *[label for _, label in PRICES], "Total"],
         rows,
         total=["Total", *[esc(_num(price_totals[p])) for p, _ in PRICES], esc(_num(n["tools"]))],
-        note=f"Tools that work with AI assistants: {_num(n['ai_tools'])} of {_num(n['tools'])}.",
+        note=f"Tools that offer an AI connector: {_num(n['ai_tools'])} of {_num(n['tools'])}.",
     )
     return _figure("figure-6", title, visual, table)
 

@@ -1,7 +1,7 @@
 """The Sources and Tools pages, run in jsdom under Node against the real data
 file: every row and every opened row checked against the data, the filters,
 the type buttons, and links between the two pages. Also the home page, which
-sends its old addresses on to these pages.
+sends its section addresses on to these pages.
 
 Needs Node and jsdom, like tests/test_card.py, and is skipped without them.
 """
@@ -79,7 +79,8 @@ def test_sources_list_every_entry_point_once(pages):
 def test_each_source_row_shows_its_type_route_and_counts(pages):
     for row in pages["sources"]["rows"]:
         point = SHOWN[row["name"]]
-        assert row["type"] == f"{KIND_LABELS[point['kind']]}, {point['level']}", row
+        level = "other local government" if point["level"] == "other local" else point["level"]
+        assert row["type"] == f"{KIND_LABELS[point['kind']]}, {level}", row
         assert row["stories"] == str(len(point["stories"])), row
         assert row["tools"] == str(len(tools_of(point))), row
         assert row["where"].strip(), row
@@ -225,7 +226,9 @@ def test_an_opened_source_lists_the_tools_that_name_it_then_its_kind(pages):
             assert detail["named"] is None and detail["sameKind"] is None and detail["none"] is None
             continue
         if not named and not same_kind:
-            assert detail["none"] == "No tool in my list says it covers this."
+            assert detail["none"] == (
+                f"None of the {len(DATA['tools'])} tools in my list says it covers this."
+            )
             continue
         with_tools += 1
         assert {name for name, _ in detail["named"] or []} == named
@@ -291,7 +294,7 @@ def test_an_opened_tool_shows_its_sources_first_step_and_website(pages):
         assert {n for n, _ in detail["sameKind"] or []} == same_kind, tool["name"]
         if not named and not same_kind:
             assert detail["none"] == (
-                "No source in this guide is named by it or of a kind it says it covers."
+                "No source in this guide is named by it or belongs to a group it says it covers."
             )
         for _, href in [*(detail["named"] or []), *(detail["sameKind"] or [])]:
             assert href.startswith("/sources#source-"), href
@@ -318,7 +321,7 @@ def test_links_between_the_two_pages_open_the_row_they_name(pages):
         assert followed["opened"] == [followed["words"]], followed
 
 
-def test_old_home_page_addresses_lead_to_the_new_pages(pages):
+def test_home_page_section_addresses_lead_to_the_list_pages(pages):
     # Each entry is where the page went and whether it replaced the address.
     assert pages["moved"] == {
         "load": {

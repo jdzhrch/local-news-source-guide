@@ -1,4 +1,4 @@
-// The Sources and Tools pages, and the home page's old addresses, run in
+// The Sources and Tools pages, and the home page's section addresses, run in
 // jsdom under Node against the real data file. Prints what each page shows
 // as JSON for tests/test_list_pages.py.
 const fs = require("fs");
@@ -164,7 +164,7 @@ function openAll(node) {
         records: [...li.querySelectorAll("ul.needs .answer")].map(text),
       })),
       named: group("Tools that say they cover this source"),
-      sameKind: group("Tools that say they cover this kind of source"),
+      sameKind: group("Tools that say they cover a whole group this source belongs to"),
       none: text(detail.querySelector(".none")),
     };
   });
@@ -234,7 +234,7 @@ function openAll(node) {
     return {
       id: tr.id,
       named: group("Sources in this guide it names"),
-      sameKind: group("Sources in this guide of a kind it says it covers"),
+      sameKind: group("Sources in this guide that belong to a group it says it covers"),
       none: text(detail.querySelector(".none")),
       start: links(detail, "section.detail-part a[href^='/start']"),
       official: official ? [official.getAttribute("href"), official.getAttribute("target"), official.getAttribute("rel")] : null,
@@ -347,7 +347,7 @@ function openAll(node) {
   out.crossLinks.followed = [await follow("tools", toTools[toTools.length - 1]),
     await follow("sources", toSources[toSources.length - 1])];
 
-  // ---- The home page's old addresses ----
+  // ---- The home page's section addresses ----
   // On load, and when a link within the open page changes the address.
   out.moved = { load: {}, inPage: {} };
   for (const hash of ["#stories", "#tools", "#ask", ""]) {

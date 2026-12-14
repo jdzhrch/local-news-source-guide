@@ -28,7 +28,7 @@ PARTS = {
 # Every number written into the How to start page's own text: dates, the
 # examples' figures, file numbers, "Way 1" and "Way 2". The counts come from
 # the data and are added to these.
-FIXED_NUMBERS = {1, 2, 10, 12, 13, 500, 2026, 78701, 261104, 1040721507408}
+FIXED_NUMBERS = {1, 2, 10, 12, 500, 2026, 78701, 261104, 1040721507408}
 
 
 class Page(HTMLParser):
@@ -86,7 +86,7 @@ def assert_numbers(start: str, session: str, n: dict[str, int]) -> None:
     assert numbers == FIXED_NUMBERS | set(n.values())
     intro = plain(session.split('class="intro">', 1)[1].split("</p>", 1)[0])
     assert intro == (
-        "OpenCivicQuery was built by the author of this guide. "
+        "I built OpenCivicQuery. "
         f"It is one of the {n['connector']} connectors in the list. "
         "The session below is real and ran on Dec. 12, 2026."
     )
@@ -225,7 +225,7 @@ def test_type_table_cells_hold_their_column_names_for_a_narrow_screen(start):
                 assert inner.startswith(f'<span class="cell-label">{column}</span>'), inner
                 assert labels == [column], inner
     # The style sheet shows those names only on a narrow screen, where the
-    # head is hidden, and draws no label of its own any more.
+    # head is hidden, and draws no label of its own.
     narrow = CSS.split("@media (max-width: 700px) {", 1)[1].split("\n}\n", 1)[0]
     wide = CSS.replace(narrow, "")
     assert re.search(r"\.start-types \.cell-label \{ display: none; \}", wide)
@@ -298,7 +298,7 @@ def test_walkthrough_html_matches_the_copied_markdown(session):
     assert session.text.index("<h2>OpenCivicQuery walkthrough") > title
 
 
-def test_the_old_api_command_does_not_come_back(start):
+def test_the_page_has_no_api_command(start):
     for gone in ("curl", "X-API-Key"):
         assert gone not in start.text, gone
 
@@ -340,7 +340,7 @@ def test_breadcrumb_above_the_title_leads_back_to_tools(start):
     assert '<a href="/tools">Tools</a>' in crumbs
     assert '<span aria-current="page">How to start</span>' in crumbs
     assert text.index('class="crumbs"') < text.index('<h1 class="page-title">')
-    # The old home page sections are gone; every link to the list goes to Tools.
+    # Every link to the list goes to Tools.
     assert "/#tools" not in start.text and "/#stories" not in start.text
     assert text.count('href="/tools"') == 6
 

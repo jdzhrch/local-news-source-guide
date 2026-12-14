@@ -13,12 +13,13 @@ INSTRUCTIONS = (ROOT / "prompts" / "instructions.md").read_text(encoding="utf-8"
 
 INTRO = (
     "Tell me what you cover or what your story is about. I’ll show which government "
-    "sources award-winning San Francisco stories used, and where to get each one."
+    "records award-winning San Francisco stories used, and where to get them."
 )
 PLACEHOLDER = "Your beat, your story, or the record you need"
 # The page's one fixed note: the first footer line.
 FOOTER = "A tool’s coverage is the tool’s own claim. I did not check those claims."
-OLD_FOOTER = "we did not test the tools"
+# Sentences no page carries.
+NOT_ON_ANY_PAGE = ("we did not test the tools",)
 
 
 def example_questions() -> list[str]:
@@ -32,7 +33,7 @@ def test_instructions_have_no_placeholders_left():
     assert "Full lists:" not in INSTRUCTIONS
 
 
-def test_footer_has_the_fixed_note_then_the_four_line_block(make_client):
+def test_footer_has_the_fixed_note_then_the_three_line_block(make_client):
     client = make_client()
     footers = set()
     pages = ("/", "/sources", "/tools", "/method", "/dataset", "/start", "/start/opencivicquery")
@@ -41,14 +42,13 @@ def test_footer_has_the_fixed_note_then_the_four_line_block(make_client):
         footer = html.unescape(page.split("<footer", 1)[1].split("</footer>", 1)[0])
         assert footer.count("<p") == 1
         assert FOOTER in footer
-        assert "can be wrong" not in footer
-        assert footer.count("<li") == 4
+        assert footer.count("<li") == 3
         assert 'https://github.com/jdzhrch/local-news-source-data"' in footer
         assert 'https://github.com/jdzhrch/local-news-source-guide"' in footer
         assert 'https://github.com/jdzhrch/local-news-source-data/issues"' in footer
-        assert "This site does not store it." in footer
         assert "every story, source and tool in this guide is in" in footer
-        assert OLD_FOOTER not in html.unescape(page).lower()
+        for sentence in NOT_ON_ANY_PAGE:
+            assert sentence not in html.unescape(page).lower()
         footers.add(footer)
     # Every page carries the same footer.
     assert len(footers) == 1
@@ -59,13 +59,10 @@ def test_page_has_no_other_explanatory_notes(make_client):
     body = page.split("<footer", 1)[0]
     # The footer is the only place for these; nothing above it repeats them.
     for gone in (
-        "Anthropic",
-        "privacy",
         "own statement",
         "own claim",
         "did not test",
         "did not check",
-        "does not store",
         "Open a story",
         "tools-method",
     ):
@@ -89,7 +86,7 @@ def test_reading_says_only_how_the_question_was_read():
         assert "own claim" not in reading and "own statement" not in reading
 
 
-def test_page_opens_with_the_approved_guidance(make_client):
+def test_page_opens_with_the_guidance_in_the_instructions(make_client):
     page = html.unescape(make_client().get("/").text)
     assert INTRO in page
     assert f'placeholder="{PLACEHOLDER}"' in page

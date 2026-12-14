@@ -1,35 +1,35 @@
 {
  "scope": {
   "city": "San Francisco",
-  "stories": 57,
-  "source_uses": 295,
-  "sources": 478,
-  "entry_points": 200,
+  "stories": 56,
+  "source_uses": 291,
+  "sources": 474,
+  "entry_points": 195,
   "tools": 118,
-  "tools_method": "Tool descriptions come from each tool’s own pages and documentation, read between 2026-12-01 and 2026-12-13. \"Not stated\" means the pages read did not say. Nothing about a tool was verified by using it.",
+  "tools_method": "I described each tool from its own pages and documentation, which I read between 2026-12-01 and 2026-12-13. \"Not stated\" means the pages I read do not say. I did not verify a tool’s coverage by using the tool.",
   "entry_points_by_kind": {
    "system": 15,
-   "agency website": 70,
+   "agency website": 67,
    "meetings": 10,
-   "court": 12,
-   "records request": 33,
-   "press office": 41,
+   "court": 10,
+   "records request": 34,
+   "press office": 40,
    "unidentifiable": 19
   },
   "uses_by_kind": {
    "system": 34,
-   "agency website": 102,
+   "agency website": 99,
    "meetings": 18,
-   "court": 19,
-   "records request": 40,
-   "press office": 55,
+   "court": 17,
+   "records request": 42,
+   "press office": 54,
    "unidentifiable": 27
   },
   "entry_points_by_level": {
    "city": 78,
-   "federal": 61,
-   "other local": 25,
-   "state": 36
+   "federal": 60,
+   "other local": 22,
+   "state": 35
   },
   "tools_by_price_category": {
    "free": 76,
@@ -41,7 +41,7 @@
  "stories": [
   {
    "id": 1,
-   "outlet": "KQED Public Radio",
+   "outlet": "KQED",
    "title": "Fake Red Curbs Cause Confusion in San Francisco",
    "headline": "Fake Red Curbs Cause Confusion in San Francisco",
    "url": "https://www.kqed.org/news/12025187/fake-red-zones-cause-confusion-for-san-francisco-drivers",
@@ -158,7 +158,7 @@
    "years": [
     "2025"
    ],
-   "note": "Mission Local reports that San Francisco will remove its last city-owned news racks by February, and that seniors and non-English readers who rely on print papers lose the most.",
+   "note": "Mission Local reports that San Francisco will remove its last city-owned news rack by the end of February 2025, and that seniors and non-English speakers who prefer print papers are affected most.",
    "uses": [
     {
      "entry_point": "San Francisco Board of Supervisors website",
@@ -319,7 +319,7 @@
   },
   {
    "id": 23,
-   "outlet": "The Voice of SF | The Voice of San Francisco",
+   "outlet": "The Voice of San Francisco",
    "title": "EXCLUSIVE: S.F. Department of Public Health head: ‘Public drug use is really a problem for other people’",
    "headline": "EXCLUSIVE: S.F. Department of Public Health head: 'Public drug use is really a problem for other people'",
    "url": "https://thevoicesf.org/exclusive-s-f-department-of-public-health-head-public-drug-use-is-really-a-problem-for-other-people/",
@@ -349,7 +349,7 @@
    "years": [
     "2025"
    ],
-   "note": "The Voice of SF reports on a leaked 2023 recording of a city harm reduction meeting where health official Hillary Kunins and nonprofit providers discussed public drug use and funding.",
+   "note": "The Voice of San Francisco reports on a leaked 2023 recording of a city harm reduction meeting where health official Hillary Kunins and nonprofit providers discussed public drug use and funding.",
    "uses": [
     {
      "entry_point": "San Francisco Department of Public Health website",
@@ -370,7 +370,7 @@
   },
   {
    "id": 42,
-   "outlet": "The Voice of SF",
+   "outlet": "The Voice of San Francisco",
    "title": "Muni riders face summer service cuts as SFMTA grapples with budget crisis",
    "headline": "Muni service cuts coming this summer as SFMTA faces budget shortfall",
    "url": "https://thevoicesf.org/muni-service-cuts-coming-this-summer-as-sfmta-faces-budget-shortfall/",
@@ -391,7 +391,7 @@
    "years": [
     "2025"
    ],
-   "note": "The Voice of SF reports that the SFMTA board voted 4-3 to shorten or merge several Muni lines from June 21 to help close a $50 million budget deficit.",
+   "note": "The Voice of San Francisco reports that the SFMTA board voted 4-3 to shorten or merge several Muni lines from June 21 to help close a $50 million budget deficit.",
    "uses": [
     {
      "entry_point": "San Francisco Municipal Transportation Agency Board of Directors meetings",
@@ -481,7 +481,7 @@
    "title": "Sidelined After Service: What Federal Cuts Mean for Veterans",
    "headline": "Veterans Say VA Staffing Cuts Are Worsening Their Lives",
    "url": "https://www.sfpublicpress.org/veterans-say-va-staffing-cuts-are-worsening-their-lives/",
-   "about_city": "yes",
+   "about_city": "partly",
    "awards": [
     {
      "program": "Greater Bay Area Journalism Awards",
@@ -585,14 +585,14 @@
      ]
     },
     {
-     "entry_point": "San Francisco Veterans Affairs Commission press office",
+     "entry_point": "San Francisco Veterans Affairs Council press office",
      "needs": [
       "What a member of the city’s veterans commission says veterans are feeling about the VA cuts"
      ],
      "sources": [
       {
        "source": "Remarks by Veterans Affairs Commission member Ikram Mansori",
-       "holder": "San Francisco Veterans Affairs Commission",
+       "holder": "San Francisco Veterans Affairs Council",
        "kind": "statement",
        "obtained": "not stated",
        "official_url": ""
@@ -626,7 +626,7 @@
   },
   {
    "id": 72,
-   "outlet": "KQED News",
+   "outlet": "KQED",
    "title": "Immigration Enforcement Surge in the Bay Area Sparks Heated Protests",
    "headline": "2 Arrests at Coast Guard Base Blockade During Trump Immigration Crackdown",
    "url": "https://www.kqed.org/news/12061191/activists-federal-agents-clash-at-coast-guard-base-during-immigration-crackdown",
@@ -760,7 +760,7 @@
    "id": 76,
    "outlet": "San Francisco Public Press",
    "title": "Exposed: The Human Radiation Experiments at Hunters Point",
-   "headline": "Navy Lab in SF Became Hub for Human Radiation Experiments",
+   "headline": "How a San Francisco Navy Lab Became a Hub for Human Radiation Experiments",
    "url": "https://www.sfpublicpress.org/exposed-part-1-how-a-san-francisco-navy-lab-became-a-hub-for-human-radiation-experiments/",
    "about_city": "yes",
    "awards": [
@@ -1361,7 +1361,7 @@
   },
   {
    "id": 77,
-   "outlet": "KQED | KQED-FM",
+   "outlet": "KQED",
    "title": "Train Nerds Taking Over BART This Weekend for Trendy Sport: Speedrunning",
    "headline": "Train Nerds Taking Over BART This Weekend for Trendy Sport: Speedrunning",
    "url": "https://www.kqed.org/news/12055296/train-nerds-taking-over-bart-this-weekend-for-trendy-sport-speedrunning",
@@ -1671,7 +1671,7 @@
    "id": 105,
    "outlet": "Mission Local",
    "title": "On Day 200, residents see progress and challenges in S.F.’s efforts at 16th St.",
-   "headline": "Residents see progress and challenges in S.F.’s efforts at 16th St.",
+   "headline": "On Day 200, residents see progress and challenges in S.F.’s efforts at 16th St.",
    "url": "https://missionlocal.org/2025/09/sf-16th-street-day-200-progress-and-challenges/",
    "about_city": "yes",
    "awards": [
@@ -1779,7 +1779,7 @@
   },
   {
    "id": 109,
-   "outlet": "The Voice of SF",
+   "outlet": "The Voice of San Francisco",
    "title": "Muni riders flood transit agency with operator praise on Transit Driver Appreciation Day",
    "headline": "Muni riders flood transit agency with operator praise on Transit Driver Appreciation Day",
    "url": "https://thevoicesf.org/muni-riders-flood-transit-agency-with-operator-praise-on-transit-driver-appreciation-day/",
@@ -1800,7 +1800,7 @@
    "years": [
     "2025"
    ],
-   "note": "The Voice of SF reports that Muni riders sent the SFMTA 282 operator commendations in March, up from 112 a year earlier, after an operator promoted Transit Driver Appreciation Day.",
+   "note": "The Voice of San Francisco reports that Muni riders sent the SFMTA 282 operator commendations in March, up from 112 a year earlier, after an operator promoted Transit Driver Appreciation Day.",
    "uses": [
     {
      "entry_point": "San Francisco Board of Supervisors legislation (Legistar)",
@@ -1890,7 +1890,7 @@
      ]
     },
     {
-     "entry_point": "San Francisco Immigration Court",
+     "entry_point": "Executive Office for Immigration Review records requests",
      "needs": [
       "Whether an immigration judge denied the family’s asylum claim and ordered removal in April 2024 and what happened on appeal",
       "What evidence the family’s asylum file holds about the 2016 shooting in Guatemala and the family’s fear of return"
@@ -1898,14 +1898,14 @@
      "sources": [
       {
        "source": "Immigration court records for the family’s asylum case",
-       "holder": "U.S. immigration court, San Francisco",
+       "holder": "Executive Office for Immigration Review, U.S. Department of Justice",
        "kind": "court record",
        "obtained": "not stated",
        "official_url": ""
       },
       {
        "source": "Asylum case court records and asylum declaration",
-       "holder": "U.S. immigration court, San Francisco",
+       "holder": "Executive Office for Immigration Review, U.S. Department of Justice",
        "kind": "court record",
        "obtained": "not stated",
        "official_url": ""
@@ -2168,7 +2168,7 @@
    "id": 134,
    "outlet": "El Tecolote",
    "title": "San Francisco’s Latino RV Families Fight Displacement",
-   "headline": "SF is weaponizing parking to dismantle RV communities. Here’s how it started",
+   "headline": "San Francisco is weaponizing parking rules to displace RV communities. Here’s how it started",
    "url": "https://eltecolote.org/content/en/sf-rv-crackdown-weaponized-parking/",
    "about_city": "yes",
    "awards": [
@@ -3149,7 +3149,7 @@
   },
   {
    "id": 156,
-   "outlet": "The Voice of SF",
+   "outlet": "The Voice of San Francisco",
    "title": "Exclusive: California Department of Corrections ignored serious felony violations in Troy McAlister case",
    "headline": "Exclusive: California Department of Corrections ignored serious felony violations in Troy McAlister case",
    "url": "https://thevoicesf.org/exclusive-california-department-of-corrections-ignored-serious-felony-violations-in-troy-mcalister-case/",
@@ -3170,7 +3170,7 @@
    "years": [
     "2025"
    ],
-   "note": "The Voice of SF reports that state parole agents did not act on several 2020 arrests of a parolee before he killed two pedestrians in San Francisco.",
+   "note": "The Voice of San Francisco reports that state parole agents did not act on several 2020 arrests of a parolee before he killed two pedestrians in San Francisco.",
    "uses": [
     {
      "entry_point": "California Legislative Information",
@@ -3329,7 +3329,7 @@
    "id": 185,
    "outlet": "Mission Local",
    "title": "New shoes, baby steps, and 'too much to lose' at Tenderloin community court",
-   "headline": "'Too much to lose’ at S.F.'s Tenderloin community treatment court",
+   "headline": "New shoes, baby steps, and ‘too much to lose’ at Tenderloin community court",
    "url": "https://missionlocal.org/2025/02/sf-tenderloin-community-alternative-drug-court/",
    "about_city": "yes",
    "awards": [
@@ -3348,7 +3348,7 @@
    "years": [
     "2025"
    ],
-   "note": "Mission Local reports on the Community Treatment Court in the Tenderloin, where people charged with misdemeanors and nonviolent felonies can clear their records if they finish a treatment plan.",
+   "note": "Mission Local reports on the Community Treatment Court, which hears misdemeanors and nonviolent felonies committed in the Tenderloin, SoMa, Union Square and Civic Center, and clears the records of eligible defendants who complete a treatment plan.",
    "uses": [
     {
      "entry_point": "San Francisco Superior Court website",
@@ -3392,7 +3392,7 @@
   },
   {
    "id": 188,
-   "outlet": "KALW | KALW Public Media",
+   "outlet": "KALW",
    "title": "Bay Area’s unhoused community finds shelter and support at SFO",
    "headline": "Bay Area’s unhoused community finds shelter and support at SFO",
    "url": "https://www.kalw.org/2025-12-18/bay-areas-unhoused-community-finds-shelter-and-support-at-sfo",
@@ -3585,7 +3585,7 @@
    "id": 190,
    "outlet": "Mission Local",
    "title": "Officials look on as Alice Griffith housing project falls apart. Why?",
-   "headline": "Bayview public housing built in 2017 is already falling apart. Why?",
+   "headline": "Bayview’s Alice Griffith housing was built in 2017. It’s already falling apart. Why?",
    "url": "https://missionlocal.org/2025/05/bayviews-alice-griffith-housing-was-built-in-2017-its-already-falling-apart-why/",
    "about_city": "yes",
    "awards": [
@@ -3732,7 +3732,7 @@
    "id": 192,
    "outlet": "Mission Local",
    "title": "Supe Candidate Michael Lai’",
-   "headline": "Supe candidate Lai touts daycare startup. Teachers recall disorder.",
+   "headline": "Supe candidate Michael Lai touts his education startup. Teachers recall low wages, disorder and collapse.",
    "url": "https://missionlocal.org/2024/09/michael-lai-tinycare/",
    "about_city": "yes",
    "awards": [
@@ -3817,7 +3817,7 @@
   },
   {
    "id": 194,
-   "outlet": "San Francisco Chronicle | The San Francisco Chronicle",
+   "outlet": "San Francisco Chronicle",
    "title": "Inside Heklina’s Closet",
    "headline": "Inside Heklina’s Closet: S.F. drag icon’s costumes, wigs and makeup tell her full story",
    "url": "https://www.sfchronicle.com/projects/2025/heklina-drag-closet/",
@@ -4213,7 +4213,7 @@
   },
   {
    "id": 221,
-   "outlet": "SF Chronicle",
+   "outlet": "San Francisco Chronicle",
    "title": "Has the Great Highway closure led to a traffic nightmare? This is the most complete data yet",
    "headline": "Has the Great Highway closure led to a traffic nightmare? This is the most complete data yet",
    "url": "https://www.sfchronicle.com/projects/2025/sf-great-highway-traffic-data/",
@@ -4639,7 +4639,7 @@
   },
   {
    "id": 258,
-   "outlet": "KQED Public Radio",
+   "outlet": "KQED",
    "title": "She Left Her Abuser. Now the Shelter That Helped Her Is Losing Federal Funds Under Trump",
    "headline": "She Left Her Abuser. Now the Shelter That Helped Her Is Losing Federal Funds Under Trump",
    "url": "https://www.kqed.org/news/12045032/she-left-her-abuser-now-the-shelter-that-helped-her-is-losing-federal-funds-under-trump",
@@ -4809,7 +4809,7 @@
   },
   {
    "id": 260,
-   "outlet": "KQED News",
+   "outlet": "KQED",
    "title": "The Girl in the Fishbowl: The Secret Behind San Francisco’s Quirkiest Nightclub Act",
    "headline": "The Girl in the Fishbowl: The Secret Behind San Francisco's Quirkiest Nightclub Act",
    "url": "https://www.kqed.org/news/12063643/the-girl-in-the-fishbowl-the-secret-behind-san-franciscos-quirkiest-nightclub-act",
@@ -4872,7 +4872,7 @@
    "years": [
     "2025"
    ],
-   "note": "Bay City News reports that San Francisco Superior Court dismissed 70 misdemeanor cases for trial delays after an appeals court ruled the pandemic did not justify long waits.",
+   "note": "Bay City News reports that San Francisco Superior Court dismissed 70 misdemeanor cases for trial delays, a month after an appeals court ruled that a judge abused his discretion when he cited the pandemic to refuse to dismiss a case that had waited two and a half years for trial.",
    "uses": [
     {
      "entry_point": "California Court of Appeal, First Appellate District",
@@ -4953,7 +4953,7 @@
   },
   {
    "id": 277,
-   "outlet": "the San Francisco Standard",
+   "outlet": "The San Francisco Standard",
    "title": "Skeletons in the closet: Inside the unraveling of the California Academy of Sciences",
    "headline": "Skeletons in the closet: Inside the unraveling of the California Academy of Sciences",
    "url": "https://sfstandard.com/2026/05/26/california-academy-sciences-scott-sampson-unraveling/",
@@ -4974,7 +4974,7 @@
    "years": [
     "2026"
    ],
-   "note": "The San Francisco Standard reports on turmoil at the California Academy of Sciences under executive director Scott Sampson, with layoffs, falling attendance, large bonuses, first-class travel and an empty mansion.",
+   "note": "The San Francisco Standard reports on turmoil at the California Academy of Sciences under executive director Scott Sampson, with layoffs, falling attendance, large bonuses, first-class travel and upkeep of an academy-owned mansion where, employees say, he never lived full time.",
    "uses": [
     {
      "entry_point": "IRS Tax Exempt Organization Search",
@@ -5033,9 +5033,9 @@
   },
   {
    "id": 284,
-   "outlet": "KGO ABC 7",
+   "outlet": "ABC7 KGO-TV",
    "title": "A Sigh of Relief: San Francisco's Pee Problem",
-   "headline": "Does San Francisco have a public urination problem? Here's how the city is addressing the issue",
+   "headline": "Does SF have a public urination problem? Here's how the city is addressing the issue",
    "url": "https://abc7news.com/post/does-san-francisco-have-public-urination-problem-heres-how-city-is-addressing-issue/15963438/",
    "about_city": "yes",
    "awards": [
@@ -5122,7 +5122,7 @@
    "id": 291,
    "outlet": "Mission Local",
    "title": "Mission Local obtains list of SFUSD schools to potentially merge/close",
-   "headline": "Mission Local obtains list of 13 S.F. schools that may merge/close",
+   "headline": "Mission Local obtains list of SFUSD schools to potentially merge/close",
    "url": "https://missionlocal.org/2024/10/mission-local-obtains-list-of-13-sfusd-schools-to-potentially-merge-close/",
    "about_city": "yes",
    "awards": [
@@ -5200,7 +5200,7 @@
   },
   {
    "id": 293,
-   "outlet": "SF Chronicle",
+   "outlet": "San Francisco Chronicle",
    "title": "This group rescues S.F.’s wild parrots. But is it going too far?",
    "headline": "This group rescues S.F.’s wild parrots. But is it going too far?",
    "url": "https://www.sfchronicle.com/bayarea/article/mickaboo-nonprofit-parrot-san-francisco-20343267.php",
@@ -5287,7 +5287,7 @@
   },
   {
    "id": 315,
-   "outlet": "SF Chronicle",
+   "outlet": "San Francisco Chronicle",
    "title": "A San Francisco police officer saw the drug crisis up close. But he was carrying a dark secret",
    "headline": "A San Francisco police officer saw the drug crisis up close. But he was carrying a dark secret",
    "url": "https://www.sfchronicle.com/sf/article/police-officer-secret-of-addiction-19901480.php",
@@ -5469,7 +5469,7 @@
        "holder": "San Francisco Recreation and Park Department",
        "kind": "web page",
        "obtained": "public online",
-       "official_url": "https://sfrecpark.org/443/Camp-Mather"
+       "official_url": "https://recpark.sf.gov/443/Camp-Mather"
       }
      ]
     },
@@ -5773,7 +5773,7 @@
   },
   {
    "id": 331,
-   "outlet": "The Voice of SF",
+   "outlet": "The Voice of San Francisco",
    "title": "Open data shows S.F. police drug calls surge 50 percent in two days",
    "headline": "Open data shows S.F. police drug calls surge 50 percent in two days",
    "url": "https://thevoicesf.org/open-data-shows-sf-police-drug-calls-surge-50-in-two-days/",
@@ -5794,7 +5794,7 @@
    "years": [
     "2025"
    ],
-   "note": "The Voice of SF reports that city data on the website 911sf.org showed police drug calls rose 50 percent from Nov. 9 to 11, mostly in the Tenderloin and SoMa.",
+   "note": "The Voice of San Francisco reports that city data on the website 911sf.org showed police drug calls rose 50 percent from Nov. 9 to 11, mostly in the Tenderloin and SoMa.",
    "uses": [
     {
      "entry_point": "DataSF open data portal",
@@ -5817,7 +5817,7 @@
    "id": 340,
    "outlet": "El Tecolote",
    "title": "‘She’s my home’: An S.F. couple’s life unraveled after one ICE check-in",
-   "headline": "An SF couple’s life unraveled after one ICE check-in",
+   "headline": "‘She’s my home’: An S.F. couple’s life unraveled after one ICE check-in",
    "url": "https://eltecolote.org/content/en/ice-check-in-sf-separated/",
    "about_city": "yes",
    "awards": [
@@ -5869,14 +5869,14 @@
      ]
     },
     {
-     "entry_point": "U.S. immigration courts (Executive Office for Immigration Review)",
+     "entry_point": "Executive Office for Immigration Review records requests",
      "needs": [
       "Whether the wife has a first court date in her asylum case, from the court side"
      ],
      "sources": [
       {
        "source": "Immigration court records on her case",
-       "holder": "U.S. immigration court (Department of Justice)",
+       "holder": "Executive Office for Immigration Review, U.S. Department of Justice",
        "kind": "court record",
        "obtained": "not stated",
        "official_url": ""
@@ -5904,7 +5904,7 @@
    "id": 345,
    "outlet": "NBC Bay Area",
    "title": "Are GLP-1 compounds safe? Not from this SF company and WA supplier, whistleblowers say",
-   "headline": "Are GLP-1 compounds safe? Not from this company and supplier, whistleblowers say",
+   "headline": "Are GLP-1 compounds safe? Not from this SF company and WA supplier, whistleblowers say",
    "url": "https://www.nbcbayarea.com/news/local/mochi-health-weight-loss-drugs-scrutinity/4094754/",
    "about_city": "partly",
    "awards": [
@@ -6222,7 +6222,7 @@
    "id": 359,
    "outlet": "El Tecolote",
    "title": "Despite FDA warnings, this ‘supplement’ remains popular among S.F. immigrants",
-   "headline": "Despite FDA warnings, Artri King remains popular among SF immigrants",
+   "headline": "Despite FDA warnings, this ‘supplement’ remains popular among S.F. immigrants",
    "url": "https://eltecolote.org/content/en/arti-king-pain-supplement/",
    "about_city": "yes",
    "awards": [
@@ -6269,7 +6269,7 @@
        "holder": "Los Angeles County Department of Health Services",
        "kind": "web page",
        "obtained": "public online",
-       "official_url": "https://dhs.lacounty.gov/rancho/"
+       "official_url": "https://lahs.lacounty.gov/rancho/"
       }
      ]
     },
@@ -6307,94 +6307,7 @@
        "holder": "U.S. Food and Drug Administration",
        "kind": "web page",
        "obtained": "public online",
-       "official_url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-warns-consumers-not-purchase-or-use-artri-and-ortiga-products-which-may-contain-hidden-drug"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": 370,
-   "outlet": "KQED",
-   "title": "From Earthquakes to El Niño, Greater Bay Area Scientists Study Solutions and Find Answers",
-   "headline": "Rising Tides Drive a Bay Area Push to Bring Back Vanished Marshlands",
-   "url": "https://www.kqed.org/science/1998966/rising-tides-drive-a-bay-area-push-to-bring-back-vanished-marshlands",
-   "about_city": "partly",
-   "awards": [
-    {
-     "program": "Excellence in Journalism Awards",
-     "organizer": "Society of Professional Journalists, Northern California Chapter",
-     "year": "2026",
-     "category": "SCIENCE REPORTING",
-     "division": "radio/audio/podcast",
-     "placement": "Winner"
-    }
-   ],
-   "categories": [
-    "SCIENCE REPORTING"
-   ],
-   "years": [
-    "2026"
-   ],
-   "note": "KQED reports that the Bay Area has restored 57,800 acres of tidal marsh, more than halfway to its goal of 100,000 acres, to buffer against sea level rise.",
-   "uses": [
-    {
-     "entry_point": "Association of Bay Area Governments website",
-     "needs": [
-      "How much restored tidal marsh the Bay Area has and how it grew from 2000 to 2020"
-     ],
-     "sources": [
-      {
-       "source": "Wetlands Regional Monitoring Program data on restored tidal marshes, published in September",
-       "holder": "Association of Bay Area Governments",
-       "kind": "web page",
-       "obtained": "public online",
-       "official_url": "https://abag.ca.gov/news/bay-area-wetland-growth-defies-global-trend"
-      }
-     ]
-    },
-    {
-     "entry_point": "East Bay Regional Park District website",
-     "needs": [
-      "How much the park district spent to restore Dotson Family Marsh"
-     ],
-     "sources": [
-      {
-       "source": "East Bay Regional Park District page on the Dotson Family Marsh restoration",
-       "holder": "East Bay Regional Park District",
-       "kind": "web page",
-       "obtained": "public online",
-       "official_url": "http://ebparks.org/about-us/whats-new/news/park-districts-dotson-family-marsh-restoration-public-access-project"
-      }
-     ]
-    },
-    {
-     "entry_point": "San Francisco Bay Restoration Authority website",
-     "needs": [
-      "What the 2016 Bay Area voter-approved parcel tax pays for"
-     ],
-     "sources": [
-      {
-       "source": "Measure AA parcel tax for wetland restoration",
-       "holder": "San Francisco Bay Restoration Authority",
-       "kind": "legislation",
-       "obtained": "public online",
-       "official_url": "https://www.sfbayrestore.org/overview"
-      }
-     ]
-    },
-    {
-     "entry_point": "San Francisco Bay Regional Water Quality Control Board press office",
-     "needs": [
-      "What a regional water board engineer says about the marsh as a model for how wetlands functioned"
-     ],
-     "sources": [
-      {
-       "source": "Interview with an ecological engineer at the San Francisco Bay Regional Water Quality Control Board",
-       "holder": "San Francisco Bay Regional Water Quality Control Board",
-       "kind": "statement",
-       "obtained": "told to reporter",
-       "official_url": ""
+       "official_url": "https://www.fda.gov/drugs/drug-alerts-and-statements/fda-warns-consumers-not-purchase-or-use-artri-and-ortiga-products-which-may-contain-hidden-drug"
       }
      ]
     }
@@ -6402,7 +6315,7 @@
   },
   {
    "id": 383,
-   "outlet": "KQED Public Radio",
+   "outlet": "KQED",
    "title": "What Is a 'Heat Island'? You Might Be Living Inside One in the Bay Area",
    "headline": "What Is a 'Heat Island'? You Might Be Living Inside One in the Bay Area",
    "url": "https://www.kqed.org/news/12001249/what-are-heat-islands-and-where-are-they-in-the-bay-area",
@@ -6614,7 +6527,7 @@
        "holder": "San Francisco Department of Public Health and Office of Resilience and Capital Planning",
        "kind": "report or document",
        "obtained": "public online",
-       "official_url": "https://onesanfrancisco.org/sites/default/files/inline-files/HAQR-230522.pdf"
+       "official_url": "https://api.sf.gov/documents/29143/HAQR-2305221_0.pdf"
       }
      ]
     },
@@ -6652,7 +6565,7 @@
        "holder": "San Francisco Recreation and Parks Department",
        "kind": "web page",
        "obtained": "public online",
-       "official_url": "https://sfrecpark.org/1436/In-Chan-Kaajal-Park"
+       "official_url": "https://recpark.sf.gov/1436/In-Chan-Kaajal-Park"
       }
      ]
     },
@@ -6819,7 +6732,7 @@
   },
   {
    "id": 387,
-   "outlet": "SF Chronicle",
+   "outlet": "San Francisco Chronicle",
    "title": "He was lost to drugs for a decade. Here’s how homeless S.F. man escaped the grip of fentanyl",
    "headline": "He was lost to drugs for a decade. Here’s how homeless S.F. man escaped the grip of fentanyl",
    "url": "https://www.sfchronicle.com/video/article/sf-drug-fentanyl-recovery-21225883.php",
@@ -6908,7 +6821,7 @@
    "id": 407,
    "outlet": "ABC7 KGO-TV",
    "title": "ABC7 NEWS EXCLUSIVE | Bad Business Brings Down a City Supervisor",
-   "headline": "EXCLUSIVE: Resigned San Francisco supervisor Beya Alcaraz speaks on texts detailing questionable business practices",
+   "headline": "EXCLUSIVE: Resigned SF supervisor responds to texts detailing questionable business practices",
    "url": "https://abc7news.com/post/exclusive-resigned-san-francisco-supervisor-beya-alcaraz-speaks-texts-detailing-questionable-business-practices/18155618/",
    "about_city": "yes",
    "awards": [
@@ -6927,7 +6840,7 @@
    "years": [
     "2026"
    ],
-   "note": "ABC7 reports on filthy conditions and tax questions at the former pet store of Beya Alcaraz, who resigned as San Francisco supervisor a week after her appointment.",
+   "note": "ABC7 reports that the new owner of Beya Alcaraz’s former pet store says she found it in squalor, and that texts and financial records raise tax questions about Alcaraz, who resigned as San Francisco supervisor a week after her appointment.",
    "uses": [
     {
      "entry_point": "Internal Revenue Service records requests",
@@ -6963,7 +6876,7 @@
   },
   {
    "id": 408,
-   "outlet": "SF Chronicle",
+   "outlet": "San Francisco Chronicle",
    "title": "‘The luckiest unlucky guy’: 20-year-old escapes homelessness by busking at BART",
    "headline": "‘The luckiest unlucky guy’: 20-year-old escapes homelessness by busking at BART",
    "url": "https://www.sfchronicle.com/entertainment/article/bart-station-piano-mark-dyson-21026831.php",
@@ -7020,7 +6933,7 @@
   },
   {
    "id": 410,
-   "outlet": "The Voice of SF",
+   "outlet": "The Voice of San Francisco",
    "title": "Grading for Equity coming to San Francisco high schools this fall",
    "headline": "Grading for Equity coming to San Francisco high schools this fall",
    "url": "https://thevoicesf.org/grading-for-equity-coming-to-san-francisco-high-schools-this-fall/",
@@ -7041,7 +6954,7 @@
    "years": [
     "2025"
    ],
-   "note": "The Voice of SF reports that San Francisco Unified plans Grading for Equity at 14 high schools this fall without a school board vote, with grades based on final exams.",
+   "note": "The Voice of San Francisco reports that in May 2025 the superintendent planned to start Grading for Equity at 14 high schools in fall 2025 without school board approval, with semester grades based on final exams.",
    "uses": [
     {
      "entry_point": "San Francisco Unified School District website",
@@ -7140,7 +7053,7 @@
   },
   {
    "id": 418,
-   "outlet": "SF Chronicle",
+   "outlet": "San Francisco Chronicle",
    "title": "San Francisco’s first ‘equity’ weed store was an epic failure. City Hall insiders may still pocket millions",
    "headline": "San Francisco’s first ‘equity’ weed store was an epic failure. City Hall insiders may still pocket millions",
    "url": "https://www.sfchronicle.com/bayarea/article/marijuana-weed-legal-shop-haight-21063653.php",
@@ -7266,14 +7179,14 @@
        "holder": "California Bureau of Cannabis Control",
        "kind": "report or document",
        "obtained": "public online",
-       "official_url": "https://cannabis.ca.gov/wp-content/uploads/sites/2/2023/10/bcc_socequity_sanfrancisco.pdf"
+       "official_url": "https://cdn.cannabis.ca.gov/wp-content/uploads/sites/2/2023/10/bcc_socequity_sanfrancisco.pdf"
       },
       {
        "source": "Report on the Condition and Health of the Cannabis Industry (2025)",
        "holder": "California Department of Cannabis Control",
        "kind": "report or document",
        "obtained": "public online",
-       "official_url": "https://cannabis.ca.gov/wp-content/uploads/sites/2/2025/03/Report-on-the-Condition-and-Health-of-the-Cannabis-Industry-FNL-03.06.25.pdf"
+       "official_url": "https://cdn.cannabis.ca.gov/wp-content/uploads/sites/2/2025/03/Report-on-the-Condition-and-Health-of-the-Cannabis-Industry-FNL-03.06.25.pdf"
       }
      ]
     },
@@ -7318,7 +7231,7 @@
        "holder": "Office of the Mayor of San Francisco",
        "kind": "web page",
        "obtained": "public online",
-       "official_url": "https://sfmayor.org/article/mayor-london-breed-announces-cannabis-legislation-bolster-citys-equity-program-and-further"
+       "official_url": ""
       }
      ]
     },
@@ -7658,11 +7571,12 @@
     "SF Quorum"
    ],
    "tools_class": [
+    "civic-ai-recap",
     "granicus-archiver",
     "python-legistar-scraper (PyPI: scraper-legistar)",
     "Quorum Local Government"
    ],
-   "how_to_get": "Find it online at https://sfgov.legistar.com/Calendar.aspx; the official API at https://webapi.legistar.com/v1/sfgov/events no longer carries new records, so use the web pages.",
+   "how_to_get": "Find it online at https://sfgov.legistar.com/Calendar.aspx; the official API at https://webapi.legistar.com/v1/sfgov/events does not carry new records, so use the web pages.",
    "tool_limits": []
   },
   {
@@ -7693,7 +7607,7 @@
    "tools_class": [
     "python-legistar-scraper (PyPI: scraper-legistar)"
    ],
-   "how_to_get": "Find it online at https://sfgov.legistar.com/Legislation.aspx; the official API at https://webapi.legistar.com/v1/sfgov/matters no longer carries new records, so use the web pages.",
+   "how_to_get": "Find it online at https://sfgov.legistar.com/Legislation.aspx; the official API at https://webapi.legistar.com/v1/sfgov/matters does not carry new records, so use the web pages.",
    "tool_limits": []
   },
   {
@@ -7711,7 +7625,7 @@
    "official_interface": "api",
    "official_interface_url": "https://api.congress.gov/",
    "official_interface_current": "yes",
-   "free_service": "GovInfo (GPO) bills and Congressional Record API/bulk",
+   "free_service": "GovInfo (GPO) API for bills and the Congressional Record, bulk download for bills",
    "free_service_url": "https://api.govinfo.gov/docs/",
    "paid_service": "",
    "paid_service_url": "",
@@ -7727,7 +7641,7 @@
     "legiscan-mcp (sh-patterson)",
     "OpenCivicQuery"
    ],
-   "how_to_get": "Find it online at https://www.congress.gov/, also available through an official API (https://api.congress.gov/); GovInfo (GPO) bills and Congressional Record API/bulk (https://api.govinfo.gov/docs/), a free outside service, says it offers these records.",
+   "how_to_get": "Find it online at https://www.congress.gov/, also available through an official API (https://api.congress.gov/); GovInfo (GPO) API for bills and the Congressional Record, bulk download for bills (https://api.govinfo.gov/docs/), a free outside service, says it offers these records.",
    "tool_limits": [
     {
      "tool": "congressgov-mcp-server (cyanheads)",
@@ -7977,7 +7891,12 @@
    ],
    "tools_class": [],
    "how_to_get": "Find it online at https://sfbos.org/.",
-   "tool_limits": []
+   "tool_limits": [
+    {
+     "tool": "OpenCivicQuery",
+     "excludes": "files attached to single agenda items"
+    }
+   ]
   },
   {
    "name": "San Francisco Department of Elections website",
@@ -8042,10 +7961,12 @@
    "free_service_url": "",
    "paid_service": "",
    "paid_service_url": "",
-   "tools_named": [
-    "CivicBand (civic.band) and clerk-fetchers"
+   "tools_named": [],
+   "tools_class": [
+    "civic-ai-recap",
+    "granicus-archiver",
+    "pygranicus"
    ],
-   "tools_class": [],
    "how_to_get": "Find it online at https://www.sfmta.com/about-us/sfmta-board-directors.",
    "tool_limits": []
   },
@@ -8094,7 +8015,7 @@
     "UniCourt"
    ],
    "tools_class": [],
-   "how_to_get": "Find it online at https://sf.courts.ca.gov/online-services/case-information; UniCourt (https://unicourt.com), a paid outside service, says it offers these records.",
+   "how_to_get": "Find it online at https://sf.courts.ca.gov/online-services/case-information; UniCourt (https://unicourt.com), a paid service, says it offers these records.",
    "tool_limits": [
     {
      "tool": "CourtListener",
@@ -8143,6 +8064,7 @@
    "paid_service_url": "",
    "tools_named": [
     "CourtListener",
+    "courtlistener-mcp-server (cyanheads)",
     "Docket Alarm",
     "legal-court-mcp-server (PyPI)",
     "RECAP browser extension and RECAP Archive",
@@ -8150,7 +8072,6 @@
    ],
    "tools_class": [
     "courtlistener-mcp (DefendTheDisabled)",
-    "courtlistener-mcp-server (cyanheads)",
     "juriscraper"
    ],
    "how_to_get": "Find it online at https://www.supremecourt.gov/; CourtListener (Free Law Project) opinions API (https://www.courtlistener.com/help/api/), a free outside service, says it offers these records.",
@@ -8223,16 +8144,16 @@
     112
    ],
    "url": "https://www.uscis.gov/",
-   "official_interface": "",
-   "official_interface_url": "",
-   "official_interface_current": "",
+   "official_interface": "bulk",
+   "official_interface_url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
+   "official_interface_current": "yes",
    "free_service": "",
    "free_service_url": "",
    "paid_service": "",
    "paid_service_url": "",
    "tools_named": [],
    "tools_class": [],
-   "how_to_get": "Find it online at https://www.uscis.gov/.",
+   "how_to_get": "Find it online at https://www.uscis.gov/, also available through an official bulk download (https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data).",
    "tool_limits": []
   },
   {
@@ -8250,7 +8171,7 @@
    "official_interface_current": "",
    "free_service": "CourtListener RECAP archive (Free Law Project)",
    "free_service_url": "https://www.courtlistener.com/recap/",
-   "paid_service": "PACER (federal judiciary), per-page fee",
+   "paid_service": "PACER (the federal courts’ own system), per-page fee",
    "paid_service_url": "https://pacer.uscourts.gov/",
    "tools_named": [
     "CourtListener",
@@ -8265,8 +8186,13 @@
     "Docket Alarm",
     "PacerMonitor"
    ],
-   "how_to_get": "Find it online at https://www.cand.uscourts.gov/; CourtListener RECAP archive (Free Law Project) (https://www.courtlistener.com/recap/), a free outside service, says it offers these records and PACER (federal judiciary), per-page fee (https://pacer.uscourts.gov/), a paid outside service, says it offers these records.",
-   "tool_limits": []
+   "how_to_get": "Find it online at https://www.cand.uscourts.gov/; CourtListener RECAP archive (Free Law Project) (https://www.courtlistener.com/recap/), a free outside service, says it offers these records and PACER (the federal courts’ own system), per-page fee (https://pacer.uscourts.gov/), a paid service, says it offers these records.",
+   "tool_limits": [
+    {
+     "tool": "PacerMonitor",
+     "excludes": "cases other than district civil and Chapter 11 bankruptcy"
+    }
+   ]
   },
   {
    "name": "American Legal Publishing San Francisco municipal codes",
@@ -8303,8 +8229,8 @@
    "official_interface_current": "",
    "free_service": "CourtListener (API serves California appellate opinions)",
    "free_service_url": "https://www.courtlistener.com/help/api/",
-   "paid_service": "Westlaw and Lexis (commercial case law)",
-   "paid_service_url": "https://legal.thomsonreuters.com/en/westlaw",
+   "paid_service": "Lexis+ (LexisNexis)",
+   "paid_service_url": "https://www.lexisnexis.com/en-us/case-law-research/california-case-law.page",
    "tools_named": [
     "CourtListener",
     "courtlistener-mcp-server (cyanheads)",
@@ -8314,7 +8240,7 @@
    "tools_class": [
     "courtlistener-mcp (DefendTheDisabled)"
    ],
-   "how_to_get": "Find it online at https://appellatecases.courtinfo.ca.gov/search.cfm?dist=1; CourtListener (API serves California appellate opinions) (https://www.courtlistener.com/help/api/), a free outside service, says it offers these records and Westlaw and Lexis (commercial case law) (https://legal.thomsonreuters.com/en/westlaw), a paid outside service, says it offers these records.",
+   "how_to_get": "Find it online at https://appellatecases.courtinfo.ca.gov/search.cfm?dist=1; CourtListener (API serves California appellate opinions) (https://www.courtlistener.com/help/api/), a free outside service, says it offers these records and Lexis+ (LexisNexis) (https://www.lexisnexis.com/en-us/case-law-research/california-case-law.page), a paid service, says it offers these records.",
    "tool_limits": [
     {
      "tool": "courtlistener-mcp-server (cyanheads)",
@@ -8383,6 +8309,27 @@
    "tools_named": [],
    "tools_class": [],
    "how_to_get": "Find it online at https://www.dir.ca.gov/oshsb/.",
+   "tool_limits": []
+  },
+  {
+   "name": "Executive Office for Immigration Review records requests",
+   "kind": "records request",
+   "level": "federal",
+   "stories": [
+    112,
+    340
+   ],
+   "url": "",
+   "official_interface": "",
+   "official_interface_url": "",
+   "official_interface_current": "",
+   "free_service": "",
+   "free_service_url": "",
+   "paid_service": "",
+   "paid_service_url": "",
+   "tools_named": [],
+   "tools_class": [],
+   "how_to_get": "The Executive Office for Immigration Review does not release one person’s immigration court file to the public. The stories do not say how the reporters got the files.",
    "tool_limits": []
   },
   {
@@ -8489,7 +8436,7 @@
    "paid_service_url": "",
    "tools_named": [],
    "tools_class": [],
-   "how_to_get": "Find it online at https://www.bart.gov/, also available through an official bulk download (https://www.bart.gov/schedules/developers/gtfs).",
+   "how_to_get": "Find it online at https://www.bart.gov/.",
    "tool_limits": []
   },
   {
@@ -8668,7 +8615,7 @@
     "US Government Open Data MCP (lzinga)"
    ],
    "tools_class": [],
-   "how_to_get": "Find it online at https://www.fda.gov/, also available through an official API (https://open.fda.gov/apis/).",
+   "how_to_get": "Find it online at https://www.fda.gov/.",
    "tool_limits": []
   },
   {
@@ -8732,26 +8679,6 @@
    "tools_named": [],
    "tools_class": [],
    "how_to_get": "The story does not say where this information came from.",
-   "tool_limits": []
-  },
-  {
-   "name": "Association of Bay Area Governments website",
-   "kind": "agency website",
-   "level": "other local",
-   "stories": [
-    370
-   ],
-   "url": "https://abag.ca.gov/",
-   "official_interface": "",
-   "official_interface_url": "",
-   "official_interface_current": "",
-   "free_service": "",
-   "free_service_url": "",
-   "paid_service": "",
-   "paid_service_url": "",
-   "tools_named": [],
-   "tools_class": [],
-   "how_to_get": "Find it online at https://abag.ca.gov/.",
    "tool_limits": []
   },
   {
@@ -8942,16 +8869,16 @@
     152
    ],
    "url": "https://www.cdph.ca.gov/",
-   "official_interface": "",
-   "official_interface_url": "",
-   "official_interface_current": "",
+   "official_interface": "bulk",
+   "official_interface_url": "https://www.cdph.ca.gov/Programs/CCDPHP/DEODC/OHB/Pages/essdashboard.aspx",
+   "official_interface_current": "yes",
    "free_service": "",
    "free_service_url": "",
    "paid_service": "",
    "paid_service_url": "",
    "tools_named": [],
    "tools_class": [],
-   "how_to_get": "Find it online at https://www.cdph.ca.gov/.",
+   "how_to_get": "Find it online at https://www.cdph.ca.gov/, also available through an official bulk download (https://www.cdph.ca.gov/Programs/CCDPHP/DEODC/OHB/Pages/essdashboard.aspx).",
    "tool_limits": []
   },
   {
@@ -9041,7 +8968,7 @@
    "stories": [
     152
    ],
-   "url": "https://www.dir.ca.gov/oshsb/",
+   "url": "https://www.dir.ca.gov/oshsb/mtgsch.html",
    "official_interface": "",
    "official_interface_url": "",
    "official_interface_current": "",
@@ -9051,7 +8978,7 @@
    "paid_service_url": "",
    "tools_named": [],
    "tools_class": [],
-   "how_to_get": "Find it online at https://www.dir.ca.gov/oshsb/.",
+   "how_to_get": "Find it online at https://www.dir.ca.gov/oshsb/mtgsch.html.",
    "tool_limits": []
   },
   {
@@ -9082,19 +9009,19 @@
     418
    ],
    "url": "https://bizfileonline.sos.ca.gov/search/business",
-   "official_interface": "api",
-   "official_interface_url": "https://calico.sos.ca.gov/",
+   "official_interface": "bulk",
+   "official_interface_url": "https://www.sos.ca.gov/administration/public-records-act-requests/business-entity-records",
    "official_interface_current": "not checked",
    "free_service": "",
    "free_service_url": "",
-   "paid_service": "SOS bulk data order (fee)",
-   "paid_service_url": "https://www.sos.ca.gov/business-programs/bizfile",
+   "paid_service": "",
+   "paid_service_url": "",
    "tools_named": [
     "OpenCorporates",
     "OpenCorporates API"
    ],
    "tools_class": [],
-   "how_to_get": "Find it online at https://bizfileonline.sos.ca.gov/search/business, also available through an official API (https://calico.sos.ca.gov/); SOS bulk data order (fee) (https://www.sos.ca.gov/business-programs/bizfile), a paid outside service, says it offers these records.",
+   "how_to_get": "Find it online at https://bizfileonline.sos.ca.gov/search/business, also available through an official bulk download (https://www.sos.ca.gov/administration/public-records-act-requests/business-entity-records).",
    "tool_limits": [
     {
      "tool": "OpenCorporates API",
@@ -9145,7 +9072,7 @@
    "tools_class": [
     "Quorum Local Government"
    ],
-   "how_to_get": "Find it online at https://www.bloomingtonil.gov/government/city-council/meetings-agendas, also available through an official API (https://bloomingtonil.api.civicclerk.com/v1/Events).",
+   "how_to_get": "Find it online at https://www.bloomingtonil.gov/government/city-council/meetings-agendas.",
    "tool_limits": []
   },
   {
@@ -9205,7 +9132,7 @@
    "paid_service_url": "",
    "tools_named": [],
    "tools_class": [],
-   "how_to_get": "Find it online at https://www.sanjoseca.gov/, also available through an official API (https://data.sanjoseca.gov/api/3/action/package_list).",
+   "how_to_get": "Find it online at https://www.sanjoseca.gov/.",
    "tool_limits": []
   },
   {
@@ -9289,7 +9216,8 @@
     "Socrata MCP server"
    ],
    "tools_class": [
-    "socrata-mcp (jcscocca)"
+    "socrata-mcp (jcscocca)",
+    "Whatcha_got"
    ],
    "how_to_get": "Find it online at https://data.sf.gov/, also available through an official API (https://dev.socrata.com/foundry/data.sf.gov/gnap-fj3t).",
    "tool_limits": []
@@ -9322,26 +9250,6 @@
     76
    ],
    "url": "https://www.osti.gov/opennet/",
-   "official_interface": "api",
-   "official_interface_url": "https://www.osti.gov/api/v1/docs",
-   "official_interface_current": "yes",
-   "free_service": "",
-   "free_service_url": "",
-   "paid_service": "",
-   "paid_service_url": "",
-   "tools_named": [],
-   "tools_class": [],
-   "how_to_get": "Find it online at https://www.osti.gov/opennet/, also available through an official API (https://www.osti.gov/api/v1/docs).",
-   "tool_limits": []
-  },
-  {
-   "name": "East Bay Regional Park District website",
-   "kind": "agency website",
-   "level": "other local",
-   "stories": [
-    370
-   ],
-   "url": "https://www.ebparks.org/",
    "official_interface": "",
    "official_interface_url": "",
    "official_interface_current": "",
@@ -9351,7 +9259,7 @@
    "paid_service_url": "",
    "tools_named": [],
    "tools_class": [],
-   "how_to_get": "Find it online at https://www.ebparks.org/.",
+   "how_to_get": "Find it online at https://www.osti.gov/opennet/.",
    "tool_limits": []
   },
   {
@@ -9382,16 +9290,16 @@
     88
    ],
    "url": "https://www.justice.gov/eoir",
-   "official_interface": "",
-   "official_interface_url": "",
-   "official_interface_current": "",
-   "free_service": "TRAC Immigration (Syracuse University) court backlog tool",
-   "free_service_url": "https://trac.syr.edu/phptools/immigration/court_backlog/",
+   "official_interface": "bulk",
+   "official_interface_url": "https://www.justice.gov/eoir/foia-library-0",
+   "official_interface_current": "yes",
+   "free_service": "TRAC Reports immigration court backlog tool",
+   "free_service_url": "https://tracreports.org/phptools/immigration/backlog/",
    "paid_service": "",
    "paid_service_url": "",
    "tools_named": [],
    "tools_class": [],
-   "how_to_get": "Find it online at https://www.justice.gov/eoir; TRAC Immigration (Syracuse University) court backlog tool (https://trac.syr.edu/phptools/immigration/court_backlog/), a free outside service, says it offers these records.",
+   "how_to_get": "Find it online at https://www.justice.gov/eoir, also available through an official bulk download (https://www.justice.gov/eoir/foia-library-0); TRAC Reports immigration court backlog tool (https://tracreports.org/phptools/immigration/backlog/), a free outside service, says it offers these records.",
    "tool_limits": []
   },
   {
@@ -9607,13 +9515,13 @@
    "official_interface_current": "",
    "free_service": "",
    "free_service_url": "",
-   "paid_service": "X API paid tiers",
-   "paid_service_url": "https://docs.x.com/",
+   "paid_service": "X API, pay-per-use",
+   "paid_service_url": "https://docs.x.com/x-api/getting-started/pricing",
    "tools_named": [],
    "tools_class": [
     "Scoutpost"
    ],
-   "how_to_get": "Find it online at https://x.com/MattMahanSJ; X API paid tiers (https://docs.x.com/), a paid outside service, says it offers these records.",
+   "how_to_get": "Find it online at https://x.com/MattMahanSJ; X API, pay-per-use (https://docs.x.com/x-api/getting-started/pricing), a paid service, says it offers these records.",
    "tool_limits": []
   },
   {
@@ -9665,7 +9573,7 @@
    ],
    "url": "https://www.archives.gov/",
    "official_interface": "api",
-   "official_interface_url": "https://catalog.archives.gov/api/v2/",
+   "official_interface_url": "https://www.archives.gov/research/catalog/help/api",
    "official_interface_current": "not checked",
    "free_service": "",
    "free_service_url": "",
@@ -9673,7 +9581,7 @@
    "paid_service_url": "",
    "tools_named": [],
    "tools_class": [],
-   "how_to_get": "Find it online at https://www.archives.gov/, also available through an official API (https://catalog.archives.gov/api/v2/).",
+   "how_to_get": "Find it online at https://www.archives.gov/, also available through an official API (https://www.archives.gov/research/catalog/help/api).",
    "tool_limits": []
   },
   {
@@ -9713,7 +9621,7 @@
    "paid_service_url": "",
    "tools_named": [],
    "tools_class": [],
-   "how_to_get": "Find it online at https://www.nps.gov/, also available through an official API (https://www.nps.gov/subjects/developer/api-documentation.htm).",
+   "how_to_get": "Find it online at https://www.nps.gov/.",
    "tool_limits": []
   },
   {
@@ -9869,19 +9777,19 @@
    "official_interface_current": "",
    "free_service": "",
    "free_service_url": "",
-   "paid_service": "UniCourt and Trellis (paid case data)",
-   "paid_service_url": "https://unicourt.com/",
+   "paid_service": "UniCourt",
+   "paid_service_url": "https://unicourt.com/courts/state/riverside-county-superior-courts-33",
    "tools_named": [
     "CourtListener",
     "Docket Alarm",
     "UniCourt"
    ],
    "tools_class": [],
-   "how_to_get": "Find it online at https://www.riverside.courts.ca.gov/; UniCourt and Trellis (paid case data) (https://unicourt.com/), a paid outside service, says it offers these records.",
+   "how_to_get": "Find it online at https://www.riverside.courts.ca.gov/; UniCourt (https://unicourt.com/courts/state/riverside-county-superior-courts-33), a paid service, says it offers these records.",
    "tool_limits": [
     {
      "tool": "CourtListener",
-     "excludes": "current records from this court, which CourtListener’s court list marks as not in use, with no items for it"
+     "excludes": "records from this court, which CourtListener’s court list shows with no items and marks as not in use"
     }
    ]
   },
@@ -9900,9 +9808,7 @@
    "free_service_url": "",
    "paid_service": "",
    "paid_service_url": "",
-   "tools_named": [
-    "CivicBand (civic.band) and clerk-fetchers"
-   ],
+   "tools_named": [],
    "tools_class": [],
    "how_to_get": "Find it online at https://www.flysfo.com/about/airport-commission.",
    "tool_limits": []
@@ -9968,46 +9874,6 @@
    "tool_limits": []
   },
   {
-   "name": "San Francisco Bay Regional Water Quality Control Board press office",
-   "kind": "press office",
-   "level": "state",
-   "stories": [
-    370
-   ],
-   "url": "",
-   "official_interface": "",
-   "official_interface_url": "",
-   "official_interface_current": "",
-   "free_service": "",
-   "free_service_url": "",
-   "paid_service": "",
-   "paid_service_url": "",
-   "tools_named": [],
-   "tools_class": [],
-   "how_to_get": "Contact the San Francisco Bay Regional Water Quality Control Board press office and ask your question.",
-   "tool_limits": []
-  },
-  {
-   "name": "San Francisco Bay Restoration Authority website",
-   "kind": "agency website",
-   "level": "other local",
-   "stories": [
-    370
-   ],
-   "url": "https://www.sfbayrestore.org/",
-   "official_interface": "",
-   "official_interface_url": "",
-   "official_interface_current": "",
-   "free_service": "",
-   "free_service_url": "",
-   "paid_service": "",
-   "paid_service_url": "",
-   "tools_named": [],
-   "tools_class": [],
-   "how_to_get": "Find it online at https://www.sfbayrestore.org/.",
-   "tool_limits": []
-  },
-  {
    "name": "San Francisco Board of Education meetings",
    "kind": "meetings",
    "level": "city",
@@ -10026,7 +9892,12 @@
     "OpenCivicQuery",
     "sfusd-boarddocs"
    ],
-   "tools_class": [],
+   "tools_class": [
+    "boarddocs-site-mirror",
+    "civic-ai-recap",
+    "granicus-archiver",
+    "pygranicus"
+   ],
    "how_to_get": "Find it online at https://go.boarddocs.com/ca/sfusd/Board.nsf/Public.",
    "tool_limits": [
     {
@@ -10262,9 +10133,9 @@
    "stories": [
     192
    ],
-   "url": "https://sfethics.org/disclosures",
+   "url": "https://sfethics.org/disclosures/campaign-finance-disclosure",
    "official_interface": "api",
-   "official_interface_url": "https://netfile.com/Connect2/api/public/campaign/search/transaction/query",
+   "official_interface_url": "https://data.sf.gov/resource/pitq-e56w.json",
    "official_interface_current": "yes",
    "free_service": "",
    "free_service_url": "",
@@ -10273,8 +10144,10 @@
    "tools_named": [
     "CivicBand (civic.band) and clerk-fetchers"
    ],
-   "tools_class": [],
-   "how_to_get": "Find it online at https://sfethics.org/disclosures, also available through an official API (https://netfile.com/Connect2/api/public/campaign/search/transaction/query).",
+   "tools_class": [
+    "netfile-etl (daguar/netfile-etl)"
+   ],
+   "how_to_get": "Find it online at https://sfethics.org/disclosures/campaign-finance-disclosure, also available through an official API (https://data.sf.gov/resource/pitq-e56w.json).",
    "tool_limits": []
   },
   {
@@ -10284,7 +10157,7 @@
    "stories": [
     190
    ],
-   "url": "https://www.sfha.org/",
+   "url": "https://sfha.org/about/commission",
    "official_interface": "",
    "official_interface_url": "",
    "official_interface_current": "",
@@ -10293,28 +10166,12 @@
    "paid_service": "",
    "paid_service_url": "",
    "tools_named": [],
-   "tools_class": [],
-   "how_to_get": "Find it online at https://www.sfha.org/.",
-   "tool_limits": []
-  },
-  {
-   "name": "San Francisco Immigration Court",
-   "kind": "court",
-   "level": "federal",
-   "stories": [
-    112
+   "tools_class": [
+    "civic-ai-recap",
+    "granicus-archiver",
+    "pygranicus"
    ],
-   "url": "https://acis.eoir.justice.gov/",
-   "official_interface": "",
-   "official_interface_url": "",
-   "official_interface_current": "",
-   "free_service": "",
-   "free_service_url": "",
-   "paid_service": "",
-   "paid_service_url": "",
-   "tools_named": [],
-   "tools_class": [],
-   "how_to_get": "Find it online at https://acis.eoir.justice.gov/.",
+   "how_to_get": "Find it online at https://sfha.org/about/commission.",
    "tool_limits": []
   },
   {
@@ -10446,7 +10303,7 @@
    "stories": [
     383
    ],
-   "url": "https://onesanfrancisco.org/",
+   "url": "https://www.sf.gov/department-office-of-resilience-and-capital-planning",
    "official_interface": "",
    "official_interface_url": "",
    "official_interface_current": "",
@@ -10456,7 +10313,7 @@
    "paid_service_url": "",
    "tools_named": [],
    "tools_class": [],
-   "how_to_get": "Find it online at https://onesanfrancisco.org/.",
+   "how_to_get": "Find it online at https://www.sf.gov/department-office-of-resilience-and-capital-planning.",
    "tool_limits": []
   },
   {
@@ -10644,10 +10501,13 @@
    "paid_service": "",
    "paid_service_url": "",
    "tools_named": [
-    "CivicBand (civic.band) and clerk-fetchers",
     "Hamlet"
    ],
-   "tools_class": [],
+   "tools_class": [
+    "civic-ai-recap",
+    "granicus-archiver",
+    "pygranicus"
+   ],
    "how_to_get": "Find it online at https://sfplanning.org/planning-commission.",
    "tool_limits": []
   },
@@ -10932,7 +10792,7 @@
    "tool_limits": []
   },
   {
-   "name": "San Francisco Veterans Affairs Commission press office",
+   "name": "San Francisco Veterans Affairs Council press office",
    "kind": "press office",
    "level": "city",
    "stories": [
@@ -10948,7 +10808,7 @@
    "paid_service_url": "",
    "tools_named": [],
    "tools_class": [],
-   "how_to_get": "Contact the San Francisco Veterans Affairs Commission press office and ask your question.",
+   "how_to_get": "Contact the San Francisco Veterans Affairs Council press office and ask your question.",
    "tool_limits": []
   },
   {
@@ -11018,14 +10878,14 @@
    "stories": [
     315
    ],
-   "url": "https://www.sanmateocourt.org/",
+   "url": "https://sanmateo.courts.ca.gov/",
    "official_interface": "",
    "official_interface_url": "",
    "official_interface_current": "",
    "free_service": "",
    "free_service_url": "",
-   "paid_service": "UniCourt and Trellis (paid case data)",
-   "paid_service_url": "https://unicourt.com/",
+   "paid_service": "UniCourt",
+   "paid_service_url": "https://unicourt.com/courts/state/san-mateo-county-superior-courts-54",
    "tools_named": [
     "court-scraper",
     "CourtListener",
@@ -11033,11 +10893,11 @@
     "UniCourt"
    ],
    "tools_class": [],
-   "how_to_get": "Find it online at https://www.sanmateocourt.org/; UniCourt and Trellis (paid case data) (https://unicourt.com/), a paid outside service, says it offers these records.",
+   "how_to_get": "Find it online at https://sanmateo.courts.ca.gov/; UniCourt (https://unicourt.com/courts/state/san-mateo-county-superior-courts-54), a paid service, says it offers these records.",
    "tool_limits": [
     {
      "tool": "CourtListener",
-     "excludes": "current records from this court, which CourtListener’s court list marks as not in use, with no items for it"
+     "excludes": "records from this court, which CourtListener’s court list shows with no items and marks as not in use"
     }
    ]
   },
@@ -11075,18 +10935,22 @@
    "free_service": "",
    "free_service_url": "",
    "paid_service": "UniCourt",
-   "paid_service_url": "https://unicourt.com/",
+   "paid_service_url": "https://unicourt.com/courts/state/los-angeles-county-superior-courts-6",
    "tools_named": [
     "CourtListener",
     "Docket Alarm",
     "UniCourt"
    ],
    "tools_class": [],
-   "how_to_get": "Find it online at https://www.lacourt.ca.gov/; UniCourt (https://unicourt.com/), a paid outside service, says it offers these records.",
+   "how_to_get": "Find it online at https://www.lacourt.ca.gov/; UniCourt (https://unicourt.com/courts/state/los-angeles-county-superior-courts-6), a paid service, says it offers these records.",
    "tool_limits": [
     {
      "tool": "CourtListener",
-     "excludes": "current records from this court, which CourtListener’s court list marks as not in use, with no items for it"
+     "excludes": "records from this court, which CourtListener’s court list shows with no items and marks as not in use"
+    },
+    {
+     "tool": "Docket Alarm",
+     "excludes": "criminal cases"
     }
    ]
   },
@@ -11103,8 +10967,8 @@
    "official_interface_current": "",
    "free_service": "CourtListener (API serves California Supreme Court opinions)",
    "free_service_url": "https://www.courtlistener.com/help/api/",
-   "paid_service": "Westlaw and Lexis",
-   "paid_service_url": "https://legal.thomsonreuters.com/en/westlaw",
+   "paid_service": "Lexis+ (LexisNexis)",
+   "paid_service_url": "https://www.lexisnexis.com/en-us/case-law-research/california-case-law.page",
    "tools_named": [
     "CourtListener",
     "courtlistener-mcp-server (cyanheads)",
@@ -11115,7 +10979,7 @@
     "courtlistener-mcp (DefendTheDisabled)",
     "juriscraper"
    ],
-   "how_to_get": "Find it online at https://supreme.courts.ca.gov/; CourtListener (API serves California Supreme Court opinions) (https://www.courtlistener.com/help/api/), a free outside service, says it offers these records and Westlaw and Lexis (https://legal.thomsonreuters.com/en/westlaw), a paid outside service, says it offers these records.",
+   "how_to_get": "Find it online at https://supreme.courts.ca.gov/; CourtListener (API serves California Supreme Court opinions) (https://www.courtlistener.com/help/api/), a free outside service, says it offers these records and Lexis+ (LexisNexis) (https://www.lexisnexis.com/en-us/case-law-research/california-case-law.page), a paid service, says it offers these records.",
    "tool_limits": []
   },
   {
@@ -11217,21 +11081,21 @@
    "official_interface_current": "",
    "free_service": "CourtListener (Free Law Project) opinions API and RECAP",
    "free_service_url": "https://www.courtlistener.com/help/api/",
-   "paid_service": "PACER (federal judiciary), per-page fee",
+   "paid_service": "PACER (the federal courts’ own system), per-page fee",
    "paid_service_url": "https://pacer.uscourts.gov/",
    "tools_named": [
     "CourtListener",
+    "courtlistener-mcp (DefendTheDisabled)",
     "courtlistener-mcp-server (cyanheads)",
     "RECAP browser extension and RECAP Archive",
     "UniCourt"
    ],
    "tools_class": [
     "Bloomberg Law Dockets and Enterprise Dockets API",
-    "courtlistener-mcp (DefendTheDisabled)",
     "Docket Alarm",
     "juriscraper"
    ],
-   "how_to_get": "Find it online at https://www.ca9.uscourts.gov/; CourtListener (Free Law Project) opinions API and RECAP (https://www.courtlistener.com/help/api/), a free outside service, says it offers these records and PACER (federal judiciary), per-page fee (https://pacer.uscourts.gov/), a paid outside service, says it offers these records.",
+   "how_to_get": "Find it online at https://www.ca9.uscourts.gov/; CourtListener (Free Law Project) opinions API and RECAP (https://www.courtlistener.com/help/api/), a free outside service, says it offers these records and PACER (the federal courts’ own system), per-page fee (https://pacer.uscourts.gov/), a paid service, says it offers these records.",
    "tool_limits": []
   },
   {
@@ -11309,9 +11173,7 @@
    "free_service_url": "",
    "paid_service": "",
    "paid_service_url": "",
-   "tools_named": [
-    "US Government Open Data MCP (lzinga)"
-   ],
+   "tools_named": [],
    "tools_class": [],
    "how_to_get": "Contact the U.S. Department of Justice press office and ask your question.",
    "tool_limits": []
@@ -11389,7 +11251,7 @@
    "official_interface_current": "",
    "free_service": "CourtListener RECAP archive (Free Law Project)",
    "free_service_url": "https://www.courtlistener.com/recap/",
-   "paid_service": "PACER (federal judiciary), per-page fee",
+   "paid_service": "PACER (the federal courts’ own system), per-page fee",
    "paid_service_url": "https://pacer.uscourts.gov/",
    "tools_named": [
     "CourtListener",
@@ -11404,8 +11266,13 @@
     "Docket Alarm",
     "PacerMonitor"
    ],
-   "how_to_get": "Find it online at https://www.nvd.uscourts.gov/; CourtListener RECAP archive (Free Law Project) (https://www.courtlistener.com/recap/), a free outside service, says it offers these records and PACER (federal judiciary), per-page fee (https://pacer.uscourts.gov/), a paid outside service, says it offers these records.",
-   "tool_limits": []
+   "how_to_get": "Find it online at https://www.nvd.uscourts.gov/; CourtListener RECAP archive (Free Law Project) (https://www.courtlistener.com/recap/), a free outside service, says it offers these records and PACER (the federal courts’ own system), per-page fee (https://pacer.uscourts.gov/), a paid service, says it offers these records.",
+   "tool_limits": [
+    {
+     "tool": "PacerMonitor",
+     "excludes": "cases other than district civil and Chapter 11 bankruptcy"
+    }
+   ]
   },
   {
    "name": "U.S. Forest Service website",
@@ -11444,7 +11311,7 @@
    "paid_service_url": "",
    "tools_named": [],
    "tools_class": [],
-   "how_to_get": "Find it online at https://www.gao.gov/; GovInfo GAO reports collection API (https://api.govinfo.gov/docs/), a free outside service, says it offers these records.",
+   "how_to_get": "Find it online at https://www.gao.gov/.",
    "tool_limits": []
   },
   {
@@ -11454,7 +11321,7 @@
    "stories": [
     152
    ],
-   "url": "https://judiciary.house.gov/",
+   "url": "https://judiciary.house.gov/committee-activity/hearings",
    "official_interface": "api",
    "official_interface_url": "https://api.congress.gov/",
    "official_interface_current": "yes",
@@ -11466,27 +11333,7 @@
     "CongressMCP"
    ],
    "tools_class": [],
-   "how_to_get": "Find it online at https://judiciary.house.gov/, also available through an official API (https://api.congress.gov/); GovInfo congressional hearings API (https://api.govinfo.gov/docs/), a free outside service, says it offers these records.",
-   "tool_limits": []
-  },
-  {
-   "name": "U.S. immigration courts (Executive Office for Immigration Review)",
-   "kind": "court",
-   "level": "federal",
-   "stories": [
-    340
-   ],
-   "url": "https://acis.eoir.justice.gov/",
-   "official_interface": "",
-   "official_interface_url": "",
-   "official_interface_current": "",
-   "free_service": "",
-   "free_service_url": "",
-   "paid_service": "",
-   "paid_service_url": "",
-   "tools_named": [],
-   "tools_class": [],
-   "how_to_get": "Find it online at https://acis.eoir.justice.gov/.",
+   "how_to_get": "Find it online at https://judiciary.house.gov/committee-activity/hearings, also available through an official API (https://api.congress.gov/); GovInfo congressional hearings API (https://api.govinfo.gov/docs/), a free outside service, says it offers these records.",
    "tool_limits": []
   },
   {
@@ -11556,7 +11403,7 @@
    "stories": [
     258
    ],
-   "url": "https://www.judiciary.senate.gov/",
+   "url": "https://www.judiciary.senate.gov/committee-activity/hearings",
    "official_interface": "api",
    "official_interface_url": "https://api.congress.gov/",
    "official_interface_current": "yes",
@@ -11568,7 +11415,7 @@
     "CongressMCP"
    ],
    "tools_class": [],
-   "how_to_get": "Find it online at https://www.judiciary.senate.gov/, also available through an official API (https://api.congress.gov/); GovInfo congressional hearings API (https://api.govinfo.gov/docs/), a free outside service, says it offers these records.",
+   "how_to_get": "Find it online at https://www.judiciary.senate.gov/committee-activity/hearings, also available through an official API (https://api.congress.gov/); GovInfo congressional hearings API (https://api.govinfo.gov/docs/), a free outside service, says it offers these records.",
    "tool_limits": []
   },
   {
@@ -11975,7 +11822,7 @@
    "gives": "both",
    "price": "free",
    "price_category": "free",
-   "ai_interface": "not stated",
+   "ai_interface": "api",
    "status": "operating",
    "url": "https://alaveteli.org/"
   },
@@ -11995,15 +11842,15 @@
   {
    "name": "BetaNYC MCP servers",
    "kind": "ai connector",
-   "record_types": "NYC 311 services, City Council legislation and votes, procurement, spending, charter and laws, NY State legislation, Council budget data",
+   "record_types": "NYC 311 services, City Council legislation and votes, procurement, spending, charter and laws, NY State legislation, Council budget data, New York open data catalogs (portals, datasets and columns)",
    "places": "New York City and New York State only",
-   "period": "not stated (Council budget data since FY2009)",
-   "gives": "content",
+   "period": "not stated overall; Council discretionary awards since FY2009; budget PDF data FY2018 to FY2027",
+   "gives": "both",
    "price": "free (some servers need a free API key)",
    "price_category": "free",
    "ai_interface": "mcp",
    "status": "operating",
-   "url": "https://www.beta.nyc/"
+   "url": "https://www.beta.nyc/featured-tools/ai-tools-for-nyc-democracy/"
   },
   {
    "name": "Big Local News data platform (biglocalnews.org) and bln Python client",
@@ -12049,7 +11896,7 @@
    "kind": "ai connector",
    "record_types": "US labor statistics series: CPI, unemployment, wages, JOLTS, PPI",
    "places": "US Bureau of Labor Statistics series; areas by state, CBSA, county, place codes",
-   "period": "not stated (catalog snapshot years per series)",
+   "period": "not stated; up to 20 years per query (the three most recent calendar years by default); the catalog lists start and end years per series",
    "gives": "content",
    "price": "free (BLS API key optional; hosted public server listed)",
    "price_category": "free",
@@ -12068,7 +11915,7 @@
    "price_category": "free",
    "ai_interface": "mcp",
    "status": "operating",
-   "url": "https://glama.ai/mcp/servers/@shawndrake2/mcp-bls"
+   "url": "https://github.com/shawndrake2/mcp-bls"
   },
   {
    "name": "boarddocs-site-mirror",
@@ -12087,7 +11934,7 @@
    "name": "CalMatters Digital Democracy API",
    "kind": "service",
    "record_types": "state bills, legislators, committees, hearings, lobbying, campaign finance, hearing testimony",
-   "places": "state legislatures by jurisdiction code; docs example is California (ca); no full list",
+   "places": "jurisdiction codes for all 50 states and DC; which ones a key may read depends on its grants; docs examples use California (ca)",
    "period": "not stated",
    "gives": "content",
    "price": "not stated (every endpoint needs an API key)",
@@ -12165,7 +12012,7 @@
    "name": "City Scrapers (City Bureau) and city-scrapers-ca fork",
    "kind": "open-source code",
    "record_types": "public meeting listings (title, time, location, agenda links)",
-   "places": "README says the repo is focused on Chicago; a template repo is offered for other areas",
+   "places": "Chicago; a template repo is offered for other areas; the city-scrapers-ca fork covers the Los Angeles and San Francisco Boards of Supervisors and the City of Los Angeles",
    "period": "not stated",
    "gives": "both",
    "price": "free",
@@ -12217,14 +12064,14 @@
    "name": "CivicBand (civic.band) and clerk-fetchers",
    "kind": "service",
    "record_types": "municipal meeting agendas and minutes (PDF text) and campaign finance records",
-   "places": "1,235 municipalities in the US and Canada, 109 with campaign finance data",
+   "places": "1,243 municipalities in the US and Canada, 109 with campaign finance data",
    "period": "not stated",
    "gives": "content",
    "price": "free (BSD 3-Clause code; the site lists no prices)",
    "price_category": "free",
-   "ai_interface": "not stated",
+   "ai_interface": "api",
    "status": "operating",
-   "url": "https://github.com/civicband/clerk-fetchers"
+   "url": "https://civic.band/"
   },
   {
    "name": "CivicSearch",
@@ -12255,15 +12102,15 @@
   {
    "name": "Cloverleaf AI",
    "kind": "service",
-   "record_types": "public-sector meetings, hearings, agendas, budgets, minutes, and meeting video and audio, for sales teams selling to government",
+   "record_types": "public-sector meetings and hearings (agendas, minutes, transcripts, speakers, video and audio), budgets and funding, procurement and contracts, legislation and municipal code, plans and reports, for sales teams selling to government",
    "places": "public-sector meetings and hearings generally; no places listed",
    "period": "not stated",
-   "gives": "not stated",
+   "gives": "both",
    "price": "not stated (demo request only)",
    "price_category": "price not public",
-   "ai_interface": "not stated",
+   "ai_interface": "both",
    "status": "operating",
-   "url": "https://www.carahsoft.com/cloverleaf-ai"
+   "url": "https://www.cloverleaf.ai/"
   },
   {
    "name": "codelibrary-amlegal-com-documentation",
@@ -12287,7 +12134,7 @@
    "gives": "content",
    "price": "free",
    "price_category": "free",
-   "ai_interface": "api",
+   "ai_interface": "none",
    "status": "operating",
    "url": "https://cran.r-project.org/web/packages/congress/index.html"
   },
@@ -12333,13 +12180,13 @@
   {
    "name": "Council Data Project (cdp-backend, cdp-scrapers)",
    "kind": "open-source code",
-   "record_types": "council meeting data and pipelines for \"CDP instances\"",
+   "record_types": "city council meetings: session video and captions, minutes items, legislation with sponsors, votes, and council members",
    "places": "says the municipalities it serves are listed on councildataproject.org",
    "period": "not stated",
    "gives": "content",
    "price": "free",
    "price_category": "free",
-   "ai_interface": "api",
+   "ai_interface": "none",
    "status": "operating",
    "url": "https://github.com/CouncilDataProject/cdp-backend"
   },
@@ -12360,12 +12207,12 @@
    "name": "CourtListener",
    "kind": "service",
    "record_types": "case law, federal filings in the RECAP Archive, Supreme Court and state court cases and filings, oral arguments, judges, financial disclosures",
-   "places": "American case law; tens of millions of federal filings in RECAP; a growing database of Supreme Court and state court cases; the court list has one catch-all California Superior Court entry",
+   "places": "American case law; tens of millions of federal filings in RECAP; a growing database of Supreme Court and state court cases; the court list has a general California Superior Court entry and an entry for each county’s superior court, San Francisco included",
    "period": "archives go back to the 1650s",
    "gives": "content",
    "price": "free tier (free account API: 5 requests a minute, 50 an hour, 125 a day); membership from $10 a month or $100 a year",
    "price_category": "free tier plus paid",
-   "ai_interface": "api",
+   "ai_interface": "both",
    "status": "operating",
    "url": "https://www.courtlistener.com/help/coverage/"
   },
@@ -12380,7 +12227,7 @@
    "price_category": "free tier plus paid",
    "ai_interface": "mcp",
    "status": "operating",
-   "url": "https://glama.ai/mcp/servers/DefendTheDisabled/courtlistener-mcp"
+   "url": "https://github.com/DefendTheDisabled/courtlistener-mcp"
   },
   {
    "name": "courtlistener-mcp-server (cyanheads)",
@@ -12422,7 +12269,7 @@
    "url": "https://docs.datacommons.org/mcp/"
   },
   {
-   "name": "Data Desk (United Robots)",
+   "name": "DataDesk (United Robots)",
    "kind": "service",
    "record_types": "court records, restaurant inspections, DOT traffic, public-health alerts, civic notices, transit data",
    "places": "no places or agencies named; users select sources",
@@ -12445,7 +12292,7 @@
    "price_category": "free",
    "ai_interface": "not stated",
    "status": "operating",
-   "url": "https://www.datatalk.genie.stanford.edu/"
+   "url": "https://datatalk.biglocalnews.org/"
   },
   {
    "name": "Disclosure Alert (openoakland/disclosure-alert)",
@@ -12490,14 +12337,14 @@
    "name": "Docket Alarm",
    "kind": "service",
    "record_types": "court dockets and documents, litigation analytics, alerts",
-   "places": "federal courts (PACER), appellate, SCOTUS, ITC, PTAB, TTAB, and state courts in 34 or 40 states (page gives both figures); states not named",
+   "places": "federal courts (all of PACER), appellate, bankruptcy, SCOTUS, ITC, USPTO, PTAB, TTAB, and state courts in 45+ states; the coverage page lists covered courts by state, with full or partial coverage",
    "period": "not stated",
    "gives": "content",
    "price": "free tier (5 actions a week); paid from $39.99 a month plus usage fees",
    "price_category": "free tier plus paid",
-   "ai_interface": "not stated",
+   "ai_interface": "api",
    "status": "operating",
-   "url": "https://vlex.com/docket-alarm"
+   "url": "https://www.docketalarm.com/"
   },
   {
    "name": "DocumentCloud API and python-documentcloud",
@@ -12547,7 +12394,7 @@
    "gives": "content",
    "price": "free",
    "price_category": "free",
-   "ai_interface": "api",
+   "ai_interface": "none",
    "status": "operating",
    "url": "https://github.com/rOpenGov/federalregister"
   },
@@ -12556,8 +12403,8 @@
    "kind": "service",
    "record_types": "news articles and news images; full text search",
    "places": "global news in 65 machine-translated languages; no city list",
-   "period": "rolling window of the last 3 months; the 2017 launch post says search went back to January 2017 at the time",
-   "gives": "pointer",
+   "period": "last 3 months by default; up to the past year when a timespan or start and end dates are set",
+   "gives": "both",
    "price": "free",
    "price_category": "free",
    "ai_interface": "api",
@@ -12581,12 +12428,12 @@
    "name": "gdeltdoc (Python client for GDELT DOC API)",
    "kind": "open-source code",
    "record_types": "news articles and timelines via GDELT 2.0 Doc API",
-   "places": "whatever the GDELT DOC API covers; no list of its own",
-   "period": "not stated",
-   "gives": "pointer",
+   "places": "global news covered by the GDELT DOC API; filters by source country and language",
+   "period": "most recent 3 months officially; earlier dates may return data but are not guaranteed",
+   "gives": "both",
    "price": "free (MIT license)",
    "price_category": "free",
-   "ai_interface": "api",
+   "ai_interface": "none",
    "status": "operating",
    "url": "https://github.com/alex9smith/gdelt-doc-api"
   },
@@ -12594,8 +12441,8 @@
    "name": "GovData MCP server (kenstott)",
    "kind": "ai connector",
    "record_types": "US Census data, SEC filings, economic indicators, geographic data",
-   "places": "federal sources (Census, SEC, FRED, BLS, BEA; optional FBI, NHTSA, FEMA, HUD)",
-   "period": "not stated",
+   "places": "federal sources (Census, SEC, FRED, BLS, BEA, Treasury); FBI, NHTSA, FEMA and HUD with optional keys",
+   "period": "set by the data model; the full model holds 2010 to 2025 data for 30 DJIA companies; year ranges can be changed",
    "gives": "content",
    "price": "free (self-hosted; needs free source API keys, Java, S3 storage)",
    "price_category": "free",
@@ -12620,25 +12467,25 @@
    "name": "Hamlet",
    "kind": "service",
    "record_types": "local government meeting video, transcripts, remarks by officials and public speakers",
-   "places": "1,700+ cities and counties with searchable meetings (2,191 places with meetings on file); 91,000+ meetings; 5,500+ officials",
+   "places": "1,700+ cities and counties with searchable meetings (2,191 places with meetings on file); 94,000+ meetings; 6,600+ officials",
    "period": "not stated",
    "gives": "content",
    "price": "free tier (public meeting search; free API for verified journalists); team plans from about $1,000 a month",
    "price_category": "free tier plus paid",
-   "ai_interface": "api",
+   "ai_interface": "both",
    "status": "operating",
    "url": "https://www.myhamlet.com"
   },
   {
    "name": "judyrecords",
    "kind": "service",
-   "record_types": "US court cases and lawsuits, full text; structured case and party data via API",
+   "record_types": "US court cases and lawsuits, full text; structured case and party data via API; detail varies by court, and federal results give the case title and court with a link to the full docket",
    "places": "United States court cases, nationwide, 700 million+ cases; no list of courts",
    "period": "not stated (a Texas appeals court dataset goes back to 1900)",
-   "gives": "content",
+   "gives": "both",
    "price": "free (search page titled Free Public Records Search; API terms not stated)",
    "price_category": "free",
-   "ai_interface": "api",
+   "ai_interface": "both",
    "status": "operating",
    "url": "https://www.judyrecords.com"
   },
@@ -12692,7 +12539,7 @@
    "price_category": "free tier plus paid",
    "ai_interface": "mcp",
    "status": "operating",
-   "url": "https://glama.ai/mcp/servers/@sh-patterson/legiscan-mcp"
+   "url": "https://github.com/sh-patterson/legiscan-mcp"
   },
   {
    "name": "Lexis",
@@ -12705,7 +12552,7 @@
    "price_category": "paid",
    "ai_interface": "not stated",
    "status": "operating",
-   "url": "https://www.lexisnexis.com"
+   "url": "https://www.lexisnexis.com/en-us/products/lexis-plus.page"
   },
   {
    "name": "lobby (R package)",
@@ -12744,15 +12591,15 @@
    "price_category": "free",
    "ai_interface": "mcp",
    "status": "operating",
-   "url": "https://mcp.so/servers/mcp-openfec"
+   "url": "https://github.com/psalzman/mcp-openfec"
   },
   {
    "name": "Media Cloud",
    "kind": "service",
    "record_types": "online news stories; Wayback Machine title search",
-   "places": "Online News Archive of 200 million+ stories; hundreds of sources and collections; no city list",
+   "places": "global news in about 20 languages; Online News Archive of 200 million+ stories; hundreds of sources and collections; no city list",
    "period": "not stated",
-   "gives": "both",
+   "gives": "pointer",
    "price": "free tier (4,000 API requests a week); paid plans case by case, no public price",
    "price_category": "free tier plus paid",
    "ai_interface": "api",
@@ -12775,28 +12622,15 @@
   {
    "name": "MuckRock API and agency database",
    "kind": "service",
-   "record_types": "public records requests (platform code)",
+   "record_types": "public records requests and agency directory records (response times, fee and success rates, request counts)",
    "places": "not stated",
    "period": "not stated",
-   "gives": "not stated",
+   "gives": "content",
    "price": "free (some endpoints need no sign-in)",
    "price_category": "free",
-   "ai_interface": "not stated",
+   "ai_interface": "api",
    "status": "operating",
-   "url": "https://github.com/MuckRock/muckrock"
-  },
-  {
-   "name": "MuniMind MCP (munimind-mcp)",
-   "kind": "ai connector",
-   "record_types": "NYC civic datasets (housing violations, DOB, property, ownership, CPC/BSA/LPC cases); SQL queries",
-   "places": "New York City only so far; says more cities are coming",
-   "period": "not stated",
-   "gives": "content",
-   "price": "not stated (first 5,000 credits free)",
-   "price_category": "price not public",
-   "ai_interface": "mcp",
-   "status": "operating",
-   "url": "https://pypi.org/project/munimind-mcp/"
+   "url": "https://github.com/MuckRock/API-examples"
   },
   {
    "name": "MyTown MCP (mytown-mcp)",
@@ -12809,7 +12643,7 @@
    "price_category": "free",
    "ai_interface": "mcp",
    "status": "operating",
-   "url": "https://pypi.org/project/mytown-mcp/"
+   "url": "https://search.theboringparts.com/v2/info"
   },
   {
    "name": "NetFile Campaign API Sync Client (NetFile/campaign-api-client)",
@@ -12820,7 +12654,7 @@
    "gives": "content",
    "price": "not stated (NetFile issues the access credentials)",
    "price_category": "price not public",
-   "ai_interface": "api",
+   "ai_interface": "none",
    "status": "operating",
    "url": "https://github.com/NetFile/campaign-api-client"
   },
@@ -12840,8 +12674,8 @@
   {
    "name": "NewsCatcher News API",
    "kind": "service",
-   "record_types": "news articles, grouped into stories; event and company research tables",
-   "places": "news in every language; no list of outlets or places",
+   "record_types": "news articles, grouped into stories",
+   "places": "140,000+ news sources in 50+ languages and 100+ countries; no list of outlets or places",
    "period": "last 30 days ranked, 12 months by boolean query, back to 2019 on Enterprise plans",
    "gives": "content",
    "price": "free tier (10,000 credits every 30 days); paid from $25",
@@ -12866,7 +12700,7 @@
   {
    "name": "Open Disclosure backend (caciviclab/disclosure-backend-static)",
    "kind": "open-source code",
-   "record_types": "campaign finance data (NetFile exports plus hand-curated CSV) turned into JSON for opendisclosure.io",
+   "record_types": "Oakland campaign finance filings from the NetFile V2 Campaign API plus hand-curated CSV, turned into JSON for opendisclosure.io",
    "places": "Oakland NetFile data",
    "period": "not stated",
    "gives": "content",
@@ -12880,22 +12714,22 @@
    "name": "Open States / Plural (openstates-scrapers, API v3, bulk data)",
    "kind": "service",
    "record_types": "state legislative information: bills, votes, legislators, committees, events",
-   "places": "state legislatures",
+   "places": "state legislatures of all 50 states, DC and Puerto Rico; limited support for some municipal governments",
    "period": "not stated",
    "gives": "content",
    "price": "free (free API key; bulk data)",
    "price_category": "free",
    "ai_interface": "api",
    "status": "operating",
-   "url": "https://github.com/openstates/openstates-scrapers"
+   "url": "https://docs.openstates.org/api-v3/"
   },
   {
    "name": "OpenCityRecord MCP",
    "kind": "ai connector",
    "record_types": "meeting transcripts, roll-call votes, agendas, minutes, staff reports, packets, ordinances, resolutions, officials, development applications",
-   "places": "2,684 cities and counties in 50 states (296 cities in California); city councils, planning commissions, county boards and other public bodies",
+   "places": "3,501 cities and counties in 50 states (333 cities in California); city councils, planning commissions, county boards and other public bodies",
    "period": "not stated (says updated within hours of a meeting being published)",
-   "gives": "content",
+   "gives": "both",
    "price": "free tier (one city); paid from $9 a month",
    "price_category": "free tier plus paid",
    "ai_interface": "both",
@@ -12905,8 +12739,8 @@
   {
    "name": "OpenCivicQuery",
    "kind": "ai connector",
-   "record_types": "open data portal datasets (Socrata), Legistar meetings and votes and legislation, SF.gov news and meeting pages, SF public records requests (NextRequest) and MuckRock requests, SFGovTV videos and captions, Budget and Legislative Analyst reports, SF election results, SFUSD board agendas, state bills of the 50 states, DC and Puerto Rico (Open States), Congress bills and votes, bill text (LegiScan), federal court opinions, federal awards, SEC filings, nonprofit 990s, NYC contracts, Census data and geocoder",
-   "places": "every Socrata portal (cities, counties, states, federal agencies); source packs for San Francisco, New York City and Cook County; any Legistar client; SF.gov, SFGovTV, SF elections, SFUSD board; every state legislature, DC and Puerto Rico; Congress; federal sources",
+   "record_types": "open data portal datasets (Socrata), Legistar meetings and votes and legislation, SF.gov news and meeting pages, SF public records requests (NextRequest) and MuckRock requests, SFGovTV meeting video links and caption text, links to Budget and Legislative Analyst reports, SF election results, SFUSD board agendas, state bills of the 50 states, DC and Puerto Rico (Open States), Congress bills and votes, bill text (LegiScan), federal court opinions, federal awards, SEC filing lists, nonprofit 990s, NYC contracts, Census data and geocoder",
+   "places": "every Socrata portal (cities, counties, states, federal agencies); source packs for San Francisco, New York City and Cook County; Legistar clients (most need no key; New York City and Philadelphia need their own token); SF.gov, SFGovTV, SF elections, SFUSD board; every state legislature, DC and Puerto Rico; Congress; federal sources",
    "period": "federal court opinions generally from 2004; otherwise not stated",
    "gives": "both",
    "price": "free",
@@ -12958,12 +12792,12 @@
    "name": "OpenSanctions",
    "kind": "service",
    "record_types": "sanctions lists, politically exposed people, company and people records",
-   "places": "not stated",
+   "places": "global",
    "period": "not stated",
    "gives": "content",
    "price": "free tier (bulk data free for non-commercial use; free API keys for journalists); API credits from €50",
    "price_category": "free tier plus paid",
-   "ai_interface": "api",
+   "ai_interface": "both",
    "status": "operating",
    "url": "https://api.opensanctions.org/"
   },
@@ -12978,7 +12812,7 @@
    "price_category": "free",
    "ai_interface": "mcp",
    "status": "operating",
-   "url": "https://glama.ai/mcp/servers/cyanheads/openstates-mcp-server"
+   "url": "https://github.com/cyanheads/openstates-mcp-server"
   },
   {
    "name": "OpenStates.org",
@@ -13002,9 +12836,9 @@
    "gives": "content",
    "price": "free",
    "price_category": "free",
-   "ai_interface": "api",
+   "ai_interface": "none",
    "status": "operating",
-   "url": "https://github.com/biglocalnews"
+   "url": "https://github.com/biglocalnews/civic-scraper"
   },
   {
    "name": "PacerMonitor",
@@ -13025,7 +12859,7 @@
    "record_types": "news articles and stories, social posts, entities (people, companies, journalists, sources)",
    "places": "240,000+ global sources including local and specialist; no list of bodies",
    "period": "6 months (Individual plan), 3 years (Launch), 10+ years (Growth)",
-   "gives": "content",
+   "gives": "both",
    "price": "paid from $25 a month (1,000 free credits on sign-up)",
    "price_category": "paid",
    "ai_interface": "both",
@@ -13069,7 +12903,7 @@
    "price_category": "free",
    "ai_interface": "mcp",
    "status": "operating",
-   "url": "https://pypi.org/project/political-finance-mcp-server/"
+   "url": "https://github.com/AiAgentKarl/political-finance-mcp-server"
   },
   {
    "name": "ProPublica MCP Server",
@@ -13160,7 +12994,7 @@
    "price_category": "free",
    "ai_interface": "mcp",
    "status": "operating",
-   "url": "https://glama.ai/mcp/servers/reichaves/fec-mcp-server"
+   "url": "https://github.com/reichaves/fec-mcp-server"
   },
   {
    "name": "Scoutpost",
@@ -13178,10 +13012,10 @@
   {
    "name": "Scoutpost OS (formerly coJournalist V2)",
    "kind": "open-source code",
-   "record_types": "web pages, social accounts, local news, council agendas, minutes and PDFs (Page, Beat, Social and Civic Scouts)",
+   "record_types": "web pages, social accounts, local news, council agendas, minutes and PDFs, watched vessels and aircraft (Page, Beat, Social, Civic and Fleet Scouts)",
    "places": "no places or bodies named",
    "period": "not stated",
-   "gives": "not stated",
+   "gives": "both",
    "price": "paid (code free under AGPL-3.0; self-hosting needs a pay-per-use OpenRouter key)",
    "price_category": "paid",
    "ai_interface": "both",
@@ -13206,13 +13040,13 @@
    "kind": "service",
    "record_types": "SEC EDGAR filings (all 500+ form types), insider trades, 13F, XBRL",
    "places": "20M+ EDGAR filings, 1.1M+ SEC filer entities",
-   "period": "not stated",
+   "period": "filings 1993 to present",
    "gives": "content",
    "price": "paid from $49 a month (first 100 calls free)",
    "price_category": "paid",
    "ai_interface": "api",
    "status": "operating",
-   "url": "https://github.com/janlukasschroeder/sec-api-python"
+   "url": "https://github.com/SEC-API-io/sec-api-python"
   },
   {
    "name": "SEC-API.io MCP Server",
@@ -13238,14 +13072,14 @@
    "price_category": "free",
    "ai_interface": "mcp",
    "status": "operating",
-   "url": "https://pypi.org/project/sec-edgar-mcp/"
+   "url": "https://github.com/stefanoamorelli/sec-edgar-mcp"
   },
   {
    "name": "SeeGov",
    "kind": "service",
    "record_types": "transcripts, moment-by-moment summaries and video highlights of local government meetings",
    "places": "local elected bodies that have meeting video, listed by state (California is in the state list)",
-   "period": "not stated",
+   "period": "meeting history by plan: up to 3 months (Hyperlocal), subscribed months (Local), all available (Regional)",
    "gives": "content",
    "price": "free tier (Hyperlocal plan: up to 3 bodies, 3 months of history); paid from $49 a month",
    "price_category": "free tier plus paid",
@@ -13262,7 +13096,7 @@
    "gives": "content",
    "price": "free (optional summaries need an OpenAI key)",
    "price_category": "free",
-   "ai_interface": "not stated",
+   "ai_interface": "none",
    "status": "operating",
    "url": "https://github.com/mmoncada1/sf-quorum"
   },
@@ -13270,7 +13104,7 @@
    "name": "sfusd-boarddocs",
    "kind": "open-source code",
    "record_types": "school board meeting agendas and attachments (minutes) from BoardDocs",
-   "places": "San Francisco Unified School District (from the repository’s name)",
+   "places": "San Francisco Unified School District",
    "period": "date range set by option (--since/--until); no earliest date stated",
    "gives": "content",
    "price": "free",
@@ -13290,18 +13124,18 @@
    "price_category": "free",
    "ai_interface": "mcp",
    "status": "operating",
-   "url": "https://glama.ai/mcp/servers/sh-patterson/fec-mcp-server"
+   "url": "https://github.com/sh-patterson/fec-mcp-server"
   },
   {
    "name": "Shovels Permits API",
    "kind": "service",
    "record_types": "building permits, contractors, land-use decisions, properties",
-   "places": "3,600+ jurisdictions covered (210M+ permits); docs mention 20k+ U.S. jurisdictions in a permit availability guide",
+   "places": "4,150+ jurisdictions in all 50 states (217M+ permits)",
    "period": "not stated",
    "gives": "content",
    "price": "free tier (500 credits a month, one year of history, 10 results per query); paid from $599 a month",
    "price_category": "free tier plus paid",
-   "ai_interface": "both",
+   "ai_interface": "api",
    "status": "operating",
    "url": "https://www.shovels.ai/"
   },
@@ -13309,7 +13143,7 @@
    "name": "Socrata MCP server",
    "kind": "ai connector",
    "record_types": "open data datasets on Socrata portals (search, schema, SoQL queries)",
-   "places": "curated catalog of 39 city, county, state and federal Socrata portals; San Francisco named as publishing through a data hub",
+   "places": "every Socrata portal through the Discovery API; curated catalog of 39 city, county, state and federal portals; San Francisco named as publishing through a data hub",
    "period": "not stated",
    "gives": "content",
    "price": "free (open source, Apache 2.0; public hosted server; optional app token)",
@@ -13329,7 +13163,7 @@
    "price_category": "free",
    "ai_interface": "mcp",
    "status": "operating",
-   "url": "https://glama.ai/mcp/servers/jcscocca/socrata-mcp"
+   "url": "https://github.com/jcscocca/socrata-mcp"
   },
   {
    "name": "The Accountability Project (TAP)",
@@ -13348,14 +13182,14 @@
    "name": "TownBrief",
    "kind": "ai connector",
    "record_types": "municipal board meeting articles and transcripts, bylaws, news roundups, event calendars, town archives",
-   "places": "351 Massachusetts towns and cities, 14 counties",
+   "places": "351 Massachusetts towns and cities, plus Connecticut, New Hampshire, New Jersey, New York and Pennsylvania",
    "period": "10+ years of historical archives; town archive documents 1985 to present",
    "gives": "both",
    "price": "free tier (25 tool calls; 5 questions a month); paid $0.001 per call, $29 a month minimum",
    "price_category": "free tier plus paid",
    "ai_interface": "both",
    "status": "operating",
-   "url": "https://glama.ai/mcp/servers/j6vnax5yak"
+   "url": "https://www.townbrief.com/tools"
   },
   {
    "name": "Trump's Truth archive",
@@ -13389,7 +13223,7 @@
    "record_types": "court dockets, documents, parties, attorneys, judges, litigation analytics",
    "places": "5,000+ state and federal courts across 46 states; the state list is in a separate download",
    "period": "not stated",
-   "gives": "content",
+   "gives": "both",
    "price": "paid from $59 a month; API on an Enterprise plan, price on request",
    "price_category": "paid",
    "ai_interface": "api",
@@ -13399,7 +13233,7 @@
   {
    "name": "unitedstates/congress",
    "kind": "open-source code",
-   "record_types": "federal bills, amendments, roll call votes, nominations, committee meetings, bill text",
+   "record_types": "federal bills, amendments, roll call votes, committee meetings, bill text; nominations scraper defunct",
    "places": "U.S. Congress (House and Senate) via govinfo and chamber sites",
    "period": "not stated",
    "gives": "content",
@@ -13413,14 +13247,14 @@
    "name": "US Government Open Data MCP (lzinga)",
    "kind": "ai connector",
    "record_types": "federal agency APIs: economic, fiscal, health, legislative, lobbying, campaign finance, procurement, environment, weather, justice news, census, courts not listed",
-   "places": "40+ U.S. federal government APIs (e.g. Congress.gov, Federal Register, GovInfo, Regulations.gov, FEC, SEC, FDA, EPA, NOAA, BLS, Census, DOJ News); no state or local bodies listed",
+   "places": "40+ U.S. federal government APIs (e.g. Congress.gov, Federal Register, GovInfo, Regulations.gov, FEC, SEC, FDA, EPA, NOAA, BLS, Census, DOJ News) plus the World Bank; no state or local bodies listed",
    "period": "not stated",
    "gives": "content",
    "price": "free (MIT license; 20+ APIs need no key, others free keys)",
    "price_category": "free",
    "ai_interface": "mcp",
    "status": "operating",
-   "url": "https://glama.ai/mcp/servers/lzinga/us-government-open-data-mcp"
+   "url": "https://github.com/lzinga/us-gov-open-data-mcp"
   },
   {
    "name": "USAFacts Data MCP",
@@ -13446,13 +13280,13 @@
    "price_category": "free",
    "ai_interface": "mcp",
    "status": "operating",
-   "url": "https://pypi.org/project/usaspending-gov-mcp/"
+   "url": "https://1102tools.com/mcp/usaspending"
   },
   {
    "name": "warn-scraper / warn-transformer / warn-github-flow (California WARN)",
    "kind": "open-source code",
    "record_types": "WARN Act notices of plant closings and mass layoffs",
-   "places": "state government websites: scrapers for 39 of 56 states and territories, California among them (excel, historical)",
+   "places": "state government websites: scrapers for 40 of 56 states and territories, California among them (Excel for the current fiscal year, PDFs for earlier years)",
    "period": "historical files for California listed; range not stated",
    "gives": "content",
    "price": "free",
@@ -13465,7 +13299,7 @@
    "name": "Westlaw",
    "kind": "service",
    "record_types": "case law, legal research, AI legal research (CoCounsel)",
-   "places": "not stated",
+   "places": "U.S. federal and state law",
    "period": "not stated",
    "gives": "content",
    "price": "paid from $256.75 a month (Westlaw Advantage, firms of up to 10 attorneys)",
@@ -13478,14 +13312,27 @@
    "name": "Whatcha_got",
    "kind": "open-source code",
    "record_types": "keyword search across all datasets on a Socrata open data portal, exports matches to xlsx",
-   "places": "any Socrata portal; its README names the Chicago and texas.data.gov portals",
+   "places": "Socrata portals; its README names Chicago and texas.data.gov as tested",
    "period": "not stated",
    "gives": "content",
    "price": "free (GPL-3.0)",
    "price_category": "free",
-   "ai_interface": "not stated",
+   "ai_interface": "none",
    "status": "operating",
    "url": "https://github.com/anthonymoser/whatcha_got"
+  },
+  {
+   "name": "Zonable MCP (formerly MuniMind)",
+   "kind": "ai connector",
+   "record_types": "NYC civic datasets (housing violations, DOB, property, ownership, CPC/BSA/LPC cases); SQL queries",
+   "places": "New York City and Nashville",
+   "period": "not stated",
+   "gives": "content",
+   "price": "not stated (first 5,000 credits free)",
+   "price_category": "price not public",
+   "ai_interface": "mcp",
+   "status": "operating",
+   "url": "https://zonable.com/developers/mcp"
   }
  ]
 }

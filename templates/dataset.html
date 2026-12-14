@@ -16,7 +16,7 @@
   <h1 class="page-title">Dataset</h1>
 
   <section class="part lead" id="about">
-    <h2>This dataset records which government records award-winning local stories used, where to get them and which tools say they provide them, and anyone can use it</h2>
+    <h2>This dataset lists the government records that award-winning local stories used, where to get them and which tools say they cover them, and anyone can use it</h2>
     <p class="get-data"><a class="button" href="https://github.com/jdzhrch/local-news-source-data" target="_blank" rel="noopener noreferrer">Get the data on GitHub</a></p>
   </section>
 
@@ -28,21 +28,22 @@
         <tr><th scope="col">Part</th><th scope="col">File</th><th scope="col">One row is</th><th scope="col">Rows</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="rowgroup" rowspan="2">Awards (national)</th><td data-label="File"><span class="cell-label">File</span><code>awards/programs.tsv</code></td><td data-label="One row is"><span class="cell-label">One row is</span>one journalism award, with a link to its latest winners list</td><td class="num" data-label="Rows"><span class="cell-label">Rows</span>511</td></tr>
-        <tr><td data-label="File"><span class="cell-label">File</span><code>awards/entries.tsv</code></td><td data-label="One row is"><span class="cell-label">One row is</span>one award entry, with the place it is about</td><td class="num" data-label="Rows"><span class="cell-label">Rows</span>50,106</td></tr>
+        <tr><th scope="rowgroup" rowspan="2">Awards (national)</th><td data-label="File"><span class="cell-label">File</span><code>awards/programs.tsv</code></td><td data-label="One row is"><span class="cell-label">One row is</span>one award contest, with a link to its latest winners list where I found one</td><td class="num" data-label="Rows"><span class="cell-label">Rows</span>511</td></tr>
+        <tr><td data-label="File"><span class="cell-label">File</span><code>awards/entries.tsv</code></td><td data-label="One row is"><span class="cell-label">One row is</span>one award entry, with the place it is about</td><td class="num" data-label="Rows"><span class="cell-label">Rows</span>51,032</td></tr>
       </tbody>
       <tbody>
-        <tr><th scope="rowgroup" rowspan="4">Source inventory (San Francisco)</th><td data-label="File"><span class="cell-label">File</span><code>inventory/stories.tsv</code></td><td data-label="One row is"><span class="cell-label">One row is</span>one story, with its link and a one-sentence summary</td><td class="num" data-label="Rows"><span class="cell-label">Rows</span>83</td></tr>
-        <tr><td data-label="File"><span class="cell-label">File</span><code>inventory/uses.tsv</code></td><td data-label="One row is"><span class="cell-label">One row is</span>one use of one source by one story; interviews and other sources are here too</td><td class="num" data-label="Rows"><span class="cell-label">Rows</span>1,066 (295 of them on government sources)</td></tr>
-        <tr><td data-label="File"><span class="cell-label">File</span><code>inventory/government-sources.tsv</code></td><td data-label="One row is"><span class="cell-label">One row is</span>one government record, with the question it answers in the story</td><td class="num" data-label="Rows"><span class="cell-label">Rows</span>478</td></tr>
-        <tr><td data-label="File"><span class="cell-label">File</span><code>inventory/entry-points.tsv</code></td><td data-label="One row is"><span class="cell-label">One row is</span>one source, with its type and how to get it</td><td class="num" data-label="Rows"><span class="cell-label">Rows</span>200</td></tr>
+        <tr><th scope="rowgroup" rowspan="4">Source inventory (San Francisco)</th><td data-label="File"><span class="cell-label">File</span><code>inventory/stories.tsv</code></td><td data-label="One row is"><span class="cell-label">One row is</span>one story, with its link, and a one-sentence summary for each story that used government records</td><td class="num" data-label="Rows"><span class="cell-label">Rows</span>81</td></tr>
+        <tr><td data-label="File"><span class="cell-label">File</span><code>inventory/uses.tsv</code></td><td data-label="One row is"><span class="cell-label">One row is</span>one story’s use of one source; the story’s interviews and other material are here too</td><td class="num" data-label="Rows"><span class="cell-label">Rows</span>1,058 (291 of them are uses of the sources)</td></tr>
+        <tr><td data-label="File"><span class="cell-label">File</span><code>inventory/government-sources.tsv</code></td><td data-label="One row is"><span class="cell-label">One row is</span>one government record, with the question it answers in the story</td><td class="num" data-label="Rows"><span class="cell-label">Rows</span>474</td></tr>
+        <tr><td data-label="File"><span class="cell-label">File</span><code>inventory/entry-points.tsv</code></td><td data-label="One row is"><span class="cell-label">One row is</span>one source, with its type and how to get it</td><td class="num" data-label="Rows"><span class="cell-label">Rows</span>195</td></tr>
       </tbody>
       <tbody>
-        <tr><th scope="rowgroup" rowspan="2">Tools (the list is national; the claims are about San Francisco’s 200 sources)</th><td data-label="File"><span class="cell-label">File</span><code>tools/tools.tsv</code></td><td data-label="One row is"><span class="cell-label">One row is</span>one tool, with the records, places, price and form it states</td><td class="num" data-label="Rows"><span class="cell-label">Rows</span>118</td></tr>
-        <tr><td data-label="File"><span class="cell-label">File</span><code>tools/claims.tsv</code></td><td data-label="One row is"><span class="cell-label">One row is</span>one tool that says it provides one source, with the page that says so</td><td class="num" data-label="Rows"><span class="cell-label">Rows</span>170</td></tr>
+        <tr><th scope="rowgroup" rowspan="2">Tools (the list is national; the claims are about San Francisco’s 195 sources)</th><td data-label="File"><span class="cell-label">File</span><code>tools/tools.tsv</code></td><td data-label="One row is"><span class="cell-label">One row is</span>one tool, with the records, places, price and form it states</td><td class="num" data-label="Rows"><span class="cell-label">Rows</span>118</td></tr>
+        <tr><td data-label="File"><span class="cell-label">File</span><code>tools/claims.tsv</code></td><td data-label="One row is"><span class="cell-label">One row is</span>one tool and one source: the tool’s pages name the source, claim a whole class that includes it, or leave it unclear, with the page that says so</td><td class="num" data-label="Rows"><span class="cell-label">Rows</span>174</td></tr>
       </tbody>
     </table>
-    <p>The numbers in the table are row counts. For example, <code>inventory/stories.tsv</code> has 83 rows, one story per row. Of those, 57 used government records. They are the 57 stories in the list at the bottom of this page.</p>
+    <p>The numbers in the table are row counts. For example, <code>inventory/stories.tsv</code> has 81 rows, one story per row. Of those, 56 used government records. They are the 56 stories in the list at the bottom of this page.</p>
+    <p>The file names keep the dataset’s own words. <code>inventory/government-sources.tsv</code> holds the government records. <code>inventory/entry-points.tsv</code> holds the sources. The guide’s “type” of a source is the <code>kind</code> column in <code>inventory/entry-points.tsv</code>.</p>
   </section>
 
   <section class="part" id="example">
@@ -52,7 +53,7 @@
     <p><b>The story.</b> In <code>inventory/stories.tsv</code>, this story is number 1.</p>
     <table class="mini-table">
       <thead><tr><th scope="col"><code>story_id</code></th><th scope="col"><code>outlet</code></th><th scope="col"><code>headline</code></th></tr></thead>
-      <tbody><tr><td>1</td><td>KQED Public Radio</td><td>Fake Red Curbs Cause Confusion in San Francisco</td></tr></tbody>
+      <tbody><tr><td>1</td><td>KQED</td><td>Fake Red Curbs Cause Confusion in San Francisco</td></tr></tbody>
     </table>
 
     <p><b>Its award entry.</b> This is the row in <code>awards/entries.tsv</code> with <code>story_id</code> 1. In <code>awards/programs.tsv</code>, R030 is the Greater Bay Area Journalism Awards, which the San Francisco Press Club runs. This entry is a 2025 award in the Radio/Podcast division.</p>
@@ -61,7 +62,7 @@
       <tbody><tr><td>R030</td><td>Feature Story/Light Subject</td><td>Second Place</td></tr></tbody>
     </table>
 
-    <p><b>One use of a government source.</b> This story has 9 rows in <code>inventory/uses.tsv</code>. Three of them are government sources. The rest are interviews, a social media post and KQED’s own earlier coverage. Here is one of the rows:</p>
+    <p><b>One use of a source.</b> This story has 9 rows in <code>inventory/uses.tsv</code>. Three of them are uses of sources. The rest are interviews, a social media post and KQED’s own earlier coverage. Here is one of the rows:</p>
     <table class="mini-table">
       <thead><tr><th scope="col"><code>story_id</code></th><th scope="col"><code>class</code></th><th scope="col"><code>entry_point</code></th></tr></thead>
       <tbody><tr><td>1</td><td>government record</td><td>California Legislative Information</td></tr></tbody>
@@ -78,9 +79,9 @@
       <thead><tr><th scope="col"><code>entry_point</code></th><th scope="col"><code>kind</code></th><th scope="col"><code>layer</code></th></tr></thead>
       <tbody><tr><td>California Legislative Information</td><td>system</td><td>1</td></tr></tbody>
     </table>
-    <p><code>layer</code> says how a reporter can get this kind of record: 1, a free ready-made interface exists; 2, a paid ready-made interface exists; 3, the records are public and no ready-made interface exists; 4, you have to file a request or ask; 5, the records are not open to the public. This site has an official bulk download, so it is in layer 1.</p>
+    <p><code>layer</code> says how a reporter can get this kind of record: 1, a ready interface exists and is free; 2, a ready interface exists and is paid; 3, the records are public, and no ready interface exists; 4, the records are public by request, so you file a request or ask; 5, no ready record exists. The information is not public, or it was never recorded. This site has an official bulk download, so it is in layer 1.</p>
 
-    <p><b>What tools say about it.</b> In <code>tools/claims.tsv</code>, 9 tools make a claim about this site. OpenCivicQuery names it. Seven tools say they cover every state legislature (a class claim). For 1 tool, the pages don’t settle it. Three of the rows:</p>
+    <p><b>What tools say about it.</b> In <code>tools/claims.tsv</code>, 9 tools have a row for this site. OpenCivicQuery names it. Seven tools say they cover every state legislature (a class claim). For 1 tool, the pages don’t settle it. Three of the rows:</p>
     <table class="mini-table">
       <thead><tr><th scope="col"><code>tool</code></th><th scope="col"><code>claim</code></th></tr></thead>
       <tbody>
@@ -90,7 +91,7 @@
       </tbody>
     </table>
     <p>Each tool’s price and form are in <code>tools/tools.tsv</code>. For example, OpenStates.org is free, and you have to ask for a free key.</p>
-    <p>The story’s other two government sources, the San Francisco Municipal Transportation Agency’s website and its press office, have no rows in <code>tools/claims.tsv</code>. That means no tool says it covers them.</p>
+    <p>The story’s other two sources, the San Francisco Municipal Transportation Agency’s website and its press office, have no rows in <code>tools/claims.tsv</code>. That means no tool says it covers them.</p>
   </section>
 
   <section class="part" id="cite">
@@ -99,17 +100,17 @@
     <blockquote class="citation"><p>Zhang, R. (2026). Local news source data (Version 2026-12-13) [Data set]. <a href="https://github.com/jdzhrch/local-news-source-data" target="_blank" rel="noopener noreferrer">https://github.com/jdzhrch/local-news-source-data</a></p></blockquote>
     <p>The 2026-12-13 in parentheses is the version date of this release. It is the date of the latest update to the data repository. The data will get more updates, so when you cite it, please give the date of the version you used.</p>
     <p>License: the data and the documentation are under the Creative Commons Attribution 4.0 International license (CC BY 4.0). You can copy it, adapt it and use it for any purpose, even a commercial one, as long as you give credit. The full license is in the <code>LICENSE</code> file in the data repository.</p>
-    <p>Updates: to add to the data or update it, open an issue in the data repository and name the file and the row. Tool makers who want to update what the data says about their tools, and newsrooms or award organizers who want to add their own rows, can do the same.</p>
+    <p>Updates: to add to the data or update it, go to the data repository’s Issues page, click New issue, and name the file and the row. You need a free GitHub account. Tool makers who want to update what the data says about their tools, and newsrooms or award organizers who want to add their own rows, can do the same.</p>
   </section>
 
   <section class="part" id="another-city">
     <h2>To redo the work in another city, start with that city’s award entries</h2>
-    <p>Every award entry already has a place label. For another city, start at <a href="/method#step-3">step 3 on the Method page</a>: take the city’s “sure” and “suspected” entries from <code>awards/entries.tsv</code>, then follow steps 3 to 7.</p>
-    <p>The city’s own sources need new layers, because each city opens its records in its own way. Federal sources carry over as they are. A city in the same state can also reuse the state sources. The tool list is national, so it carries over too, but what the tools say about the new city’s sources has to be read again. A new city only adds rows to the tables. It needs no new files.</p>
+    <p>Every award entry already has a place label. For another city, take the city’s “sure” and “suspected” entries from <code>awards/entries.tsv</code>. Then follow <a href="/method#step-3">steps 3 to 7 on the Method page</a>.</p>
+    <p>The city’s own sources need their own layers, because each city opens its records in its own way. Federal sources carry over as they are. A city in the same state can also reuse the state sources. The tool list is national, so it carries over too, but what the tools say about the new city’s sources has to be read again. A new city only adds rows to the tables. It needs no new files.</p>
   </section>
 
   <section class="part wide" id="stories-used" aria-labelledby="stories-used-title">
-    <h2 id="stories-used-title">The 57 stories that used government records</h2>
+    <h2 id="stories-used-title">The 56 stories that used government records</h2>
     <div class="filters">
       <label class="filter"><span>Search</span>
         <input type="search" id="story-search" placeholder="e.g. housing, police, KQED">
@@ -118,11 +119,11 @@
     <p id="story-count" class="count" role="status"></p>
     <table class="list stories-list">
       <thead>
-        <tr><th scope="col">Story</th><th scope="col">Outlet</th><th scope="col">Awards</th><th scope="col">About San Francisco</th><th scope="col">Government sources</th><th scope="col">Summary</th></tr>
+        <tr><th scope="col">Story</th><th scope="col">Outlet</th><th scope="col">Awards</th><th scope="col">About San Francisco</th><th scope="col">Sources used</th><th scope="col">Summary</th></tr>
       </thead>
       <tbody id="story-rows"></tbody>
     </table>
-    <p class="list-note">The other 26 stories, which used no government records, are also in <code>inventory/stories.tsv</code>.</p>
+    <p class="list-note">The other 25 stories, which used no government records, are also in <code>inventory/stories.tsv</code>.</p>
   </section>
 </main>
 

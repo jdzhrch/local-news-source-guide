@@ -32,11 +32,11 @@
       </div>
     </div>
     <div class="types" role="group" aria-labelledby="types-intro">
-      <p id="types-intro" class="types-intro">The {{TOOLS_ALL}} tools are of three types, and you start each type in a different way. Pick a type to show only its tools.</p>
+      <p id="types-intro" class="types-intro">The {{TOOLS_ALL}} tools are of three types, and you start each type in a different way. An AI connector is an add-on that lets an AI assistant, such as Claude, look up a tool’s records. Its maker may call it an MCP server. An API is a way for a program to get a tool’s records as rows of data. Pick a type to show only its tools.</p>
       <ul class="type-list">
         <li class="type" data-kind="ai connector">
           <button type="button" class="type-button" data-kind="ai connector" aria-pressed="false">AI connector <span class="type-n">{{TOOLS_CONNECTOR}} tools</span></button>
-          <p class="first-step">First step: add the connector’s web address to your AI assistant, then ask in plain words. <a href="/start#ai-connector">How to start with an AI connector</a></p>
+          <p class="first-step">First step: add the connector’s web address to your AI assistant, or install the connector if it runs on your own computer. Then ask in plain words. <a href="/start#ai-connector">How to start with an AI connector</a></p>
         </li>
         <li class="type" data-kind="service">
           <button type="button" class="type-button" data-kind="service" aria-pressed="false">Service <span class="type-n">{{TOOLS_SERVICE}} tools</span></button>
@@ -52,7 +52,7 @@
     <p id="tool-count" class="count" role="status"></p>
     <table class="list tools">
       <thead>
-        <tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Price</th><th scope="col">What the tool says it covers</th><th scope="col">What it gives</th><th scope="col">Works with AI assistants</th></tr>
+        <tr><th scope="col">Tool</th><th scope="col">Type</th><th scope="col">Price</th><th scope="col">What the tool says it covers</th><th scope="col">What it gives</th><th scope="col">AI connector or API</th></tr>
       </thead>
       <tbody id="tool-rows"></tbody>
     </table>

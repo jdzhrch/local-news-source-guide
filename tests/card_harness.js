@@ -57,6 +57,7 @@ out.kindCases = {
   oneSingle: kindSummary([single.name]),
   oneBare: kindSummary([bare.name]),
   two: [kindSummary(pair), new Set(withTools.slice(0, 2).flatMap((p) => [...(p.tools_named || []), ...(p.tools_class || [])])).size],
+  partial: [kindSummary([withTools[0].name, bare.name]), toolCount(withTools[0])],
 };
 // 3 and 6. subject order
 for (const [key, ids] of [["two", [105, 134]], ["transport", [1, 42, 77, 109, 221]]]) {

@@ -378,8 +378,8 @@ def figure_5_1(n: dict[str, Any]) -> str:
             rows += [[esc(KIND_LABELS[k]), esc(_num(by[k]))] for k in ordered]
     ask = sum(by[k] for k in ASK)
     title = (
-        f"Figure 5-1: {_num(ask)} of {_num(n['uses'])} uses needed a press office "
-        "or a records request"
+        f"Figure 5-1: {_num(ask)} of {_num(n['uses'])} uses went to a press office "
+        "or a records request channel"
     )
     visual = (
         '<div class="fig-split"><div class="fig-main">'
@@ -602,10 +602,12 @@ def figure_7_2(n: dict[str, Any]) -> str:
         for name, label in SPLITS
     ]
     total = ["Total"] + [esc(_num(sum(n["split"][key].values()))) for key, _ in VARIANTS]
-    every = n["split"]["with"]["every"]
+    # The caption gives both versions, since the switch changes the squares.
+    every, every_without = (n["split"][key]["every"] for key, _ in VARIANTS)
+    verb = "has" if every == 1 else "have"
     title = (
-        f"Figure 7-2: In only {_num(every)} of {_num(n['stories'])} stories, every use has a tool "
-        "that says it covers it"
+        f"Figure 7-2: Only {_num(every)} of {_num(n['stories'])} stories {verb} every use on a "
+        f"source that a tool says it covers ({_num(every_without)} without {AUTHOR_TOOL})"
     )
     return _figure(
         "figure-7-2",

@@ -81,6 +81,7 @@ const set = (w, node, v) => {
     const a = tr.querySelector("th a");
     return {
       id: tr.id,
+      first: tr.cells[0] ? tr.cells[0].tagName : null,
       headline: text(tr.querySelector("th")),
       href: a ? a.getAttribute("href") : null,
       target: a ? a.getAttribute("target") : null,

@@ -1054,7 +1054,7 @@ function renderTools(data) {
 
 // ---- Dataset page -----------------------------------------------------------
 // The stories that used government records, in story number order: the
-// outlet, the headline linked to the story, each award, whether the story is
+// headline linked to the story, the outlet, each award, whether the story is
 // about San Francisco or partly about it, how many government sources it used
 // and its one-sentence summary. The search covers the headline, the outlet
 // and the summary.
@@ -1078,8 +1078,8 @@ function renderStories(data) {
     const headline = str(story.headline) || str(story.title);
     const awards = objects(story.awards).map(awardLine);
     const node = el("tr", { class: "story-row", id: `story-${str(story.id)}` },
-      cell("Outlet", null, str(story.outlet)),
       el("th", { scope: "row" }, story.url ? safeLink(story.url, headline) : headline),
+      cell("Outlet", null, str(story.outlet)),
       cell("Awards", null, awards.length ? el("ul", { class: "awards" }, awards.map((line) => el("li", null, line))) : null),
       cell("About San Francisco", null, lookup(ABOUT_LABELS, story.about_city) || str(story.about_city)),
       cell("Government sources", { class: "num" }, String(objects(story.uses).length)),

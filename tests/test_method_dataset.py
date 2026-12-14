@@ -173,6 +173,29 @@ def test_method_text_states_the_stories_records_and_sources_as_the_data_counts_t
     assert f"5. The {records} records come from {len(POINTS)} sources" in text
 
 
+def test_method_step_2_states_the_order_of_the_place_labels(site):
+    step = words(site["/method"].split('id="step-2"', 1)[1].split("</section>", 1)[0])
+    assert (
+        "I checked each entry in this order. If the title has a place name, I used that place "
+        "and labeled the entry “sure”. If the title has no place name, I looked at the outlet. "
+        "If the outlet is the local outlet of one city, I used that city and labeled the entry "
+        "“sure”. If the outlet covers a metro area, I used the city in its name and labeled the "
+        "entry “suspected”. The result: "
+    ) in step
+    assert "or the outlet is" not in step
+
+
+def test_method_and_dataset_headings_sit_one_step_above_the_text(site):
+    # Each h2 on these two pages is a whole sentence, so it is smaller than on
+    # How to start, which keeps the larger size.
+    assert '<main class="wrap start method">' in site["/method"]
+    assert '<main class="wrap start dataset">' in site["/dataset"]
+    rule = STYLE.split(".start.method .part > h2, .start.dataset .part > h2 {", 1)[1]
+    rule = rule.split("}", 1)[0]
+    assert "clamp(1.25rem, 1.1rem + 0.6vw, 1.375rem)/1.3" in rule
+    assert ".start h2 { margin: 0 0 14px; font: 800 clamp(26px, 3.4vw, 34px)/1.12" in STYLE
+
+
 def test_method_text_states_the_two_findings_on_sources_as_the_data_counts_them(site):
     text = words(site["/method"])
     n = len(STORIES)
@@ -380,9 +403,13 @@ def test_figure_5_1_counts_uses_by_how_a_reporter_gets_them(site):
     assert widths == pytest.approx([100 * v / len(USES) for v in bar], abs=0.001)
     ask = sum(USES_BY_KIND[k] for k in ASK)
     stories = len({sid for sid, name in USES if kind(name) in ASK})
+    # The caption uses the same words as the finding in the text.
     assert (
-        f"Figure 5-1: {ask} of {len(USES)} uses needed a press office or a records request" in part
-    )
+        f"Figure 5-1: {ask} of {len(USES)} uses went to a press office or a records request "
+        "channel</figcaption>"
+    ) in part
+    finding = f"{ask} ({pct(ask, len(USES))}%) went to a press office or a records request channel."
+    assert finding in words(site["/method"])
     assert f'<span class="stat-n">{stories} of {len(STORIES)} stories</span>' in part
 
 
@@ -471,8 +498,30 @@ def test_figure_7_2_counts_stories_by_how_many_uses_a_tool_covers(site):
         assert variant.count('<span class="sq c-blue">') == tally["every"]
         assert variant.count('<span class="sq c-blue-light">') == tally["some"]
         assert variant.count('<span class="sq c-pale">') == tally["none"]
-    every = tallies["with"]["every"]
-    assert f"Figure 7-2: In only {every} of {len(STORIES)} stories, every use has a tool" in part
+    # The caption gives the count with and without OpenCivicQuery, as the
+    # squares change with the switch.
+    every, every_wo = tallies["with"]["every"], tallies["without"]["every"]
+    assert every != every_wo
+    assert (
+        f"Figure 7-2: Only {every} of {len(STORIES)} stories have every use on a source that a "
+        f"tool says it covers ({every_wo} without OpenCivicQuery)</figcaption>"
+    ) in part
+
+
+def test_figure_7_2_caption_counts_both_versions_from_the_data():
+    from app.figures import count, figure_7_2
+
+    n = count(DATA)
+    stories = n["stories"]
+    n["split"] = {
+        "with": {"every": 1, "some": stories - 1, "none": 0},
+        "without": {"every": 0, "some": stories - 1, "none": 1},
+    }
+    part = figure_7_2(n)
+    assert (
+        f"Figure 7-2: Only 1 of {stories} stories has every use on a source that a tool says it "
+        "covers (0 without OpenCivicQuery)</figcaption>"
+    ) in part
 
 
 def test_figure_switches_are_labelled_radio_groups_with_one_version_shown(site):
@@ -784,9 +833,10 @@ def test_figure_switches_show_the_version_picked(browser):
 def test_story_list_has_every_story_with_its_awards_place_and_sources(browser):
     shown = browser["dataset"]
     assert shown["fetches"] == 1
+    # The name comes first, as on Sources and Tools.
     assert shown["head"] == [
-        "Outlet",
         "Story",
+        "Outlet",
         "Awards",
         "About San Francisco",
         "Government sources",
@@ -796,6 +846,7 @@ def test_story_list_has_every_story_with_its_awards_place_and_sources(browser):
     assert shown["labelErrors"] == []
     assert [row["id"] for row in shown["rows"]] == [f"story-{s['id']}" for s in STORIES]
     for row, story in zip(shown["rows"], STORIES, strict=True):
+        assert row["first"] == "TH", story["id"]
         assert row["headline"] == story["headline"], story["id"]
         assert (row["href"], row["target"], row["rel"]) == (
             story["url"],

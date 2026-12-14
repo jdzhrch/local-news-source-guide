@@ -1289,7 +1289,7 @@ Where to get it: Contact the San Francisco Police Department press office and as
 Kind: court | Level: city | Used by 3 stories: 156, 272, 418
 Where to get it: Find it online at https://sf.courts.ca.gov/online-services/case-information; UniCourt (https://unicourt.com), a paid outside service, says it offers these records.
 Tools that name this source: CourtListener; Docket Alarm; UniCourt
-Stated limits: CourtListener: CourtListener’s own list of courts marks this one as not in use and counts 375 items for it.
+Stated limits: CourtListener: current records from this court, which CourtListener’s court list marks as not in use, with 375 items for it
 
 ### San Francisco Unified School District website
 Kind: agency website | Level: city | Used by 3 stories: 291, 324, 410
@@ -1330,7 +1330,7 @@ Kind: court | Level: state | Used by 2 stories: 134, 272
 Where to get it: Find it online at https://appellatecases.courtinfo.ca.gov/search.cfm?dist=1; CourtListener (API serves California appellate opinions) (https://www.courtlistener.com/help/api/), a free outside service, says it offers these records and Westlaw and Lexis (commercial case law) (https://legal.thomsonreuters.com/en/westlaw), a paid outside service, says it offers these records.
 Tools that name this source: CourtListener; courtlistener-mcp-server (cyanheads); Docket Alarm; UniCourt
 Tools that say they cover this kind of source: courtlistener-mcp (DefendTheDisabled)
-Stated limits: courtlistener-mcp-server (cyanheads): The court list in the code marks this court’s identifier as inactive.
+Stated limits: courtlistener-mcp-server (cyanheads): current records from this court, whose identifier the court list in its code marks as inactive
 
 ### California Department of Finance website
 Kind: agency website | Level: state | Used by 2 stories: 126, 232
@@ -1644,7 +1644,7 @@ Where to get it: Contact the Office of U.S. Representative Nancy Pelosi press of
 Kind: court | Level: other local | Used by 1 story: 194
 Where to get it: Find it online at https://www.riverside.courts.ca.gov/; UniCourt and Trellis (paid case data) (https://unicourt.com/), a paid outside service, says it offers these records.
 Tools that name this source: CourtListener; Docket Alarm; UniCourt
-Stated limits: CourtListener: CourtListener’s own list of courts marks this one as not in use and counts no items for it.
+Stated limits: CourtListener: current records from this court, which CourtListener’s court list marks as not in use, with no items for it
 
 ### San Francisco Airport Commission meetings
 Kind: meetings | Level: city | Used by 1 story: 188
@@ -1882,7 +1882,7 @@ Where to get it: Contact the San Mateo County District Attorney’s Office press
 Kind: court | Level: other local | Used by 1 story: 315
 Where to get it: Find it online at https://www.sanmateocourt.org/; UniCourt and Trellis (paid case data) (https://unicourt.com/), a paid outside service, says it offers these records.
 Tools that name this source: court-scraper; CourtListener; Docket Alarm; UniCourt
-Stated limits: CourtListener: CourtListener’s own list of courts marks this one as not in use and counts no items for it.
+Stated limits: CourtListener: current records from this court, which CourtListener’s court list marks as not in use, with no items for it
 
 ### Social Security Administration records requests
 Kind: records request | Level: federal | Used by 1 story: 126
@@ -1892,7 +1892,7 @@ Where to get it: The Social Security Administration does not release one person�
 Kind: court | Level: other local | Used by 1 story: 152
 Where to get it: Find it online at https://www.lacourt.ca.gov/; UniCourt (https://unicourt.com/), a paid outside service, says it offers these records.
 Tools that name this source: CourtListener; Docket Alarm; UniCourt
-Stated limits: CourtListener: CourtListener’s own list of courts marks this one as not in use and counts no items for it.
+Stated limits: CourtListener: current records from this court, which CourtListener’s court list marks as not in use, with no items for it
 
 ### Supreme Court of California
 Kind: court | Level: state | Used by 1 story: 238

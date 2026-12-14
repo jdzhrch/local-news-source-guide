@@ -8098,7 +8098,7 @@
    "tool_limits": [
     {
      "tool": "CourtListener",
-     "excludes": "CourtListener’s own list of courts marks this one as not in use and counts 375 items for it."
+     "excludes": "current records from this court, which CourtListener’s court list marks as not in use, with 375 items for it"
     }
    ]
   },
@@ -8318,7 +8318,7 @@
    "tool_limits": [
     {
      "tool": "courtlistener-mcp-server (cyanheads)",
-     "excludes": "The court list in the code marks this court’s identifier as inactive."
+     "excludes": "current records from this court, whose identifier the court list in its code marks as inactive"
     }
    ]
   },
@@ -9881,7 +9881,7 @@
    "tool_limits": [
     {
      "tool": "CourtListener",
-     "excludes": "CourtListener’s own list of courts marks this one as not in use and counts no items for it."
+     "excludes": "current records from this court, which CourtListener’s court list marks as not in use, with no items for it"
     }
    ]
   },
@@ -11037,7 +11037,7 @@
    "tool_limits": [
     {
      "tool": "CourtListener",
-     "excludes": "CourtListener’s own list of courts marks this one as not in use and counts no items for it."
+     "excludes": "current records from this court, which CourtListener’s court list marks as not in use, with no items for it"
     }
    ]
   },
@@ -11086,7 +11086,7 @@
    "tool_limits": [
     {
      "tool": "CourtListener",
-     "excludes": "CourtListener’s own list of courts marks this one as not in use and counts no items for it."
+     "excludes": "current records from this court, which CourtListener’s court list marks as not in use, with no items for it"
     }
    ]
   },

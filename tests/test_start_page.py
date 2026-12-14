@@ -187,6 +187,18 @@ def test_each_part_has_the_same_shape(start):
         assert text.index('class="before-title"') < min(marks)[0]
 
 
+def test_service_and_code_steps_open_the_tool_then_its_official_website(start):
+    # A tool's name on the Tools page opens its row, and the row ends with the
+    # tool's website under the label the script writes.
+    assert 'label("Official website: ")' in (STATIC / "app.js").read_text(encoding="utf-8")
+    for part_id, noun in (("service", "service"), ("open-source-code", "tool")):
+        first = re.search(r'<ol class="steps">\s*<li>(.*?)</li>', part(start.text, part_id), re.S)
+        assert plain(first.group(1)).startswith(
+            f"In the Tools list, click the {noun}’s name to open it. "
+            "Then follow its Official website link."
+        ), part_id
+
+
 def test_connector_part_links_to_the_session_and_holds_no_walkthrough(start):
     text = part(start.text, "ai-connector")
     assert f'<a href="{SESSION}">One real session with OpenCivicQuery</a>' in text

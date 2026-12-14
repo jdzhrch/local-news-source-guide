@@ -247,9 +247,16 @@ def test_tools_page_states_a_first_step_for_each_type(site):
     assert all(text.rstrip().endswith(".") for text, _ in steps)
 
 
-def test_old_home_page_addresses_lead_to_the_new_pages():
-    moved = re.search(r"const MOVED = \{([^}]*)\}", SCRIPT).group(1)
-    assert dict(re.findall(r'"(#\w+)": "(/\w+)"', moved)) == {
-        "#stories": "/sources",
-        "#tools": "/tools",
-    }
+@pytest.mark.parametrize(
+    ("path", "count"), [("/sources", "source-count"), ("/tools", "tool-count")]
+)
+def test_the_count_above_each_table_is_a_status_a_screen_reader_announces(site, path, count):
+    assert f'<p id="{count}" class="count" role="status"></p>' in site[path]
+
+
+def test_each_source_name_and_tool_name_is_used_once_in_the_data():
+    # The pages find a source or a tool by its name, so a second one of the
+    # same name would send links and coverage to the wrong row.
+    for key in ("entry_points", "tools"):
+        names = [item["name"] for item in DATA[key]]
+        assert sorted({name for name in names if names.count(name) > 1}) == [], key

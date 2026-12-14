@@ -1,6 +1,7 @@
 """The Sources and Tools pages, run in jsdom under Node against the real data
 file: every row and every opened row checked against the data, the filters,
-the type buttons, and links between the two pages.
+the type buttons, and links between the two pages. Also the home page, which
+sends its old addresses on to these pages.
 
 Needs Node and jsdom, like tests/test_card.py, and is skipped without them.
 """
@@ -121,6 +122,50 @@ def test_source_search_reaches_the_stories_and_combines_with_the_type(pages):
     assert pages["sources"]["searchAndKind"] == [
         n for n in found["names"] if SHOWN[n]["kind"] == "press office"
     ]
+
+
+def test_source_search_reaches_what_each_tool_leaves_out(pages):
+    searches = pages["sources"]["limitSearch"]
+    assert len(searches) == sum(len(p.get("tool_limits") or []) for p in DATA["entry_points"])
+    # An opened source shows what a tool leaves out only beside a tool it lists.
+    listed = [s for s in searches if s["tool"] in tools_of(POINTS[s["source"]])]
+    assert listed
+    for search in listed:
+        assert shown_name(search["source"]) in search["found"], search
+
+
+def test_source_search_reaches_how_each_story_got_its_records(pages):
+    searches = pages["sources"]["obtainedSearch"]
+    assert {s["raw"] for s in searches} >= {"told to reporter", "archive visit"}
+    for search in searches:
+        expected = {
+            shown_name(point["name"])
+            for point in DATA["entry_points"]
+            for story_id in point["stories"]
+            for use in STORIES[story_id]["uses"]
+            if use["entry_point"] == point["name"]
+            for record in use["sources"]
+            if isinstance(record, dict) and record.get("obtained") == search["raw"]
+        }
+        assert expected, search["raw"]
+        assert expected <= set(search["found"]), search["words"]
+
+
+def test_filters_announce_the_count_and_leave_focus_on_the_control(pages):
+    assert pages["sources"]["afterTyping"] == {"focused": True, "role": "status"}
+    assert all(b["focused"] for b in pages["tools"]["byType"])
+    assert pages["tools"]["priceFocused"] is True
+    assert pages["tools"]["countRole"] == "status"
+
+
+@pytest.mark.parametrize("page", ["sources", "tools"])
+def test_every_cell_holds_its_column_name_for_a_narrow_screen(pages, page):
+    assert pages[page]["labelErrors"] == []
+
+
+@pytest.mark.parametrize(("page", "key"), [("sources", "entry_points"), ("tools", "tools")])
+def test_a_name_like_another_rows_opened_row_keeps_every_id_unique(pages, page, key):
+    assert pages["detailNames"][page] == {"rows": len(DATA[key]) + 1, "duplicates": []}
 
 
 def test_every_source_name_is_a_button_that_opens_the_row_under_it(pages):
@@ -246,12 +291,28 @@ def test_a_link_to_a_tool_row_opens_it(pages):
     assert pages["toolHash"] == {"expanded": "true", "focused": True}
 
 
-def test_links_between_the_two_pages_all_find_their_row(pages):
+def test_links_between_the_two_pages_open_the_row_they_name(pages):
     links = pages["crossLinks"]
-    assert links["broken"] == []
+    assert links["wrong"] == []
     claims = sum(len(tools_of(p)) for p in DATA["entry_points"] if p["kind"] != "unidentifiable")
     assert links["toTools"] == claims
     assert links["toSources"] == sum(len(tools_of(p)) for p in DATA["entry_points"])
+    assert len(links["followed"]) == 2
+    for followed in links["followed"]:
+        assert followed["opened"] == [followed["words"]], followed
+
+
+def test_old_home_page_addresses_lead_to_the_new_pages(pages):
+    # Each entry is where the page went and whether it replaced the address.
+    assert pages["moved"] == {
+        "load": {
+            "#stories": [["/sources", True]],
+            "#tools": [["/tools", True]],
+            "#ask": [],
+            "": [],
+        },
+        "inPage": {"#ask": [], "#tools": [["/tools", True]], "#stories": [["/sources", True]]},
+    }
 
 
 def test_card_labels_name_the_same_types_as_the_tools_page(pages):

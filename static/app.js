@@ -782,11 +782,14 @@ function pointName(point) {
 // On the Sources and Tools pages each row's name is a button. It opens a
 // second row under it with more about that source or tool, built the first
 // time it opens. A link from the other page, such as /tools#tool-courtlistener,
-// opens that row when the page loads.
+// opens that row when the page loads. The opened row's id starts with
+// "detail-", a start no row's own id has, so a name such as "X detail" can
+// never take the id of the row that X opens.
 
 function opener(id, name, columns, build) {
-  const detail = el("tr", { class: "detail-row", id: `${id}-detail`, hidden: true });
-  const button = el("button", { type: "button", class: "toggle", "aria-expanded": "false", "aria-controls": `${id}-detail` }, name);
+  const detailId = `detail-${id}`;
+  const detail = el("tr", { class: "detail-row", id: detailId, hidden: true });
+  const button = el("button", { type: "button", class: "toggle", "aria-expanded": "false", "aria-controls": detailId }, name);
   const open = (state) => {
     if (state && !detail.firstChild) detail.append(el("td", { colspan: String(columns) }, build()));
     detail.hidden = !state;
@@ -809,6 +812,15 @@ function openFromHash(rows, showAll) {
 
 // The stories in the data file that used an entry point, in the data's order.
 const storiesOf = (point) => list(point.stories).map((id) => guide.data.stories.get(id)).filter(Boolean);
+
+// A cell of the Sources or Tools table. On a narrow screen the table's head
+// is hidden and the cells of a row stack, so each cell starts with its
+// column's name as text of its own, which the style sheet shows only there.
+// A screen reader then reads the name with the value, as a sighted reader
+// sees it.
+function cell(column, attrs, ...children) {
+  return el("td", { ...attrs, "data-label": column }, el("span", { class: "cell-label" }, column), ...children);
+}
 
 // ---- Sources page -----------------------------------------------------------
 // One row per entry point: name, type, where to get it, how many stories used
@@ -874,16 +886,24 @@ function sourceDetail(point) {
     point.kind === "unidentifiable" && !pointTools(point).length ? null : toolGroups(point));
 }
 
-// Search covers everything a source shows once opened.
+// Search covers what a source's row shows and what it shows once it opens:
+// its stories, what each needed, each record with how the story got it, and
+// its tools with what each tool's own pages say it leaves out.
 function sourceText(point) {
   const name = str(point.name);
-  const parts = [pointName(point), lookup(KIND_LABELS, point.kind), lookup(LEVEL_LABELS, point.level), point.how_to_get, ...pointTools(point)];
+  const tools = pointTools(point);
+  const limits = limitsOf(point);
+  const parts = [pointName(point), lookup(KIND_LABELS, point.kind), lookup(LEVEL_LABELS, point.level), point.how_to_get,
+    ...tools, ...tools.flatMap((tool) => limits.get(tool) || [])];
   for (const story of storiesOf(point)) {
     parts.push(story.headline, story.title, story.outlet);
     for (const use of objects(story.uses)) {
       if (str(use.entry_point) !== name) continue;
       parts.push(...list(use.needs));
-      for (const record of list(use.sources)) parts.push(isObject(record) ? record.source : record);
+      for (const record of list(use.sources)) {
+        const item = isObject(record) ? record : { source: record };
+        parts.push(item.source, lookup(OBTAINED_LABELS, item.obtained));
+      }
     }
   }
   return parts.map(str).join(" ").toLowerCase();
@@ -901,11 +921,11 @@ function renderSources(data) {
     const toggle = opener(id, pointName(point), 5, () => sourceDetail(point));
     const kindText = [lookup(KIND_LABELS, point.kind) || str(point.kind), lookup(LEVEL_LABELS, point.level)].filter(Boolean).join(", ");
     const node = el("tr", { class: "source-row", id },
-      el("th", { scope: "row", "data-label": "Source" }, toggle.button),
-      el("td", { "data-label": "Type" }, kindText),
-      el("td", { "data-label": "Where to get it" }, point.how_to_get ? routeOf(str(point.how_to_get)) : null),
-      el("td", { class: "num", "data-label": "Stories that used it" }, String(used)),
-      el("td", { class: "num", "data-label": "Tools that say they cover it" }, String(pointTools(point).length)));
+      el("th", { scope: "row" }, toggle.button),
+      cell("Type", null, kindText),
+      cell("Where to get it", null, point.how_to_get ? routeOf(str(point.how_to_get)) : null),
+      cell("Stories that used it", { class: "num" }, String(used)),
+      cell("Tools that say they cover it", { class: "num" }, String(pointTools(point).length)));
     return { id, node, toggle, point, used, name: pointName(point), kind: str(point.kind), text: sourceText(point) };
   });
   rows.sort((a, b) => unnamed(a.point) - unnamed(b.point) || b.used - a.used || a.name.localeCompare(b.name));
@@ -983,14 +1003,14 @@ function renderTools(data) {
       el("p", null, label("Places: "), str(tool.places)),
       period && period !== "not stated" ? el("p", null, label("Period: "), period) : null);
     const node = el("tr", { class: "tool-row", id },
-      el("th", { scope: "row", "data-label": "Tool" }, toggle.button,
+      el("th", { scope: "row" }, toggle.button,
         status ? el("span", { class: "tool-status" }, status) : null),
-      el("td", { "data-label": "Type" }, lookup(TOOL_KIND_LABELS, tool.kind) || str(tool.kind)),
-      el("td", { "data-label": "Price" }, capitalize(category),
+      cell("Type", null, lookup(TOOL_KIND_LABELS, tool.kind) || str(tool.kind)),
+      cell("Price", null, capitalize(category),
         PLAIN_PRICES.has(rawPrice.trim().toLowerCase()) ? null : el("span", { class: "price-detail" }, rawPrice)),
-      el("td", { "data-label": "What the tool says it covers" }, covers),
-      el("td", { "data-label": "What it gives" }, lookup(GIVES_LABELS, tool.gives) || str(tool.gives)),
-      el("td", { "data-label": "Works with AI assistants" }, lookup(AI_LABELS, tool.ai_interface) || str(tool.ai_interface)));
+      cell("What the tool says it covers", null, covers),
+      cell("What it gives", null, lookup(GIVES_LABELS, tool.gives) || str(tool.gives)),
+      cell("Works with AI assistants", null, lookup(AI_LABELS, tool.ai_interface) || str(tool.ai_interface)));
     const text = [name, tool.record_types, tool.places, period, category, rawPrice, status,
       lookup(TOOL_KIND_LABELS, tool.kind), lookup(GIVES_LABELS, tool.gives), lookup(AI_LABELS, tool.ai_interface)].map(str).join(" ").toLowerCase();
     return { id, node, toggle, text, price: category, kind: str(tool.kind) };
@@ -1054,17 +1074,22 @@ async function loadData(renders) {
 }
 
 // The home page's old Stories and Tools tabs are pages of their own now, so
-// links made before the move go to the new pages.
+// links made before the move go to the new pages: when the home page loads
+// with one of the old addresses, and when a link within the open home page
+// changes the address to one. Returns whether the page is leaving.
 const MOVED = { "#stories": "/sources", "#tools": "/tools" };
+
+function leaveIfMoved() {
+  const moved = lookup(MOVED, location.hash);
+  if (moved) location.replace(moved);
+  return Boolean(moved);
+}
 
 function init() {
   const renders = [];
   if (document.getElementById("ask-form")) {
-    const moved = lookup(MOVED, location.hash);
-    if (moved) {
-      location.replace(moved);
-      return Promise.resolve();
-    }
+    if (leaveIfMoved()) return Promise.resolve();
+    window.addEventListener("hashchange", leaveIfMoved);
     setupAsk();
     updateCounter();
   }

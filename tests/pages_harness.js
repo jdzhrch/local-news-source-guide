@@ -1,22 +1,50 @@
-// The Sources and Tools pages, run in jsdom under Node against the real data
-// file. Prints what each page shows as JSON for tests/test_list_pages.py.
+// The Sources and Tools pages, and the home page's old addresses, run in
+// jsdom under Node against the real data file. Prints what each page shows
+// as JSON for tests/test_list_pages.py.
 const fs = require("fs");
 const { JSDOM } = require(process.env.JSDOM_REQUIRE);
+const idl = require(`${process.env.JSDOM_REQUIRE}/lib/jsdom/living/generated/utils.js`);
 const R = process.env.ROOT;
 const data = JSON.parse(fs.readFileSync(R + "/static/data/guide-data.json", "utf8"));
 const script = fs.readFileSync(R + "/static/app.js", "utf8") +
-  "\nwindow.__x = { init, renderMatch, rowIds };";
+  "\nwindow.__x = { init, renderMatch, rowIds, OBTAINED_LABELS };";
+
+// jsdom loads no other page, and a script cannot replace its location
+// object, so the harness reaches the object's implementation and notes each
+// address a page tries to leave for, with whether it replaces the current
+// one. A change of the part after "#" goes ahead as before. A newer jsdom
+// that renames this stops the harness instead of letting a test pass.
+function watchLeaving(w) {
+  const impl = idl.implForWrapper(w.location);
+  if (!impl || typeof impl._locationObjectNavigate !== "function") {
+    throw new Error("jsdom changed: the harness cannot see where a page goes");
+  }
+  const original = impl._locationObjectNavigate;
+  const left = [];
+  impl._locationObjectNavigate = function (url, flags = {}) {
+    const path = `/${url.path.join("/")}`;
+    if (path === w.location.pathname && `?${url.query || ""}` === (w.location.search || "?")) {
+      return original.call(this, url, flags);
+    }
+    left.push([path, flags.replacement === true]);
+    return undefined;
+  };
+  return left;
+}
 
 // One page as the server makes it, with a stand-in masthead. The script goes
-// in after the page has loaded, so only the call below starts it.
-async function open(page, hash = "") {
+// in after the page has loaded, so only the call below starts it. The home
+// page is "index", at "/".
+async function open(page, { hash = "", pageData = data } = {}) {
   const html = fs.readFileSync(`${R}/templates/${page}.html`, "utf8")
     .replace("{{MASTHEAD}}", '<header><p><a href="/" class="home">Guide</a></p></header>')
     .replace(/\{\{[A-Z_]+\}\}/g, "1").replace(/<script[^>]*><\/script>/, "");
-  const dom = new JSDOM(html, { runScripts: "dangerously", url: `http://localhost/${page}${hash}` });
+  const path = page === "index" ? "" : page;
+  const dom = new JSDOM(html, { runScripts: "dangerously", url: `http://localhost/${path}${hash}` });
   const w = dom.window;
   if (w.document.readyState !== "complete") await new Promise((done) => w.addEventListener("load", done));
-  w.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve(JSON.parse(JSON.stringify(data))) });
+  w.__left = watchLeaving(w);
+  w.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve(JSON.parse(JSON.stringify(pageData))) });
   const sc = w.document.createElement("script");
   sc.textContent = script;
   w.document.head.append(sc);
@@ -25,6 +53,22 @@ async function open(page, hash = "") {
 }
 
 const text = (node) => (node ? node.textContent : null);
+// What a table cell shows beside its column's name, which the cell also holds
+// for a narrow screen.
+const value = (td) => (td ? [...td.childNodes]
+  .filter((n) => !(n.nodeType === 1 && n.classList.contains("cell-label"))).map((n) => n.textContent).join("") : null);
+// Each cell's own column name against the table's head, for every row: the
+// row's name cell has none, every other cell starts with its column's name.
+function labelErrors(doc, rowSelector) {
+  const head = [...doc.querySelectorAll("table.list thead th")].map(text);
+  return [...doc.querySelectorAll(rowSelector)].flatMap((tr) => [...tr.cells].flatMap((c, i) => {
+    const first = c.firstElementChild;
+    const own = first && first.classList.contains("cell-label") ? first.textContent : null;
+    const wanted = c.tagName === "TH" ? null : head[i];
+    return own === wanted && c.querySelectorAll(".cell-label").length === (wanted ? 1 : 0) ? [] : [[tr.id, i, own, wanted]];
+  }));
+}
+const wait = () => new Promise((done) => setTimeout(done, 20));
 const links = (root, sel) => [...root.querySelectorAll(sel)].map((a) => [a.textContent, a.getAttribute("href")]);
 const set = (w, node, value) => {
   node.value = value;
@@ -49,12 +93,13 @@ function openAll(node) {
   const sourceCells = (tr) => ({
     id: tr.id,
     name: text(tr.querySelector("th button.toggle")),
-    type: text(tr.querySelector('td[data-label="Type"]')),
-    where: text(tr.querySelector('td[data-label="Where to get it"]')),
-    stories: text(tr.querySelector('td[data-label="Stories that used it"]')),
-    tools: text(tr.querySelector('td[data-label="Tools that say they cover it"]')),
+    type: value(tr.querySelector('td[data-label="Type"]')),
+    where: value(tr.querySelector('td[data-label="Where to get it"]')),
+    stories: value(tr.querySelector('td[data-label="Stories that used it"]')),
+    tools: value(tr.querySelector('td[data-label="Tools that say they cover it"]')),
   });
   const sources = { count: text(sd.querySelector("#source-count")), rows: sourceRows().map(sourceCells) };
+  sources.labelErrors = labelErrors(sd, "#source-rows > tr.source-row");
   // Within the same count, names follow the page's own comparison.
   const names = sources.rows.map((r) => r.name);
   sources.tiesInOrder = sources.rows.every((r, i) => i === 0 || sources.rows[i - 1].stories !== r.stories ||
@@ -79,6 +124,22 @@ function openAll(node) {
   set(s, kind, "press office");
   sources.searchAndKind = sourceRows().map((tr) => sourceCells(tr).name);
   set(s, kind, "");
+  // A search for what a tool's own pages say it leaves out, in the data's
+  // own words, finds the source it is about.
+  sources.limitSearch = data.entry_points.flatMap((point) => (point.tool_limits || []).map((limit) => {
+    set(s, search, limit.excludes);
+    return { source: point.name, tool: limit.tool, excludes: limit.excludes, found: sourceRows().map((tr) => sourceCells(tr).name) };
+  }));
+  // A search for the words an opened row shows for how a story got a record
+  // finds every source with such a record.
+  sources.obtainedSearch = Object.entries(s.__x.OBTAINED_LABELS).map(([raw, words]) => {
+    set(s, search, words);
+    return { raw, words, found: sourceRows().map((tr) => sourceCells(tr).name) };
+  });
+  // The count says how many rows a search leaves, and focus stays in the box.
+  search.focus();
+  set(s, search, "court");
+  sources.afterTyping = { focused: sd.activeElement === search, role: sd.querySelector("#source-count").getAttribute("role") };
   set(s, search, "");
   // Open and close the first row, then open every row.
   const first = sourceRows()[0];
@@ -111,7 +172,7 @@ function openAll(node) {
   const sourcePageIds = [...sd.querySelectorAll("[id]")].map((node) => node.id);
   sources.duplicateIds = sourcePageIds.filter((id, i) => sourcePageIds.indexOf(id) !== i);
   out.sources = sources;
-  const hashed = await open("sources", "#source-congress-gov");
+  const hashed = await open("sources", { hash: "#source-congress-gov" });
   const target = hashed.document.getElementById("source-congress-gov");
   out.sourceHash = {
     expanded: target.querySelector("button.toggle").getAttribute("aria-expanded"),
@@ -129,23 +190,31 @@ function openAll(node) {
       id: tr.id,
       name: text(tr.querySelector("th button.toggle")),
       linksInName: tr.querySelectorAll("th a").length,
-      type: text(tr.querySelector('td[data-label="Type"]')),
+      type: value(tr.querySelector('td[data-label="Type"]')),
     })),
   };
+  tools.labelErrors = labelErrors(td, "#tool-rows > tr.tool-row");
   const buttons = [...td.querySelectorAll("button.type-button")];
   const pressed = () => buttons.map((b) => b.getAttribute("aria-pressed"));
   tools.pressedAtStart = pressed();
   tools.byType = buttons.map((button) => {
+    button.focus();
     button.click();
     return { kind: button.dataset.kind, label: text(button), count: text(td.querySelector("#tool-count")),
-      types: [...new Set(toolRows().map((tr) => text(tr.querySelector('td[data-label="Type"]'))))], pressed: pressed() };
+      types: [...new Set(toolRows().map((tr) => value(tr.querySelector('td[data-label="Type"]'))))], pressed: pressed(),
+      focused: td.activeElement === button };
   });
   // A type and a price together.
   buttons.find((b) => b.dataset.kind === "service").click();
-  set(t, td.querySelector("#tool-price"), "free");
-  tools.serviceFree = toolRows().map((tr) => [text(tr.querySelector('td[data-label="Type"]')),
-    tr.querySelector('td[data-label="Price"]').firstChild.textContent]);
-  set(t, td.querySelector("#tool-price"), "");
+  const priceBox = td.querySelector("#tool-price");
+  priceBox.focus();
+  set(t, priceBox, "free");
+  tools.priceFocused = td.activeElement === priceBox;
+  tools.countRole = td.querySelector("#tool-count").getAttribute("role");
+  // The price's own words come first in its cell, before any detail.
+  tools.serviceFree = toolRows().map((tr) => [value(tr.querySelector('td[data-label="Type"]')),
+    text([...tr.querySelector('td[data-label="Price"]').childNodes].find((n) => n.nodeType === 3))]);
+  set(t, priceBox, "");
   buttons.find((b) => !b.dataset.kind).click();
   tools.afterAll = text(td.querySelector("#tool-count"));
   tools.types = [...td.querySelectorAll("li.type")].map((li) => ({
@@ -182,10 +251,10 @@ function openAll(node) {
       if (part) art.append(part);
     }
     const row = toolRows().find((tr) => text(tr.querySelector("th button.toggle")) === tool.name);
-    return { kind: k, card: text(art.querySelector(".tool-head .meta")).split(", ")[0], table: text(row.querySelector('td[data-label="Type"]')) };
+    return { kind: k, card: text(art.querySelector(".tool-head .meta")).split(", ")[0], table: value(row.querySelector('td[data-label="Type"]')) };
   });
   out.tools = tools;
-  const toolHash = await open("tools", "#tool-opencivicquery");
+  const toolHash = await open("tools", { hash: "#tool-opencivicquery" });
   const toolTarget = toolHash.document.getElementById("tool-opencivicquery");
   out.toolHash = {
     expanded: toolTarget.querySelector("button.toggle").getAttribute("aria-expanded"),
@@ -197,7 +266,7 @@ function openAll(node) {
   buttons.find((b) => b.dataset.kind === "service").click();
   set(t, td.querySelector("#tool-search"), "court");
   t.location.hash = "#tool-opencivicquery";
-  await new Promise((done) => setTimeout(done, 20));
+  await wait();
   out.toolHidden = {
     shown: ocq.isConnected,
     expanded: ocq.querySelector("button.toggle").getAttribute("aria-expanded"),
@@ -207,7 +276,7 @@ function openAll(node) {
   };
   set(s, sd.querySelector("#source-kind"), "court");
   s.location.hash = "#source-congress-gov";
-  await new Promise((done) => setTimeout(done, 20));
+  await wait();
   const congress = sd.getElementById("source-congress-gov");
   out.sourceHidden = {
     shown: congress.isConnected,
@@ -217,17 +286,58 @@ function openAll(node) {
   // Names that make the same id get the first free number.
   out.ids = t.__x.rowIds("tool", ["X", "X", "X 2", "!!"]);
   out.ids = { list: out.ids.list, byName: [...out.ids.byName] };
-  // Every link from one page to a row of the other finds that row.
-  const sourceIds = new Set(sources.rows.map((r) => r.id));
-  const toolIds = new Set(tools.rows.map((r) => r.id));
-  const toTools = sources.details.flatMap((d) => [...(d.named || []), ...(d.sameKind || [])].map(([, href]) => href));
-  const toSources = tools.details.flatMap((d) => [...(d.named || []), ...(d.sameKind || [])].map(([, href]) => href));
+  // A source or tool named like another's opened row, "X detail", still
+  // leaves every id on the page used once, with every row open.
+  out.detailNames = {};
+  for (const [page, key, rowSel] of [["sources", "entry_points", "#source-rows"], ["tools", "tools", "#tool-rows"]]) {
+    const extra = JSON.parse(JSON.stringify(data));
+    const first = extra[key].find((item) => item.kind !== "unidentifiable");
+    extra[key].push({ ...first, name: `${first.name} detail` });
+    const w = await open(page, { pageData: extra });
+    for (const button of w.document.querySelectorAll(`${rowSel} button.toggle`)) button.click();
+    const ids = [...w.document.querySelectorAll("[id]")].map((node) => node.id);
+    out.detailNames[page] = {
+      rows: w.document.querySelectorAll(`${rowSel} > tr:not(.detail-row)`).length,
+      duplicates: ids.filter((id, i) => ids.indexOf(id) !== i),
+    };
+  }
+  // Every link from one page to a row of the other: the row its address
+  // names on the other page is the row of the source or tool the link's words
+  // name.
+  const sourceNames = new Map(sources.rows.map((r) => [r.id, r.name]));
+  const toolNames = new Map(tools.rows.map((r) => [r.id, r.name]));
+  const toTools = sources.details.flatMap((d) => [...(d.named || []), ...(d.sameKind || [])]);
+  const toSources = tools.details.flatMap((d) => [...(d.named || []), ...(d.sameKind || [])]);
+  const rowAt = (names, start, href) => (href.startsWith(start) ? names.get(href.slice(start.length)) : undefined);
   out.crossLinks = {
     toTools: toTools.length,
     toSources: toSources.length,
-    broken: [...toTools.filter((h) => !h.startsWith("/tools#") || !toolIds.has(h.slice(7))),
-      ...toSources.filter((h) => !h.startsWith("/sources#") || !sourceIds.has(h.slice(9)))],
+    wrong: [...toTools.filter(([words, href]) => rowAt(toolNames, "/tools#", href) !== words),
+      ...toSources.filter(([words, href]) => rowAt(sourceNames, "/sources#", href) !== words)],
   };
+  // One link each way, on the other page: it opens one row, the row the link
+  // names.
+  const follow = async (page, [words, href]) => {
+    const w = await open(page, { hash: href.slice(href.indexOf("#")) });
+    return { words, opened: [...w.document.querySelectorAll("tr > th > button.toggle[aria-expanded='true']")].map(text) };
+  };
+  out.crossLinks.followed = [await follow("tools", toTools[toTools.length - 1]),
+    await follow("sources", toSources[toSources.length - 1])];
+
+  // ---- The home page's old addresses ----
+  // On load, and when a link within the open page changes the address.
+  out.moved = { load: {}, inPage: {} };
+  for (const hash of ["#stories", "#tools", "#ask", ""]) {
+    const w = await open("index", { hash });
+    out.moved.load[hash] = w.__left;
+  }
+  const home = await open("index");
+  for (const hash of ["#ask", "#tools", "#stories"]) {
+    const before = home.__left.length;
+    home.location.hash = hash;
+    await wait();
+    out.moved.inPage[hash] = home.__left.slice(before);
+  }
   process.stdout.write(JSON.stringify(out));
 })().catch((err) => {
   process.stderr.write(String(err && err.stack ? err.stack : err));

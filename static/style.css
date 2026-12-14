@@ -118,6 +118,8 @@ button { font-family: var(--sans); cursor: pointer; }
 /* Example questions: a short row of words, each asking its full question */
 .try { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-top: 20px; }
 .try-label { font-size: 15px; color: var(--muted); }
+/* What the guide draws on, with links to Method and Dataset */
+.basis { margin: 22px 0 0; max-width: 44em; font-size: 15px; color: var(--ink-2); }
 ul.examples { flex: 1 1 14em; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
 ul.examples li { margin: 0; }
 button.example {
@@ -137,7 +139,7 @@ button.example:disabled { color: var(--muted); text-decoration-color: var(--line
 }
 #ask.asked .ask { margin-top: 0; max-width: none; }
 #ask.asked .ask textarea { font-size: 20px; font-weight: 500; }
-#ask.asked > .try { display: none; }
+#ask.asked > .try, #ask.asked > .basis { display: none; }
 
 /* The result, set directly on the page */
 .result:empty { display: none; }
@@ -339,6 +341,7 @@ table.list td.num { font-variant-numeric: tabular-nums; }
 /* Each cell's own column name, hidden while the table shows its head. The
    type table on How to start holds the same names in its own HTML. */
 table.list .cell-label, .start-types .cell-label { display: none; }
+.prose-table .cell-label { display: none; }
 .kind { display: inline-block; font-size: 13px; color: var(--muted); }
 .tool-limit { color: var(--muted); }
 
@@ -457,21 +460,133 @@ pre code { font-size: 1em; }
 }
 
 /* The three types of tool */
-.start-types { width: 100%; max-width: 72em; border-collapse: collapse; font-size: 15px; }
-.start-types th, .start-types td {
+.start-types, .prose-table { width: 100%; max-width: 72em; border-collapse: collapse; font-size: 15px; }
+.start-types th, .start-types td, .prose-table th, .prose-table td {
   text-align: left; vertical-align: top; padding: 10px 20px 10px 0; border-bottom: 1px solid var(--line);
 }
-.start-types thead th { font-size: 13px; font-weight: 600; color: var(--muted); padding-top: 0; border-bottom-color: var(--ink); }
-.start-types tbody th { font-weight: 650; min-width: 9em; }
-.start-types td:last-child, .start-types th:last-child { padding-right: 0; }
+.start-types thead th, .prose-table thead th { font-size: 13px; font-weight: 600; color: var(--muted); padding-top: 0; border-bottom-color: var(--ink); }
+.start-types tbody th, .prose-table tbody th { font-weight: 650; min-width: 9em; }
+.start-types td:last-child, .start-types th:last-child, .prose-table td:last-child, .prose-table th:last-child { padding-right: 0; }
 .start-types td:last-child { min-width: 9em; }
 
-/* Scope line and footer: quiet, at the foot of the page */
-.scope { margin-top: 64px; margin-bottom: 4px; font-size: 13px; color: var(--muted); }
-.footer { padding-bottom: 28px; font-size: 13px; color: var(--muted); }
+/* Footer: quiet, at the foot of the page */
+.footer { margin-top: 64px; padding-bottom: 28px; font-size: 13px; color: var(--muted); }
 .footer p { margin: 0; max-width: 90ch; }
 .footer ul.about { list-style: none; margin: 10px 0 0; padding: 0; max-width: 90ch; }
 .footer ul.about li { margin: 0 0 4px; }
+
+/* Method and Dataset: reading text, tables and figures in the same column */
+.start .terms { padding-left: 1.2em; }
+.prose-table { margin: 6px 0 18px; }
+.prose-table td.num { font-variant-numeric: tabular-nums; }
+.kinds-table td.num, .fig-table td.num { white-space: nowrap; }
+.prose-table tr.total > * { font-weight: 650; border-bottom-color: var(--ink); }
+.prose-table tr.group > * { font-weight: 650; }
+.fig-table tbody tr.group ~ tr.row:not(.group):not(.total) > th { font-weight: 400; padding-left: 1em; }
+.start .part.wide > .files-table { max-width: 62em; }
+.files-table code { white-space: nowrap; }
+.files-table tbody th { width: 9em; min-width: 0; }
+.mini-table { margin: 6px 0 18px; border-collapse: collapse; font-size: 14px; }
+.mini-table th, .mini-table td { text-align: left; vertical-align: top; padding: 6px 18px 6px 0; border-bottom: 1px solid var(--line); }
+.mini-table thead th { font-weight: 600; color: var(--muted); border-bottom-color: var(--ink); }
+.mini-table thead code { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+.start p.next { margin-top: 18px; font-weight: 600; }
+blockquote.citation { margin: 0 0 14px; padding: 2px 0 2px 14px; border-left: 2px solid var(--edge); overflow-wrap: anywhere; }
+blockquote.citation p { margin: 0; }
+.get-data { margin-top: 18px; }
+a.button {
+  display: inline-block; padding: 12px 20px; border-radius: 3px;
+  background: var(--blue); color: #fff; font: 600 16px/1 var(--sans); text-decoration: none;
+}
+a.button:hover { background: var(--blue-dark); color: #fff; }
+.start .part.wide, .start .part.wide > table { max-width: none; }
+.start .part.wide > h2 { max-width: 20em; }
+.start .wide .filters { margin-top: 4px; }
+table.stories-list thead th:nth-child(1) { width: 11%; }
+table.stories-list thead th:nth-child(2) { width: 22%; }
+table.stories-list thead th:nth-child(3) { width: 22%; }
+table.stories-list thead th:nth-child(4), table.stories-list thead th:nth-child(5) { width: 8%; }
+.stories-list ul.awards { list-style: none; margin: 0; padding: 0; }
+.stories-list ul.awards li { margin: 0 0 6px; }
+.stories-list ul.awards li:last-child { margin-bottom: 0; }
+.start .list-note { margin-top: 16px; color: var(--ink-2); }
+
+/* Figures: one blue for the data, greys for the rest. Marks are SVG, sized
+   by their own attributes; every number they show is also text. */
+.c-blue { --c: #1f3fd1; }
+.c-blue-mid { --c: #5f7ae0; }
+.c-blue-light { --c: #a3b2ef; }
+.c-grey { --c: #aab0b8; }
+.c-pale { --c: #e3e5e8; }
+.fig rect.mark { fill: var(--c); }
+.fig .join { stroke: var(--page); stroke-width: 2px; }
+.fig { margin: 30px 0 34px; }
+.fig-title { margin: 0 0 14px; font: 700 17px/1.35 var(--sans); max-width: 40em; }
+.fig svg { display: block; overflow: visible; }
+.fig .seg-label { font: 600 12px/1 var(--sans); font-variant-numeric: tabular-nums; }
+.fig .seg-label.on-dark { fill: #fff; }
+.fig .seg-label.on-light { fill: var(--ink); }
+.fig ul.legend { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: var(--ink-2); }
+.fig ul.legend li { display: flex; align-items: baseline; gap: 6px; margin: 0; }
+.fig .swatch { flex: none; width: 10px; height: 10px; border-radius: 2px; background: var(--c); align-self: flex-start; margin-top: 0.36em; }
+.fig-split { display: grid; grid-template-columns: minmax(0, 1fr) 10em; column-gap: 28px; align-items: start; }
+.fig-stat { margin: 0; font-size: 14px; line-height: 1.35; color: var(--ink-2); }
+.fig-stat .stat-n { display: block; margin-bottom: 4px; font: 800 26px/1.1 var(--sans); color: var(--ink); letter-spacing: -0.01em; }
+.fig-main > .legend:first-child, .fig > ul.legend { margin: 0 0 12px; }
+
+/* Figure 3: each step's count, its bar and what the step removed */
+.fig ol.funnel { list-style: none; margin: 0; padding: 0; }
+.fig li.funnel-step {
+  display: grid; grid-template-columns: 10em minmax(0, 1fr); grid-template-areas: "count bar" ". removed";
+  column-gap: 16px; align-items: center; margin: 0 0 12px;
+}
+.funnel-count { grid-area: count; margin: 0; font-size: 14px; color: var(--ink-2); }
+.funnel-n { font-weight: 750; font-size: 17px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.funnel-step > svg { grid-area: bar; }
+.funnel-removed { grid-area: removed; margin: 4px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+
+/* Horizontal bars with a name and a value: Figures 6 and 7-1 */
+.fig ul.hbars { list-style: none; margin: 0; padding: 0; }
+.fig li.hbar-row {
+  display: grid; grid-template-columns: 12em minmax(0, 1fr) 8.5em; grid-template-areas: "label bar value";
+  column-gap: 14px; align-items: center; margin: 0 0 8px; font-size: 14px;
+}
+.hbar-label { grid-area: label; color: var(--ink); }
+.hbar-value { grid-area: value; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.hbar-row > svg { grid-area: bar; }
+.fig li.hbar-total { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-weight: 650; }
+.fig li.hbar-total .hbar-value { color: var(--ink); }
+
+/* Figure 5-2: columns with their count on top */
+.fig-columns .columns { font-variant-numeric: tabular-nums; }
+.fig .col-value { font: 600 13px/1 var(--sans); fill: var(--ink); }
+.fig .col-label { font: 400 13px/1 var(--sans); fill: var(--muted); }
+.fig .baseline { stroke: #c2c6cc; stroke-width: 1px; }
+.axis-title { margin: 0; text-align: center; font-size: 13px; color: var(--muted); }
+
+/* Figure 7-2: one square per story */
+.squares { display: flex; flex-wrap: wrap; gap: 3px; max-width: 301px; margin-top: 12px; }
+.sq { width: 13px; height: 13px; border-radius: 2px; background: var(--c); }
+
+/* The switches on Figures 7-1 and 7-2 */
+.fig-controls { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0 0 14px; }
+.fig-controls[hidden] { display: none; }
+.fig-toggle { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.fig-toggle legend { float: left; margin: 0 6px 0 0; padding: 0; font-size: 13px; color: var(--muted); }
+.fig-toggle label {
+  padding: 4px 10px; border: 1px solid var(--edge); border-radius: 3px; cursor: pointer;
+  color: var(--blue); font: 600 14px/1.4 var(--sans);
+}
+.fig-toggle label:hover { border-color: var(--blue); }
+.fig-toggle input:checked + label { background: var(--ink); border-color: var(--ink); color: #fff; }
+.fig-toggle input:focus-visible + label { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* The table under each figure */
+.fig-table { margin-top: 14px; font-size: 14px; }
+.fig-table summary { cursor: pointer; color: var(--blue); font-weight: 600; width: max-content; max-width: 100%; }
+.fig-table summary:hover { color: var(--blue-dark); }
+.fig-table .prose-table { margin: 10px 0 8px; font-size: 14px; }
+.fig-note { margin: 0; color: var(--ink-2); }
 
 /* Phones */
 @media (max-width: 700px) {
@@ -528,6 +643,21 @@ pre code { font-size: 1em; }
   .detail li.place { display: block; }
   .detail li.place .uses { display: block; }
   .start .example { padding: 16px; }
+  .fig-split { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+  .fig li.funnel-step { grid-template-columns: minmax(0, 1fr); grid-template-areas: "count" "bar" "removed"; row-gap: 4px; }
+  .fig li.hbar-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label value" "bar bar"; row-gap: 4px; }
+  .fig li.hbar-total { grid-template-areas: "label value"; }
+  .fig .seg-label.tight { display: none; }
+  .mini-table { font-size: 13px; }
+  .mini-table th, .mini-table td { padding-right: 10px; }
+  .prose-table thead { display: none; }
+  .prose-table, .prose-table tbody, .prose-table tr, .prose-table th, .prose-table td { display: block; width: 100%; }
+  .prose-table { border-top: 1px solid var(--ink); }
+  .prose-table tr { border-bottom: 1px solid var(--line); padding: 10px 0; }
+  .prose-table th, .prose-table td { border: 0; padding: 2px 0; min-width: 0; }
+  .prose-table td.empty { display: none; }
+  .prose-table tr.total > * { border-bottom: 0; }
+  .files-table tbody th[scope="rowgroup"] { padding: 12px 0 2px; border-bottom: 1px solid var(--line); }
   .start-types thead { display: none; }
   .start-types, .start-types tbody, .start-types tr, .start-types th, .start-types td { display: block; width: 100%; }
   .start-types { border-top: 1px solid var(--ink); }
@@ -536,6 +666,7 @@ pre code { font-size: 1em; }
   /* The head is hidden, so each stacked value shows its column's name, which
      the cell holds as text of its own and a screen reader reads with it */
   table.list .cell-label, .start-types .cell-label { display: block; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+  .prose-table .cell-label { display: block; font-size: 12.5px; color: var(--muted); font-weight: 500; }
 }
 
 @media (prefers-reduced-motion: reduce) { .status::after { animation: none; content: "..."; } }

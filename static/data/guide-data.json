@@ -8,8 +8,8 @@
   "tools": 118,
   "tools_method": "Tool descriptions come from each tool’s own pages and documentation, read between 2026-12-01 and 2026-12-13. \"Not stated\" means the pages read did not say. Nothing about a tool was verified by using it.",
   "entry_points_by_kind": {
-   "system": 17,
-   "agency website": 68,
+   "system": 15,
+   "agency website": 70,
    "meetings": 10,
    "court": 12,
    "records request": 33,
@@ -17,8 +17,8 @@
    "unidentifiable": 19
   },
   "uses_by_kind": {
-   "system": 38,
-   "agency website": 98,
+   "system": 34,
+   "agency website": 102,
    "meetings": 18,
    "court": 19,
    "records request": 40,
@@ -1546,7 +1546,7 @@
       {
        "source": "Trump post on Truth Social, April 2025",
        "holder": "President Donald J. Trump",
-       "kind": "web page",
+       "kind": "statement",
        "obtained": "public online",
        "official_url": ""
       }
@@ -2050,21 +2050,6 @@
      ]
     },
     {
-     "entry_point": "Donald J. Trump on Truth Social",
-     "needs": [
-      "What President Trump said about immigrants getting free health care"
-     ],
-     "sources": [
-      {
-       "source": "Trump post on Truth Social",
-       "holder": "President Donald J. Trump",
-       "kind": "web page",
-       "obtained": "public online",
-       "official_url": ""
-      }
-     ]
-    },
-    {
      "entry_point": "Federal Register",
      "needs": [
       "How many people were killed and displaced by the 2001 El Salvador earthquakes"
@@ -2120,6 +2105,21 @@
        "holder": "Congressional Budget Office",
        "kind": "report or document",
        "obtained": "not stated",
+       "official_url": ""
+      }
+     ]
+    },
+    {
+     "entry_point": "Donald J. Trump on Truth Social",
+     "needs": [
+      "What President Trump said about immigrants getting free health care"
+     ],
+     "sources": [
+      {
+       "source": "Trump post on Truth Social",
+       "holder": "President Donald J. Trump",
+       "kind": "statement",
+       "obtained": "public online",
        "official_url": ""
       }
      ]
@@ -7821,7 +7821,7 @@
   },
   {
    "name": "Donald J. Trump on Truth Social",
-   "kind": "system",
+   "kind": "agency website",
    "level": "federal",
    "stories": [
     72,
@@ -9511,7 +9511,7 @@
    "paid_service_url": "",
    "tools_named": [],
    "tools_class": [],
-   "how_to_get": "File a public records request with the Internal Revenue Service.",
+   "how_to_get": "The Internal Revenue Service does not release one person’s tax returns or tax filings to the public. The story does not say how the reporter got them.",
    "tool_limits": []
   },
   {
@@ -9571,7 +9571,7 @@
    "paid_service_url": "",
    "tools_named": [],
    "tools_class": [],
-   "how_to_get": "File a public records request with the Lorain County Children Services.",
+   "how_to_get": "Lorain County Children Services does not release its case reports on a family to the public. The story does not say how the reporter got the report.",
    "tool_limits": []
   },
   {
@@ -9596,7 +9596,7 @@
   },
   {
    "name": "Mayor of San Jose on X",
-   "kind": "system",
+   "kind": "agency website",
    "level": "other local",
    "stories": [
     72
@@ -11058,7 +11058,7 @@
    "paid_service_url": "",
    "tools_named": [],
    "tools_class": [],
-   "how_to_get": "File a public records request with the Social Security Administration.",
+   "how_to_get": "The Social Security Administration does not release one person’s earnings record or its letters to that person to the public. The story does not say how the reporter got the earnings record.",
    "tool_limits": []
   },
   {
@@ -12913,7 +12913,7 @@
    "price_category": "free",
    "ai_interface": "mcp",
    "status": "operating",
-   "url": "https://github.com/jdzhrch/Open-Civic-Query"
+   "url": "https://jdzhrch.github.io/Open-Civic-Query/"
   },
   {
    "name": "OpenCorporates",

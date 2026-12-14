@@ -7,13 +7,107 @@
 <meta name="description" content="How I made this guide.">
 <link rel="preload" href="/static/fonts/SchibstedGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/static/style.css?v={{ASSET_VERSION}}">
+<script src="/static/app.js?v={{ASSET_VERSION}}" defer></script>
 </head>
 <body>
 {{MASTHEAD}}
 
-<main class="wrap start">
+<main class="wrap start method">
   <h1 class="page-title">How I made this guide</h1>
-  <p class="intro">I am still writing this page.</p>
+  <p class="intro">This guide answers one question: when you work on a story, which government records should you look for, where can you get them, and which tools say they can help? I looked for the answer in award-winning San Francisco stories. The nine steps below follow the order in which I did the work.</p>
+
+  <p>This page uses three terms:</p>
+  <ul class="terms">
+    <li><b>Government record:</b> a government document that a story names or links to, or a government statement in a story.</li>
+    <li><b>Source:</b> a place where a reporter can get one kind of government information, such as an agency’s website, a press office or a database.</li>
+    <li><b>Use:</b> when a story uses a source, that counts as one use. If a story uses several documents from the same source, it still counts as one use.</li>
+  </ul>
+
+  <section class="part" id="step-1">
+    <h2>1. A reporter on a story needs to know which government records to look for and where to get them, and more and more tools say they can help</h2>
+    <p>When reporters get a story, they often don’t know which government records can answer their questions, or where those records are. There are also more and more websites, AI connectors and open-source code, and it’s hard to tell which of them will help. I use real stories to answer both questions.</p>
+  </section>
+
+  <section class="part" id="step-2">
+    <h2>2. I started from award-winning stories: judges pick the good stories, the lists are public, and the same award data works for any city</h2>
+    <p>If I picked the good stories myself, the sample would carry my own taste. Peer judges pick the winners of journalism awards. The lists are public, so anyone can check them. The awards cover all kinds of topics and newsrooms of every size, and I didn’t filter by either when I collected them. Once every award entry has a place label, the same award data works for any city.</p>
+    <p>I listed U.S. journalism awards under a public rule and found 511. To be on the list, an award judges news work that was already published or broadcast, is open to professional journalists or newsrooms, and announced results at some point between January 2023 and November 2026. Journalism organizations run 434 of them. I collected the winners lists from their latest round, which gave me 50,106 award entries. Groups such as bar associations and medical societies also run awards. Those awards pick stories by the topics the groups care about, so I didn’t collect them.</p>
+    <p>Then I labeled each award entry with the city, town or county it is about. I did this from the award lists alone, before I read any story. If the title has a place name, or the outlet is the local outlet of one city, the label is “sure”. If the outlet covers a metro area, I took the city in its name and labeled the entry “suspected”. The result: 24,918 sure, 12,435 suspected and 12,753 with no place.</p>
+    <p>This layer is national. It only has to be done once, and for another city the work starts at the next step. San Francisco is the first city to go through every step, so for now the guide covers only San Francisco.</p>
+  </section>
+
+  <section class="part" id="step-3">
+    <h2>3. San Francisco’s 457 award entries narrow, step by step, to 57 stories that used government records</h2>
+    <p>Each step removes entries that can’t answer the question “which government records did this story use?” The table has 457 award entries with the San Francisco label. Once I merged repeat entries for the same story across several awards, 421 stories were left. I kept only single stories and series with named stories, then removed repeats that were entered under another title. That left 215. Of those, 100 are about San Francisco or partly about it (they cover the Bay Area or the whole state, with real San Francisco material). I could read the full text of 83. After I read them, 57 of them used government records. The other 26 have none. Most of those are arts, sports, religion and profile features.</p>
+    {{FIGURE_3}}
+  </section>
+
+  <section class="part" id="step-4">
+    <h2>4. The 57 stories name or link to 478 government records, and for each one I wrote down the question it answers in the story</h2>
+    <p>A reporter needs to know what question a record can answer. So for each government record, I wrote one sentence on the question it answers in the story. I recorded only the records a story names or links to. I didn’t guess at others. An official’s press releases and speeches, and a spokesperson’s replies, count as government records. What an official says in an interview with the reporter counts as an interview. The full definitions are in the dataset’s documentation.</p>
+    <p>The 57 stories have 478 government records in all. Each story has between 1 and 85, and 30 stories have 5 or fewer.</p>
+    <p>An example: KQED’s “Fake Red Curbs Cause Confusion in San Francisco” has 6 government records. One of them is the California law on parking near intersections. In the story, it answers this: “Whether California law bans parking within 20 feet of a crosswalk and when it took effect.”</p>
+  </section>
+
+  <section class="part" id="step-5">
+    <h2>5. The 478 records come from 200 sources: a third of the uses need a press office or a records request, and more than three quarters of the sources appear in only one story</h2>
+    <p>In the end, a reporter needs to know where to get a record. I tied each record to the source where a reporter can get it. Then I sorted the sources into seven types by how a reporter gets the records. The 478 records come from 200 sources, with 295 uses.</p>
+    <table class="prose-table kinds-table">
+      <thead>
+        <tr><th scope="col">Type</th><th scope="col">What it is</th><th scope="col">Number of sources</th><th scope="col">Number of uses</th></tr>
+      </thead>
+      <tbody>
+        <tr data-kind="agency website"><th scope="row">Agency website</th><td data-label="What it is"><span class="cell-label">What it is</span>An agency’s or official’s website and publications (an official’s social media account counts here)</td><td class="num" data-label="Number of sources"><span class="cell-label">Number of sources</span>70</td><td class="num" data-label="Number of uses"><span class="cell-label">Number of uses</span>102</td></tr>
+        <tr data-kind="press office"><th scope="row">Press office</th><td data-label="What it is"><span class="cell-label">What it is</span>An agency’s replies to reporters</td><td class="num" data-label="Number of sources"><span class="cell-label">Number of sources</span>41</td><td class="num" data-label="Number of uses"><span class="cell-label">Number of uses</span>55</td></tr>
+        <tr data-kind="records request"><th scope="row">Records request</th><td data-label="What it is"><span class="cell-label">What it is</span>A channel that takes public records requests. A trip to an archive for files counts here too.</td><td class="num" data-label="Number of sources"><span class="cell-label">Number of sources</span>33</td><td class="num" data-label="Number of uses"><span class="cell-label">Number of uses</span>40</td></tr>
+        <tr data-kind="system"><th scope="row">Database or search system</th><td data-label="What it is"><span class="cell-label">What it is</span>A database you can search or download yourself, such as an open data portal</td><td class="num" data-label="Number of sources"><span class="cell-label">Number of sources</span>15</td><td class="num" data-label="Number of uses"><span class="cell-label">Number of uses</span>34</td></tr>
+        <tr data-kind="unidentifiable"><th scope="row">Not identified</th><td data-label="What it is"><span class="cell-label">What it is</span>The story doesn’t say where the information came from</td><td class="num" data-label="Number of sources"><span class="cell-label">Number of sources</span>19</td><td class="num" data-label="Number of uses"><span class="cell-label">Number of uses</span>27</td></tr>
+        <tr data-kind="court"><th scope="row">Court records</th><td data-label="What it is"><span class="cell-label">What it is</span>A court’s case files</td><td class="num" data-label="Number of sources"><span class="cell-label">Number of sources</span>12</td><td class="num" data-label="Number of uses"><span class="cell-label">Number of uses</span>19</td></tr>
+        <tr data-kind="meetings"><th scope="row">Meetings</th><td data-label="What it is"><span class="cell-label">What it is</span>Agendas, minutes, video and votes from a body’s meetings</td><td class="num" data-label="Number of sources"><span class="cell-label">Number of sources</span>10</td><td class="num" data-label="Number of uses"><span class="cell-label">Number of uses</span>18</td></tr>
+        <tr class="total"><th scope="row">Total</th><td class="empty" data-label="What it is"></td><td class="num" data-label="Number of sources"><span class="cell-label">Number of sources</span>200</td><td class="num" data-label="Number of uses"><span class="cell-label">Number of uses</span>295</td></tr>
+      </tbody>
+    </table>
+    <p>“Number of sources” counts different sources. “Number of uses” counts how many times stories used them. For example, the Agency website row means that stories used 70 different agency websites 102 times in all.</p>
+    <p>First finding: in a third of the uses, the reporter had to ask someone or file a request. Of the 295 uses, 95 (32%) went to a press office or a records request channel. Of the 57 stories, 46 (81%) used at least one source of these two types.</p>
+    <p>Second finding: the sources are very spread out. Of the 200 sources, 154 (77%) appear in only one story. Together they make up 52% of all uses. Even the most-used sources appear in only 7 or 8 stories. The San Francisco Board of Supervisors’ meetings and the California Legislative Information website, for example, each appear in 7.</p>
+    {{FIGURE_5_1}}
+    {{FIGURE_5_2}}
+  </section>
+
+  <section class="part" id="step-6">
+    <h2>6. Of 319 candidates, 118 are tools: 76 are free, and 44 work with AI assistants</h2>
+    <p>Reporters want to know if a ready-made tool can get these records for them. A place where the government itself publishes records is a source. That covers the legislation systems and meeting video platforms the government uses. A tool is a third party. It takes records from those places and offers them in another way. Examples are sites that gather records in one place, alert services, AI connectors and open-source code that scrapes records.</p>
+    <p>I gathered 319 candidates from existing lists, from searches by record type and from a directory of AI tools for newsrooms. I read each candidate’s own pages, and 118 of them are tools. I sorted the tools into three types by the first step a reporter takes with them: AI connector (35 tools), Service (50) and Open-source code (33). For each tool, I recorded the records it offers, the places it covers and its price as its own pages state them. I read those pages between December 1 and 13, 2026.</p>
+    <p>Finding: 76 tools (64%) are free for reporters. A tool still counts as free if you have to sign up for a free account or ask for a free key. And 44 (37%) work directly with AI assistants.</p>
+    {{FIGURE_6}}
+  </section>
+
+  <section class="part" id="step-7">
+    <h2>7. The sources that tools say they cover cluster in court records, meetings and databases: 45 of the 200 sources, and only 1 of the 41 press offices</h2>
+    <p>A reporter needs to know if any tool can help with a source. I checked each tool’s own pages against the 200 sources. If a tool’s pages name a source, or claim a whole class it belongs to (for example, every state legislature), I record that the tool says it covers that source.</p>
+    <p>Finding: of the 200 sources, 45 (23%) have at least one tool that says it covers them. By uses, that is 91 of 295 (31%). The types differ a lot: 10 of 12 courts, 8 of 10 meeting sources and 7 of 15 databases; 16 of 70 agency websites, 3 of 33 records request channels, 1 of 41 press offices, and none of the 19 sources the stories don’t identify. Almost no tool says it covers the places where reporters most often have to ask someone or file a request. By story: in only 5 of the 57 stories, every use has a tool that says it covers it. In 14, no use does.</p>
+    <p>Two examples. Five stories used the San Francisco Municipal Transportation Agency (SFMTA) press office, and no tool mentions it. Three stories used the U.S. District Court for the Northern District of California, and 9 tools say they cover it.</p>
+    <p>OpenCivicQuery is a tool I built myself, and it is one of the 118. I recorded it under the same rule as every other tool. But I wrote its pages, so I also give the numbers without it. For 10 sources, OpenCivicQuery is the only tool that says it covers them: 7 San Francisco city agency websites and 3 records request channels. Without it, the sources that a tool says it covers drop from 45 to 35 (18%), and the uses drop from 91 to 74 (25%). Not one records request channel is left. By story, the stories where every use has such a tool drop from 5 to 2, and the stories where no use has one rise from 14 to 18.</p>
+    {{FIGURE_7_1}}
+    {{FIGURE_7_2}}
+  </section>
+
+  <section class="part" id="step-8">
+    <h2>8. Limits: I looked only at award-winning stories in one city, San Francisco, and I didn’t verify what the tools say</h2>
+    <ul>
+      <li>One city, San Francisco, and only award-winning stories. Award-winning stories use more sources than daily stories.</li>
+      <li>What a tool covers is what the tool says on its own pages. I didn’t verify it by using the tools, and a tool may change later. When a tool says it covers a source, that doesn’t mean the tool has the exact document the story used. Of 170 claims, 21 state what the tool leaves out.</li>
+      <li>The tool list comes from one round of searching. It doesn’t cover every tool on the market.</li>
+      <li>Stories often don’t say how the reporter got a record. Of 478 records, 300 don’t say, and only 7 say outright that they came from a records request. So step 5 shows where a record can be found, and it can’t tell which path the reporter actually took at the time. And for 27 uses, the story doesn’t say where the information came from.</li>
+      <li>I decided how broad a source is. Each agency’s website, press office and records request channel counts as one source. The finer the cut, the more sources appear only once.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="step-9">
+    <h2>9. Every number on this page comes from a public dataset</h2>
+    <p>The awards, stories, records, sources and tools are all in one public dataset. Anyone can download it, check it and use it. The next page says where the data is, what’s in it, how to cite it, how to add or update data, and how to redo the work in another city.</p>
+    <p class="next"><a href="/dataset">Go to the Dataset page</a></p>
+  </section>
 </main>
 
 {{FOOTER}}

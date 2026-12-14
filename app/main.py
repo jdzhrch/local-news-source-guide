@@ -21,6 +21,7 @@ from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
 from .config import ROOT, Settings
+from .figures import method_values
 from .limits import Limiter, visitor_key
 from .match import Catalog, load_system, log_event, run_match
 from .validation import TOO_LARGE, InvalidRequest, parse_question
@@ -201,11 +202,18 @@ def render_index(settings: Settings) -> str:
     return fill(page, values)
 
 
-def render_section(settings: Settings, template: Path, section: str) -> str:
-    """A page that is one of the four sections: Sources, Tools, Method, Dataset."""
+def render_section(
+    settings: Settings, template: Path, section: str, extra: dict[str, str] | None = None
+) -> str:
+    """A page that is one of the four sections: Sources, Tools, Method, Dataset.
+    `extra` holds the page's own values, such as the Method page's figures."""
     return fill(
         template.read_text(encoding="utf-8"),
-        {**shared_values(settings, masthead(section)), **tool_counts(guide_data())},
+        {
+            **shared_values(settings, masthead(section)),
+            **tool_counts(guide_data()),
+            **(extra or {}),
+        },
     )
 
 
@@ -256,7 +264,9 @@ def create_app(settings: Settings | None = None, client: Any | None = None) -> S
         "/": render_index(settings),
         "/sources": render_section(settings, SOURCES_TEMPLATE, "/sources"),
         "/tools": render_section(settings, TOOLS_TEMPLATE, "/tools"),
-        "/method": render_section(settings, METHOD_TEMPLATE, "/method"),
+        "/method": render_section(
+            settings, METHOD_TEMPLATE, "/method", method_values(guide_data())
+        ),
         "/dataset": render_section(settings, DATASET_TEMPLATE, "/dataset"),
         "/start": render_start(settings),
         "/start/opencivicquery": render_session(settings),

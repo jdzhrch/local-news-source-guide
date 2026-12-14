@@ -6,8 +6,9 @@
 // links to this site's own pages: How to start, and a row on the Sources or
 // Tools page.
 //
-// One script serves three pages: the home page (the question and its result
-// card), Sources and Tools. Each part starts only on the page that has it.
+// One script serves five pages: the home page (the question and its result
+// card), Sources, Tools, Method (the switches on its figures) and Dataset (the
+// list of stories). Each part starts only on the page that has it.
 
 const MAX_CHARS = Number(document.body.dataset.maxChars) || 2000;
 
@@ -1051,6 +1052,80 @@ function renderTools(data) {
   window.addEventListener("hashchange", () => openFromHash(rows, showAll));
 }
 
+// ---- Dataset page -----------------------------------------------------------
+// The stories that used government records, in story number order: the
+// outlet, the headline linked to the story, each award, whether the story is
+// about San Francisco or partly about it, how many government sources it used
+// and its one-sentence summary. The search covers the headline, the outlet
+// and the summary.
+
+const ABOUT_LABELS = { yes: "Yes", partly: "Partly" };
+
+// One award as its name and year, its category (with the division when there
+// is one) and its placing.
+function awardLine(award) {
+  const category = [str(award.category), award.division ? `(${str(award.division)})` : ""].filter(Boolean).join(" ");
+  return [[str(award.program), str(award.year)].filter(Boolean).join(" "), category, capitalize(str(award.placement))]
+    .filter(Boolean).join(", ");
+}
+
+function renderStories(data) {
+  const body = document.getElementById("story-rows");
+  const search = document.getElementById("story-search");
+  const count = document.getElementById("story-count");
+  const stories = objects(data.stories).slice().sort((a, b) => Number(a.id) - Number(b.id));
+  const rows = stories.map((story) => {
+    const headline = str(story.headline) || str(story.title);
+    const awards = objects(story.awards).map(awardLine);
+    const node = el("tr", { class: "story-row", id: `story-${str(story.id)}` },
+      cell("Outlet", null, str(story.outlet)),
+      el("th", { scope: "row" }, story.url ? safeLink(story.url, headline) : headline),
+      cell("Awards", null, awards.length ? el("ul", { class: "awards" }, awards.map((line) => el("li", null, line))) : null),
+      cell("About San Francisco", null, lookup(ABOUT_LABELS, story.about_city) || str(story.about_city)),
+      cell("Government sources", { class: "num" }, String(objects(story.uses).length)),
+      cell("Summary", null, str(story.note)));
+    return { node, text: searchable([headline, story.outlet, story.note].map(str).join(" ")) };
+  });
+  const apply = () => {
+    const q = searchable(search.value.trim());
+    let shown = 0;
+    body.replaceChildren();
+    for (const row of rows) {
+      if (!q || row.text.includes(q)) {
+        body.append(row.node);
+        shown += 1;
+      }
+    }
+    count.textContent = `Showing ${shown} of ${rows.length} stories`;
+  };
+  search.addEventListener("input", apply);
+  apply();
+}
+
+// ---- Method page ------------------------------------------------------------
+// A figure with choices (by sources or by uses, with or without
+// OpenCivicQuery) holds one version for each pair of choices, made by the
+// server. The radio groups pick which version shows. Without this script the
+// first version shows, and the table under the figure holds every version.
+
+function setupFigures() {
+  for (const controls of document.querySelectorAll(".fig-controls")) {
+    const figure = controls.closest("figure");
+    const groups = [...controls.querySelectorAll("fieldset")];
+    const variants = [...figure.querySelectorAll("[data-variant]")];
+    const show = () => {
+      const key = groups.map((group) => {
+        const picked = group.querySelector("input:checked");
+        return picked ? picked.value : "";
+      }).join("-");
+      for (const variant of variants) variant.hidden = variant.dataset.variant !== key;
+    };
+    controls.addEventListener("change", show);
+    controls.hidden = false;
+    show();
+  }
+}
+
 // ---- Start ------------------------------------------------------------------
 
 const FAILED = "The table could not be loaded. Please reload the page.";
@@ -1099,8 +1174,12 @@ function init() {
     setupAsk();
     updateCounter();
   }
+  setupFigures();
   if (document.getElementById("source-rows")) renders.push([renderSources, "source-count"]);
   if (document.getElementById("tool-rows")) renders.push([renderTools, "tool-count"]);
+  if (document.getElementById("story-rows")) renders.push([renderStories, "story-count"]);
+  // The Method page has its figures from the server and needs no data file.
+  if (!renders.length && !document.getElementById("ask-form")) return Promise.resolve();
   return loadData(renders);
 }
 

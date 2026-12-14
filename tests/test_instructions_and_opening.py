@@ -17,10 +17,7 @@ INTRO = (
 )
 PLACEHOLDER = "Your beat, your story, or the record you need"
 # The page's one fixed note: the first footer line.
-FOOTER = (
-    "The AI model’s match can be wrong. "
-    "A tool’s coverage is the tool’s own claim. I did not check those claims."
-)
+FOOTER = "A tool’s coverage is the tool’s own claim. I did not check those claims."
 OLD_FOOTER = "we did not test the tools"
 
 
@@ -44,6 +41,7 @@ def test_footer_has_the_fixed_note_then_the_four_line_block(make_client):
         footer = html.unescape(page.split("<footer", 1)[1].split("</footer>", 1)[0])
         assert footer.count("<p") == 1
         assert FOOTER in footer
+        assert "can be wrong" not in footer
         assert footer.count("<li") == 4
         assert 'https://github.com/jdzhrch/local-news-source-data"' in footer
         assert 'https://github.com/jdzhrch/local-news-source-guide"' in footer
@@ -146,11 +144,10 @@ def test_page_script_has_no_regex_lookbehind():
     assert "(?<!" not in script
 
 
-def test_scope_reads_as_san_francisco_so_far_with_tools_not_city_bound(make_client):
+def test_scope_reads_as_san_francisco_first(make_client):
     page = html.unescape(make_client().get("/").text)
     assert "San Francisco is the first city in the guide. More cities are coming." in page
-    assert "The" in page and "tools are not limited to San Francisco." in page
-    assert "So far: " in page
+    assert "So far" not in page
     for gone in ("San Francisco only", "for now", "stories only"):
         assert gone not in page, gone
     assert "stories only" not in INSTRUCTIONS

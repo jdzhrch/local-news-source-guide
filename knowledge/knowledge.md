@@ -6,8 +6,8 @@ This is the reference for a reporter’s guide. A reporter says what they cover.
 
 Scope: 57 award-winning stories about San Francisco, each of which used at least one government source. They contain 295 source uses (one story using one entry point) at 200 entry points, made up of 478 recorded sources. Section 4 lists 118 outside tools that describe themselves as offering government records.
 
-Entry points by kind: system 17; agency website 68; meetings 10; court 12; records request 33; press office 41; unidentifiable 19.
-Source uses by kind: system 38; agency website 98; meetings 18; court 19; records request 40; press office 55; unidentifiable 27.
+Entry points by kind: system 15; agency website 70; meetings 10; court 12; records request 33; press office 41; unidentifiable 19.
+Source uses by kind: system 34; agency website 102; meetings 18; court 19; records request 40; press office 55; unidentifiable 27.
 Entry points by level: city 78; federal 61; other local 25; state 36.
 
 Definitions:
@@ -136,9 +136,9 @@ Outlet: KQED News | About San Francisco: partly
 Awards: Excellence in Journalism Awards (Society of Professional Journalists, Northern California Chapter), 2026, BREAKING NEWS, Radio/Audio/Podcast, Winner
 Link: https://www.kqed.org/news/12061191/activists-federal-agents-clash-at-coast-guard-base-during-immigration-crackdown
 Note: KQED reports that hundreds of Bay Area protesters blockaded the entrance to Coast Guard Island in Alameda after federal border agents arrived there, and that police arrested two people.
-- Donald J. Trump on Truth Social [system]
+- Donald J. Trump on Truth Social [agency website]
   - Whether the president agreed to call off the planned federal surge into San Francisco -> President’s Truth Social post
-- Mayor of San Jose on X [system]
+- Mayor of San Jose on X [agency website]
   - Whether San Jose’s mayor backed the decision to call off the deployment in San Francisco -> San Jose mayor’s social media statement
 - California Highway Patrol press office [press office]
   - Why highway patrol said it would arrest protesters who did not clear the intersection -> Statements from the California Highway Patrol spokesperson
@@ -262,7 +262,7 @@ Link: https://www.sfchronicle.com/bayarea/article/immigration-court-asylum-ice-2
 Note: The San Francisco Chronicle reports that asylum seekers in Bay Area immigration courts wait years for hearings and now fear ICE arrests at court, and follows one Salvadoran man’s hearing.
 - Congress.gov [system]
   - Whether immigration court backlogs are growing nationwide -> Congressional Research Service product IN12492
-- Donald J. Trump on Truth Social [system]
+- Donald J. Trump on Truth Social [agency website]
   - What President Trump said about giving everyone a trial -> Trump post on Truth Social, April 2025
 - Executive Office for Immigration Review website [agency website]
   - How long Bay Area asylum seekers wait for a decision, how many have a lawyer and how often asylum is denied -> Bay Area immigration court case data
@@ -344,8 +344,6 @@ Note: El Tímpano reports that a 2025 federal law will drop about 100,000 lawful
 - Congress.gov [system]
   - Which lawfully present immigrants lost Medicare eligibility and when -> One Big Beautiful Bill Act
   - Whether temporary protected status is set in federal law -> Temporary protected status law (1990)
-- Donald J. Trump on Truth Social [system]
-  - What President Trump said about immigrants getting free health care -> Trump post on Truth Social
 - Federal Register [system]
   - How many people were killed and displaced by the 2001 El Salvador earthquakes -> Federal Register notice from 2001
 - California Department of Finance website [agency website]
@@ -354,6 +352,8 @@ Note: El Tímpano reports that a 2025 federal law will drop about 100,000 lawful
   - Whether California froze state-sponsored coverage enrollment for some adult immigrants -> California enrollment freeze for adults 19 and older
 - Congressional Budget Office website [agency website]
   - How much federal spending the Medicare restriction would cut by 2034 -> Congressional Budget Office estimate
+- Donald J. Trump on Truth Social [agency website]
+  - What President Trump said about immigrants getting free health care -> Trump post on Truth Social
 - Social Security Administration records requests [records request]
   - How long and how much the teacher paid into Medicare and Social Security -> The teacher’s Social Security Administration earnings record
   - Whether the Social Security Administration told the teacher she no longer qualified for benefits -> Social Security Administration letter to the teacher
@@ -1238,7 +1238,7 @@ Kind: agency website | Level: city | Used by 5 stories: 1, 109, 134, 221, 383
 Where to get it: Find it online at https://www.sfmta.com/.
 
 ### Donald J. Trump on Truth Social
-Kind: system | Level: federal | Used by 3 stories: 72, 88, 126
+Kind: agency website | Level: federal | Used by 3 stories: 72, 88, 126
 Where to get it: Find it online at https://truthsocial.com/@realDonaldTrump; Trump’s Truth archive (trumpstruth.org) RSS feed (https://trumpstruth.org/feed), a free outside service, says it offers these records.
 Tools that name this source: Trump's Truth archive
 
@@ -1569,7 +1569,7 @@ Where to get it: Find it online at https://dceo.illinois.gov/.
 
 ### Internal Revenue Service records requests
 Kind: records request | Level: federal | Used by 1 story: 407
-Where to get it: File a public records request with the Internal Revenue Service.
+Where to get it: The Internal Revenue Service does not release one person’s tax returns or tax filings to the public. The story does not say how the reporter got them.
 
 ### Lawrence Berkeley National Laboratory records requests
 Kind: records request | Level: federal | Used by 1 story: 76
@@ -1581,14 +1581,14 @@ Where to get it: Find it online at https://www.loc.gov/, also available through 
 
 ### Lorain County Children Services records requests
 Kind: records request | Level: other local | Used by 1 story: 408
-Where to get it: File a public records request with the Lorain County Children Services.
+Where to get it: Lorain County Children Services does not release its case reports on a family to the public. The story does not say how the reporter got the report.
 
 ### Los Angeles County Department of Health Services website
 Kind: agency website | Level: other local | Used by 1 story: 359
 Where to get it: Find it online at https://dhs.lacounty.gov/.
 
 ### Mayor of San Jose on X
-Kind: system | Level: other local | Used by 1 story: 72
+Kind: agency website | Level: other local | Used by 1 story: 72
 Where to get it: Find it online at https://x.com/MattMahanSJ; X API paid tiers (https://docs.x.com/), a paid outside service, says it offers these records.
 Tools that say they cover this kind of source: Scoutpost
 
@@ -1886,7 +1886,7 @@ Stated limits: CourtListener: CourtListener’s own list of courts marks this on
 
 ### Social Security Administration records requests
 Kind: records request | Level: federal | Used by 1 story: 126
-Where to get it: File a public records request with the Social Security Administration.
+Where to get it: The Social Security Administration does not release one person’s earnings record or its letters to that person to the public. The story does not say how the reporter got the earnings record.
 
 ### Superior Court of California, County of Los Angeles
 Kind: court | Level: other local | Used by 1 story: 152
@@ -2440,7 +2440,7 @@ Gives: content | Link: https://opencityrecord.org/mcp
 ### OpenCivicQuery
 Kind: ai connector | Price: free (free) | AI interface: mcp | Status: operating
 Says it covers: open data portal datasets (Socrata), Legistar meetings and votes and legislation, SF.gov news and meeting pages, SF public records requests (NextRequest) and MuckRock requests, SFGovTV videos and captions, Budget and Legislative Analyst reports, SF election results, SFUSD board agendas, state bills of the 50 states, DC and Puerto Rico (Open States), Congress bills and votes, bill text (LegiScan), federal court opinions, federal awards, SEC filings, nonprofit 990s, NYC contracts, Census data and geocoder; places: every Socrata portal (cities, counties, states, federal agencies); source packs for San Francisco, New York City and Cook County; any Legistar client; SF.gov, SFGovTV, SF elections, SFUSD board; every state legislature, DC and Puerto Rico; Congress; federal sources; period: federal court opinions generally from 2004; otherwise not stated
-Gives: both | Link: https://github.com/jdzhrch/Open-Civic-Query
+Gives: both | Link: https://jdzhrch.github.io/Open-Civic-Query/
 
 ### OpenCorporates
 Kind: service | Price: free tier plus paid (free tier (free for personal and public-benefit use); commercial use is paid, API from £225 a month) | AI interface: api | Status: operating

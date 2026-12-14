@@ -362,8 +362,7 @@ def test_page_counts_come_from_the_data_file(make_client):
     scope = json.loads((STATIC / "data" / "guide-data.json").read_text(encoding="utf-8"))["scope"]
     text = make_client().get("/").text
     expected = (
-        f"So far: {scope['stories']} award-winning San Francisco stories and the "
-        f"{scope['entry_points']} places to get government records they used. "
-        f"The {scope['tools']} tools are not limited to San Francisco."
+        f"The guide draws on {scope['stories']} award-winning stories, "
+        f"{scope['entry_points']} sources and {scope['tools']} tools."
     )
     assert expected in text

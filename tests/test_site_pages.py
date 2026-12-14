@@ -1,6 +1,6 @@
-"""Every page of the site: the masthead's four sections, the pages that hold
-only a title for now, the first person singular, and the rules every page's
-copy and links follow."""
+"""Every page of the site: the masthead's four sections, the first person
+singular, and the rules every page's copy and links follow. The Method and
+Dataset pages have their own tests in tests/test_method_dataset.py."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ CURRENT = {
     "/start": ("/tools", "true"),
     "/start/opencivicquery": ("/tools", "true"),
 }
-SCRIPTED = {"/", "/sources", "/tools"}
+SCRIPTED = {"/", "/sources", "/tools", "/method", "/dataset"}
 FIRST_PERSON_PLURAL = re.compile(r"\b(we|our|ours|us|ourselves)\b", re.IGNORECASE)
 
 
@@ -115,17 +115,21 @@ def test_home_page_holds_only_the_question(site):
     for gone in ('id="stories"', 'id="tools"', 'id="story-list"', 'id="tool-rows"', "#stories"):
         assert gone not in home, gone
     assert home.count('class="panel"') == 1
-    assert "So far: " in home
+    # The line under the question says what the guide draws on. The old line
+    # at the foot of the page said the same and is gone.
+    assert home.count('<p class="basis">') == 1
+    assert "So far" not in home
 
 
 @pytest.mark.parametrize(
     ("path", "title"), [("/method", "How I made this guide"), ("/dataset", "Dataset")]
 )
-def test_method_and_dataset_hold_a_title_and_one_line_for_now(site, path, title):
+def test_method_and_dataset_have_their_title_and_their_full_text(site, path, title):
     main = site[path].split("<main", 1)[1].split("</main>", 1)[0]
     assert f'<h1 class="page-title">{title}</h1>' in main
-    assert re.findall(r"<p[^>]*>([^<]+)</p>", main) == ["I am still writing this page."]
     assert f"<title>{title} · " in site[path]
+    assert "I am still writing this page." not in site[path]
+    assert main.count("<h2") >= 5
 
 
 @pytest.mark.parametrize("path", SITE)
@@ -149,7 +153,7 @@ def test_script_messages_speak_in_the_first_person_singular():
 def test_footer_and_closing_note_use_i(site):
     footer = html.unescape(site["/"].split("<footer", 1)[1].split("</footer>", 1)[0])
     assert "I did not check those claims." in footer
-    assert "Tell me on" in footer
+    assert "To add to the data or update it, open an issue on" in footer
     closing = html.unescape(site["/start"].split('<p class="closing">', 1)[1].split("</p>", 1)[0])
     assert closing == (
         "I ran the OpenCivicQuery session and the Census Reporter steps myself. "

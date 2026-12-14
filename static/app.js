@@ -1113,21 +1113,18 @@ function renderStories(data) {
 }
 
 // ---- Method page ------------------------------------------------------------
-// A figure with choices (by sources or by uses, with or without
-// OpenCivicQuery) holds one version for each pair of choices, made by the
-// server. The radio groups pick which version shows. Without this script the
-// first version shows, and the table under the figure holds every version.
+// A figure with a choice (by sources or by uses) holds one version for each
+// option, made by the server. The radio group picks which version shows.
+// Without this script the first version shows, and the table under the
+// figure holds every version.
 
 function setupFigures() {
   for (const controls of document.querySelectorAll(".fig-controls")) {
     const figure = controls.closest("figure");
-    const groups = [...controls.querySelectorAll("fieldset")];
     const variants = [...figure.querySelectorAll("[data-variant]")];
     const show = () => {
-      const key = groups.map((group) => {
-        const picked = group.querySelector("input:checked");
-        return picked ? picked.value : "";
-      }).join("-");
+      const picked = controls.querySelector("input:checked");
+      const key = picked ? picked.value : "";
       for (const variant of variants) variant.hidden = variant.dataset.variant !== key;
     };
     controls.addEventListener("change", show);

@@ -38,7 +38,7 @@ const set = (w, node, v) => {
 (async () => {
   const out = {};
 
-  // ---- Method: the switches on the figures ----
+  // ---- Method: the switch on a figure ----
   const m = await open(process.env.METHOD_HTML);
   const md = m.document;
   out.method = { fetches: m.__fetches, figures: {} };

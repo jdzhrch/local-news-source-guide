@@ -50,9 +50,14 @@ def kind(name: str) -> str:
     return POINTS[name]["kind"]
 
 
-def tools_of(point: dict, without: bool = False) -> set[str]:
-    names = set(point["tools_named"]) | set(point["tools_class"])
-    return names - {AUTHOR_TOOL} if without else names
+def all_tools_of(point: dict) -> set[str]:
+    """Every tool that says it covers a source, the one I built included."""
+    return set(point["tools_named"]) | set(point["tools_class"])
+
+
+def tools_of(point: dict) -> set[str]:
+    """The tools other people built that say they cover a source."""
+    return all_tools_of(point) - {AUTHOR_TOOL}
 
 
 def pct(part: int, whole: int) -> int:
@@ -66,26 +71,24 @@ SOURCES_BY_KIND = Counter(p["kind"] for p in POINTS.values())
 USES_BY_KIND = Counter(kind(n) for _, n in USES)
 ASK = ("press office", "records request")
 REACH = Counter(len(set(p["stories"])) for p in POINTS.values())
-COVERED = {
-    False: {n for n, p in POINTS.items() if tools_of(p)},
-    True: {n for n, p in POINTS.items() if tools_of(p, without=True)},
-}
+OUTSIDE_TOOLS = sum(t["name"] != AUTHOR_TOOL for t in TOOLS)
+COVERED = {n for n, p in POINTS.items() if tools_of(p)}
 
 
-def split(without: bool) -> Counter:
+def split() -> Counter:
     tally = Counter()
     for story in STORIES:
-        flags = [u["entry_point"] in COVERED[without] for u in story["uses"]]
+        flags = [u["entry_point"] in COVERED for u in story["uses"]]
         tally["every" if flags and all(flags) else "some" if any(flags) else "none"] += 1
     return tally
 
 
-def covered_of(k: str, without: bool, by: str) -> tuple[int, int]:
+def covered_of(k: str, by: str) -> tuple[int, int]:
     if by == "sources":
         names = [n for n in POINTS if kind(n) == k]
     else:
         names = [n for _, n in USES if kind(n) == k]
-    return sum(n in COVERED[without] for n in names), len(names)
+    return sum(n in COVERED for n in names), len(names)
 
 
 # ---- The pages ----------------------------------------------------------------
@@ -218,7 +221,7 @@ def test_method_text_states_the_two_findings_on_sources_as_the_data_counts_them(
         "used at least one source of these two types.",
         f"Of the {len(POINTS)} sources, {single} ({pct(single, len(POINTS))}%) appear in only "
         f"one story. Together they make up {pct(single_uses, len(USES))}% of all uses.",
-        f"Even the most-used sources appear in only {top} stories.",
+        f"Even the most-used identified sources appear in only {top} stories.",
     ):
         assert sentence in text, sentence
     assert "each appear in 7." in text
@@ -267,48 +270,70 @@ def test_method_text_states_the_tools_as_the_data_counts_them(site):
 def test_method_text_states_what_tools_say_they_cover_as_the_data_counts_it(site):
     text = words(site["/method"])
     n, sources, uses = len(STORIES), len(POINTS), len(USES)
-    cov, cov_wo = len(COVERED[False]), len(COVERED[True])
-    cov_uses = sum(name in COVERED[False] for _, name in USES)
-    cov_uses_wo = sum(name in COVERED[True] for _, name in USES)
-    c = {k: covered_of(k, False, "sources") for k in SOURCES_BY_KIND}
-    assert c["unidentifiable"][0] == 0
-    # The copy says that no tool covers a press office.
-    assert c["press office"][0] == 0
-    assert covered_of("records request", True, "sources")[0] == 0
-    only = COVERED[False] - COVERED[True]
-    only_kinds = Counter(kind(name) for name in only)
-    assert set(only_kinds) == {"agency website", "records request"}
-    every, every_wo = split(False), split(True)
+    cov = len(COVERED)
+    cov_uses = sum(name in COVERED for _, name in USES)
+    c = {k: covered_of(k, "sources") for k in SOURCES_BY_KIND}
+    # The copy says that no tool covers these three types.
+    for k in ("records request", "press office", "unidentifiable"):
+        assert c[k][0] == 0, k
+    every = split()
     sfmta = POINTS["San Francisco Municipal Transportation Agency press office"]
     court = POINTS["U.S. District Court for the Northern District of California"]
     for sentence in (
         f"cluster in court records, meetings and databases: {cov} of the {sources} sources, and "
         f"none of the {c['press office'][1]} press offices",
+        f"I built OpenCivicQuery, one of the {len(TOOLS)}. I wrote its pages, so the counts in "
+        f"this step leave it out and cover the {OUTSIDE_TOOLS} tools other people built.",
         f"Finding: of the {sources} sources, {cov} ({pct(cov, sources)}%) have at least one tool "
         f"that says it covers them. By uses, that is {cov_uses} of {uses} "
         f"({pct(cov_uses, uses)}%).",
-        f"The types differ a lot: {of(*c['court'])} courts, {of(*c['meetings'])} meeting sources "
-        f"and {of(*c['system'])} databases; {of(*c['agency website'])} agency websites and "
-        f"{of(*c['records request'])} records request channels. No tool says it covers any of "
-        f"the {c['press office'][1]} press offices or any of the {c['unidentifiable'][1]} sources "
-        "the stories don’t identify.",
+        f"The types differ a lot: {of(*c['court'])} courts, {of(*c['meetings'])} meeting "
+        f"sources, {of(*c['system'])} databases and {of(*c['agency website'])} agency websites. "
+        f"No tool says it covers any of the {c['records request'][1]} records request channels, "
+        f"any of the {c['press office'][1]} press offices or any of the "
+        f"{c['unidentifiable'][1]} sources the stories don’t identify.",
         f"By story: in only {every['every']} of the {n} stories, every use has a tool that says "
         f"it covers it. In {every['none']}, no use does.",
-        f"For {len(only)} sources, OpenCivicQuery is the only tool that says it covers them: "
-        f"{only_kinds['agency website']} San Francisco city agency websites and "
-        f"{only_kinds['records request']} records request channels.",
-        f"the sources that a tool says it covers drop from {cov} to {cov_wo} "
-        f"({pct(cov_wo, sources)}%), and the uses drop from {cov_uses} to {cov_uses_wo} "
-        f"({pct(cov_uses_wo, uses)}%). Not one records request channel is left.",
-        f"the stories where every use has such a tool drop from {every['every']} to "
-        f"{every_wo['every']}, and the stories where no use has one rise from {every['none']} to "
-        f"{every_wo['none']}.",
+        "These counts are an upper limit.",
     ):
         assert sentence in text, sentence
-    assert (len(sfmta["stories"]), len(tools_of(sfmta))) == (5, 0)
-    assert "Five stories used the San Francisco Municipal Transportation Agency (SFMTA)" in text
-    assert (len(court["stories"]), len(tools_of(court))) == (3, 9)
-    assert "and 9 tools say they cover it." in text
+    # The two examples, with each story and tool count taken from the data.
+    spelled = dict(enumerate(("No", "One", "Two", "Three", "Four", "Five", "Six", "Seven"), 0))
+    assert not tools_of(sfmta)
+    assert (
+        f"Two examples. {spelled[len(set(sfmta['stories']))]} stories used the San Francisco "
+        "Municipal Transportation Agency (SFMTA) press office, and no tool mentions it. "
+        f"{spelled[len(set(court['stories']))]} stories used the U.S. District Court for the "
+        f"Northern District of California, and {len(tools_of(court))} tools say they cover it."
+    ) in text
+
+
+def test_method_page_gives_no_count_for_the_tool_i_built(site):
+    # Step 7 counts only the tools other people built. Nothing on the page
+    # gives a count with OpenCivicQuery or compares with and without it.
+    page = site["/method"]
+    step = words(page.split('id="step-7"', 1)[1].split("</section>", 1)[0])
+    assert step.count("OpenCivicQuery") == 1
+    # The rule sentence in step 7 is the only place on the page that names it,
+    # in the text a reader sees and in the HTML behind it.
+    assert words(page).count("OpenCivicQuery") == 1
+    assert page.count("OpenCivicQuery") == 1
+    with_it = {n for n, p in POINTS.items() if all_tools_of(p)}
+    with_uses = sum(name in with_it for _, name in USES)
+    assert with_it != COVERED
+    for leftover in (
+        "Without OpenCivicQuery",
+        "With OpenCivicQuery",
+        "without OpenCivicQuery",
+        "only tool",
+        "drop from",
+        f"{len(with_it)} of the {len(POINTS)} sources",
+        f"{with_uses} of {len(USES)}",
+        'data-variant="with',
+        "-with",
+        "-without",
+    ):
+        assert leftover not in page, leftover
 
 
 def test_method_limits_state_the_records_and_uses_as_the_data_counts_them(site):
@@ -488,77 +513,98 @@ def test_figure_7_1_counts_what_tools_say_they_cover_in_each_version(site):
     labels = dict(
         re.findall(r'<tr data-kind="([^"]+)"><th scope="row">([^<]+)</th>', site["/method"])
     )
-    versions = [(by, without) for by in ("sources", "uses") for without in (False, True)]
-    rows = [[labels[k], *[of(*covered_of(k, w, by)) for by, w in versions]] for k in order]
+    versions = ("sources", "uses")
+    rows = [[labels[k], *[of(*covered_of(k, by)) for by in versions]] for k in order]
     total = ["Total"]
-    for by, w in versions:
-        pairs = [covered_of(k, w, by) for k in order]
+    for by in versions:
+        pairs = [covered_of(k, by) for k in order]
         total.append(of(sum(a for a, _ in pairs), sum(b for _, b in pairs)))
     assert table_rows(part) == [*rows, total]
-    for by, w in versions:
-        key = f"{by}-{'without' if w else 'with'}"
-        variant = part.split(f'data-variant="{key}"', 1)[1].split("</ul>", 1)[0]
+    assert re.findall(r'<th scope="col">([^<]+)</th>', part) == ["Type", "Sources", "Uses"]
+    for by in versions:
+        variant = part.split(f'data-variant="{by}"', 1)[1].split("</ul>", 1)[0]
         values = re.findall(r'<span class="hbar-value">([^<]+)</span>', variant)
-        pairs = [covered_of(k, w, by) for k in order]
+        pairs = [covered_of(k, by) for k in order]
         pairs.append((sum(a for a, _ in pairs), sum(b for _, b in pairs)))
-        assert values == [f"{of(a, b)} {by}" for a, b in pairs], key
+        assert values == [f"{of(a, b)} {by}" for a, b in pairs], by
+    # A reader who sees only the figure learns which tools it counts.
+    assert (
+        f"Figure 7-1: By type of source, what the {OUTSIDE_TOOLS} tools other "
+        "people built say they cover</figcaption>"
+    ) in part
+    assert f"One of the {OUTSIDE_TOOLS} tools says it covers it" in part
+
+
+def test_figure_7_1_bars_fit_the_track_and_show_each_share(site):
+    part = figure(site["/method"], "figure-7-1")
+    for by in ("sources", "uses"):
+        variant = part.split(f'data-variant="{by}"', 1)[1].split("</ul>", 1)[0]
+        rows = re.findall(r'<li class="hbar-row">(.*?)</li>', variant)
+        assert rows, by
+        totals = []
+        for row in rows:
+            yes, total = map(int, re.search(r"([\d,]+) of ([\d,]+)", row).groups())
+            widths = dict.fromkeys(("c-blue", "c-pale"), 0.0)
+            for fill, width in re.findall(
+                r'<rect class="mark (c-blue|c-pale)" x="[^"]+" y="0" width="([\d.]+)%"', row
+            ):
+                widths[fill] += float(width)
+            whole = widths["c-blue"] + widths["c-pale"]
+            # No bar is wider than the track.
+            assert whole <= 100.001, (by, row)
+            assert widths["c-blue"] / whole == pytest.approx(yes / total, abs=0.0001), (by, row)
+            totals.append((total, whole))
+        # The longest row in each version fills the track, and the rest scale to it.
+        top = max(t for t, _ in totals)
+        for total, whole in totals:
+            assert whole == pytest.approx(100 * total / top, abs=0.001), by
 
 
 def test_figure_7_2_counts_stories_by_how_many_uses_a_tool_covers(site):
     part = figure(site["/method"], "figure-7-2")
-    tallies = {"with": split(False), "without": split(True)}
+    tally = split()
     assert table_rows(part) == [
-        ["Every use", str(tallies["with"]["every"]), str(tallies["without"]["every"])],
-        ["Some uses", str(tallies["with"]["some"]), str(tallies["without"]["some"])],
-        ["No use", str(tallies["with"]["none"]), str(tallies["without"]["none"])],
-        ["Total", str(len(STORIES)), str(len(STORIES))],
+        ["Every use", str(tally["every"])],
+        ["Some uses", str(tally["some"])],
+        ["No use", str(tally["none"])],
+        ["Total", str(len(STORIES))],
     ]
-    for key, tally in tallies.items():
-        variant = part.split(f'data-variant="{key}"', 1)[1].split("</div></div>", 1)[0]
-        assert variant.count('<span class="sq c-blue">') == tally["every"]
-        assert variant.count('<span class="sq c-blue-light">') == tally["some"]
-        assert variant.count('<span class="sq c-pale">') == tally["none"]
-    # The caption gives the count with and without OpenCivicQuery, as the
-    # squares change with the switch.
-    every, every_wo = tallies["with"]["every"], tallies["without"]["every"]
-    assert every != every_wo
+    assert part.count('<span class="sq c-blue">') == tally["every"]
+    assert part.count('<span class="sq c-blue-light">') == tally["some"]
+    assert part.count('<span class="sq c-pale">') == tally["none"]
+    assert "fig-controls" not in part and "data-variant" not in part
     assert (
-        f"Figure 7-2: Only {every} of {len(STORIES)} stories have every use on a source that a "
-        f"tool says it covers ({every_wo} without OpenCivicQuery)</figcaption>"
+        f"Figure 7-2: Only {tally['every']} of {len(STORIES)} stories have every use on a source "
+        f"that one of the {OUTSIDE_TOOLS} tools other people built says it covers</figcaption>"
     ) in part
 
 
-def test_figure_7_2_caption_counts_both_versions_from_the_data():
+def test_figure_7_2_caption_counts_from_the_data():
     from app.figures import count, figure_7_2
 
     n = count(DATA)
     stories = n["stories"]
-    n["split"] = {
-        "with": {"every": 1, "some": stories - 1, "none": 0},
-        "without": {"every": 0, "some": stories - 1, "none": 1},
-    }
+    n["split"] = {"every": 1, "some": stories - 1, "none": 0}
+    n["outside_tools"] = 12
     part = figure_7_2(n)
     assert (
-        f"Figure 7-2: Only 1 of {stories} stories has every use on a source that a tool says it "
-        "covers (0 without OpenCivicQuery)</figcaption>"
+        f"Figure 7-2: Only 1 of {stories} stories has every use on a source that one of the 12 "
+        "tools other people built says it covers</figcaption>"
     ) in part
 
 
-def test_figure_switches_are_labelled_radio_groups_with_one_version_shown(site):
-    for fid, keys in (
-        ("figure-7-1", ["sources-with", "sources-without", "uses-with", "uses-without"]),
-        ("figure-7-2", ["with", "without"]),
-    ):
-        part = figure(site["/method"], fid)
-        # Hidden until the script runs; without it the first version shows.
-        assert '<div class="fig-controls" hidden>' in part
-        variants = re.findall(r'<div class="fig-variant" data-variant="([^"]+)"( hidden)?>', part)
-        assert [k for k, _ in variants] == keys
-        assert [bool(h) for _, h in variants] == [False] + [True] * (len(keys) - 1)
-        for radio in re.findall(r"<input [^>]*>", part):
-            rid = re.search(r'id="([^"]+)"', radio).group(1)
-            assert 'type="radio"' in radio and f'<label for="{rid}">' in part, radio
-        assert part.count("<fieldset") == part.count("<legend>")
+def test_figure_switch_is_a_labelled_radio_group_with_one_version_shown(site):
+    part = figure(site["/method"], "figure-7-1")
+    # Hidden until the script runs; without it the first version shows.
+    assert '<div class="fig-controls" hidden>' in part
+    variants = re.findall(r'<div class="fig-variant" data-variant="([^"]+)"( hidden)?>', part)
+    assert variants == [("sources", ""), ("uses", " hidden")]
+    for radio in re.findall(r"<input [^>]*>", part):
+        rid = re.search(r'id="([^"]+)"', radio).group(1)
+        assert 'type="radio"' in radio and f'<label for="{rid}">' in part, radio
+    assert part.count("<fieldset") == part.count("<legend>") == 1
+    # No other figure has a switch.
+    assert site["/method"].count('<div class="fig-controls"') == 1
     # A keyboard user sees which choice has focus.
     assert ".fig-toggle input:focus-visible + label" in STYLE
 
@@ -616,7 +662,7 @@ def test_method_claim_counts_match_the_data_repository():
     ) in text
     # The guide holds the named and class claims; the rest are unclear.
     named_or_class = sum(row["claim"] in ("named", "class") for row in claims)
-    assert named_or_class == sum(len(tools_of(p)) for p in POINTS.values())
+    assert named_or_class == sum(len(all_tools_of(p)) for p in POINTS.values())
 
 
 def words_of_method() -> str:
@@ -806,29 +852,20 @@ def browser(site) -> dict:
 
 
 @needs_jsdom
-def test_figure_switches_show_the_version_picked(browser):
+def test_figure_switch_shows_the_version_picked(browser):
     method = browser["method"]
     # The figures come with the page; the Method page loads no data file.
     assert method["fetches"] == 0
     figures = method["figures"]
-    assert set(figures) == {"figure-7-1", "figure-7-2"}
+    assert set(figures) == {"figure-7-1"}
     one = figures["figure-7-1"]
     assert one["controlsHidden"] is False
-    assert [g["legend"] for g in one["groups"]] == ["Count by", "Tools"]
+    assert [g["legend"] for g in one["groups"]] == ["Count by"]
     assert [
         [(o["type"], o["label"], o["checked"]) for o in g["options"]] for g in one["groups"]
-    ] == [
-        [("radio", "Number of sources", True), ("radio", "Number of uses", False)],
-        [("radio", "With OpenCivicQuery", True), ("radio", "Without OpenCivicQuery", False)],
-    ]
-    assert one["atStart"] == ["sources-with"]
-    assert one["picks"] == {
-        key: [key] for key in ("sources-with", "sources-without", "uses-with", "uses-without")
-    }
-    two = figures["figure-7-2"]
-    assert two["controlsHidden"] is False
-    assert two["atStart"] == ["with"]
-    assert two["picks"] == {"with": ["with"], "without": ["without"]}
+    ] == [[("radio", "Number of sources", True), ("radio", "Number of uses", False)]]
+    assert one["atStart"] == ["sources"]
+    assert one["picks"] == {"sources": ["sources"], "uses": ["uses"]}
 
 
 @needs_jsdom

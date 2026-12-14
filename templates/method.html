@@ -31,7 +31,7 @@
   <section class="part" id="step-2">
     <h2>2. I started from award-winning stories: judges pick the good stories, the lists are public, and the same award data works for any city</h2>
     <p>If I picked the good stories myself, the sample would carry my own taste. Peer judges pick the winners of journalism awards. The lists are public, so anyone can check them. Once every award entry has a place label, the same award data works for any city.</p>
-    <p>I listed U.S. journalism award contests under <a href="https://github.com/jdzhrch/local-news-source-data/blob/main/docs/award-inclusion-rule.md" target="_blank" rel="noopener noreferrer">a public rule</a>. The list has 511 award contests. To be on the list, an award contest judges news work that was already published or broadcast, or a journalist’s or an outlet’s work over one year. It is open to professional journalists or newsrooms. It announced results at some point between January 2023 and November 2026. Journalism organizations run 438 of the award contests. I collected the winners lists of those 438 from their latest edition. That gave me 51,032 award entries. Groups such as bar associations and medical societies run the other award contests. Those award contests pick stories by the topics the groups care about, so the winners lists come only from the ones that journalism organizations run.</p>
+    <p>I listed U.S. journalism award contests under <a href="https://github.com/jdzhrch/local-news-source-data/blob/main/docs/award-inclusion-rule.md" target="_blank" rel="noopener noreferrer">a public rule</a>. The list has 511 award contests. To be on the list, an award contest judges news work that was already published or broadcast, or a journalist’s or an outlet’s work over one year. It is open to professional journalists or newsrooms. It announced results at some point between January 2023 and November 2026. Journalism organizations run 438 of the award contests. I collected the winners lists of those 438 from one recent edition. That gave me 51,032 award entries. Groups such as bar associations and medical societies run the other award contests. Those award contests pick stories by the topics the groups care about, so the winners lists come only from the ones that journalism organizations run.</p>
     <p>Then I labeled each award entry with the city, town or county it is about. I did this from the award lists alone, before I read any story. I checked each entry in this order. If the title has a place name, I used that place and labeled the entry “sure”. If the title has no place name, I looked at the outlet. If the outlet is the local outlet of one city, I used that city and labeled the entry “sure”. If the outlet covers a metro area, I used the city in its name and labeled the entry “suspected”. The result: 25,405 sure, 12,669 suspected and 12,958 with no place.</p>
     <p>This part is national. It only has to be done once, and for another city the work starts at the next step. San Francisco is the first city to go through every step, so for now the guide covers only San Francisco.</p>
   </section>
@@ -51,7 +51,7 @@
 
   <section class="part" id="step-5">
     <h2>5. The 474 records come from 195 sources: in a third of the uses, the source is one where a reporter has to ask someone or file a request, and more than three quarters of the sources appear in only one story</h2>
-    <p>In the end, a reporter needs to know where to get a record. I tied each record to the source where a reporter can get it. Then I sorted the sources into seven types by how a reporter gets the records. The 474 records come from 195 sources, with 291 uses.</p>
+    <p>In the end, a reporter needs to know where to get a record. I tied each record to the source where a reporter can get it. Then I sorted the sources into seven types. The 474 records come from 195 sources, with 291 uses.</p>
     <table class="prose-table kinds-table">
       <thead>
         <tr><th scope="col">Type</th><th scope="col">What it is</th><th scope="col">Number of sources</th><th scope="col">Number of uses</th></tr>
@@ -69,7 +69,7 @@
     </table>
     <p>“Number of sources” counts different sources. “Number of uses” counts how many times stories used them. For example, the Agency website row means that stories used 67 different agency websites 99 times in all.</p>
     <p>First finding: in a third of the uses, the source is one where a reporter has to ask someone or file a request. Of the 291 uses, 96 (33%) are uses of a press office or a records request channel. Of the 56 stories, 45 (80%) used at least one source of these two types.</p>
-    <p>Second finding: the sources are very spread out. Of the 195 sources, 148 (76%) appear in only one story. Together they make up 51% of all uses. Even the most-used sources appear in only 7 stories. The San Francisco Board of Supervisors’ meetings and the California Legislative Information website, for example, each appear in 7.</p>
+    <p>Second finding: the sources are very spread out. Of the 195 sources, 148 (76%) appear in only one story. Together they make up 51% of all uses. Even the most-used identified sources appear in only 7 stories. The San Francisco Board of Supervisors’ meetings and the California Legislative Information website, for example, each appear in 7.</p>
     {{FIGURE_5_1}}
     {{FIGURE_5_2}}
   </section>
@@ -83,11 +83,12 @@
   </section>
 
   <section class="part" id="step-7">
-    <h2>7. The sources that tools say they cover cluster in court records, meetings and databases: 44 of the 195 sources, and none of the 40 press offices</h2>
+    <h2>7. The sources that tools say they cover cluster in court records, meetings and databases: 34 of the 195 sources, and none of the 40 press offices</h2>
     <p>A reporter needs to know if any tool can help with a source. I read each tool’s own pages and matched them against the 195 sources. If a tool’s pages name a source, or claim a whole class it belongs to (for example, every state legislature), I record that the tool says it covers that source.</p>
-    <p>Finding: of the 195 sources, 44 (23%) have at least one tool that says it covers them. By uses, that is 90 of 291 (31%). The types differ a lot: 10 of 10 courts, 8 of 10 meeting sources and 7 of 15 databases; 16 of 67 agency websites and 3 of 34 records request channels. No tool says it covers any of the 40 press offices or any of the 19 sources the stories don’t identify. Almost no tool says it covers the places where reporters most often have to ask someone or file a request. By story: in only 5 of the 56 stories, every use has a tool that says it covers it. In 14, no use does.</p>
+    <p>I built OpenCivicQuery, one of the 118. I wrote its pages, so the counts in this step leave it out and cover the 117 tools other people built.</p>
+    <p>Finding: of the 195 sources, 34 (17%) have at least one tool that says it covers them. By uses, that is 73 of 291 (25%). The types differ a lot: 10 of 10 courts, 8 of 10 meeting sources, 7 of 15 databases and 9 of 67 agency websites. No tool says it covers any of the 34 records request channels, any of the 40 press offices or any of the 19 sources the stories don’t identify. So no tool says it covers a place where a reporter has to ask someone or file a request. By story: in only 2 of the 56 stories, every use has a tool that says it covers it. In 18, no use does.</p>
+    <p>These counts are an upper limit. They come from what each tool says about itself, and for a given record a tool may do less than its pages say.</p>
     <p>Two examples. Five stories used the San Francisco Municipal Transportation Agency (SFMTA) press office, and no tool mentions it. Three stories used the U.S. District Court for the Northern District of California, and 9 tools say they cover it.</p>
-    <p>I built OpenCivicQuery, and it is one of the 118. I recorded it under the same rule as every other tool. But I wrote its pages, so I also give the numbers without it. For 10 sources, OpenCivicQuery is the only tool that says it covers them: 7 San Francisco city agency websites and 3 records request channels. Without it, the sources that a tool says it covers drop from 44 to 34 (17%), and the uses drop from 90 to 73 (25%). Not one records request channel is left. By story, the stories where every use has such a tool drop from 5 to 2, and the stories where no use has one rise from 14 to 18.</p>
     {{FIGURE_7_1}}
     {{FIGURE_7_2}}
   </section>

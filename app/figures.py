@@ -19,8 +19,9 @@ import html
 from collections import Counter
 from typing import Any
 
-# The tool the author of this guide also built. The Method page gives the
-# coverage numbers with it and without it.
+# The tool the author of this guide also built. He wrote its pages, so the
+# Method page's coverage counts leave it out and count only the tools other
+# people built.
 AUTHOR_TOOL = "OpenCivicQuery"
 
 # Steps of the San Francisco funnel that the guide data file does not hold:
@@ -73,7 +74,6 @@ PRICES = (
 )
 AI_INTERFACES = ("mcp", "both")
 SPLITS = (("every", "Every use"), ("some", "Some uses"), ("none", "No use"))
-VARIANTS = (("with", "With OpenCivicQuery"), ("without", "Without OpenCivicQuery"))
 COUNTS_BY = (("sources", "Number of sources"), ("uses", "Number of uses"))
 
 # Fill classes, defined in static/style.css. The blue steps are one ramp from
@@ -93,11 +93,12 @@ def _objects(value: Any) -> list[dict[str, Any]]:
     return [item for item in value if isinstance(item, dict)] if isinstance(value, list) else []
 
 
-def _tools_of(point: dict[str, Any], without: bool) -> set[str]:
+def _tools_of(point: dict[str, Any]) -> set[str]:
+    """The tools other people built that say they cover a source."""
     names = {str(n) for n in point.get("tools_named") or []} | {
         str(n) for n in point.get("tools_class") or []
     }
-    return names - {AUTHOR_TOOL} if without else names
+    return names - {AUTHOR_TOOL}
 
 
 def count(data: dict[str, Any]) -> dict[str, Any]:
@@ -115,36 +116,28 @@ def count(data: dict[str, Any]) -> dict[str, Any]:
         return str(points.get(name, {}).get("kind", ""))
 
     reach = Counter(len(set(p.get("stories") or [])) for p in points.values())
-    covered: dict[str, set[str]] = {
-        key: {name for name, p in points.items() if _tools_of(p, key == "without")}
-        for key, _ in VARIANTS
+    covered = {name for name, p in points.items() if _tools_of(p)}
+    coverage: dict[str, dict[str, tuple[int, int]]] = {
+        "sources": {
+            kind: (
+                sum(kind_of(n) == kind for n in covered),
+                sum(kind_of(n) == kind for n in points),
+            )
+            for kind in COVERAGE_ORDER
+        },
+        "uses": {
+            kind: (
+                sum(kind_of(n) == kind and n in covered for _, n in uses),
+                sum(kind_of(n) == kind for _, n in uses),
+            )
+            for kind in COVERAGE_ORDER
+        },
     }
-    coverage: dict[str, dict[str, dict[str, tuple[int, int]]]] = {}
-    split: dict[str, dict[str, int]] = {}
-    for key, _ in VARIANTS:
-        coverage[key] = {
-            "sources": {
-                kind: (
-                    sum(kind_of(n) == kind for n in covered[key]),
-                    sum(kind_of(n) == kind for n in points),
-                )
-                for kind in COVERAGE_ORDER
-            },
-            "uses": {
-                kind: (
-                    sum(kind_of(n) == kind and n in covered[key] for _, n in uses),
-                    sum(kind_of(n) == kind for _, n in uses),
-                )
-                for kind in COVERAGE_ORDER
-            },
-        }
-        tally = Counter()
-        for story in stories:
-            flags = [
-                str(use.get("entry_point")) in covered[key] for use in _objects(story.get("uses"))
-            ]
-            tally["every" if flags and all(flags) else "some" if any(flags) else "none"] += 1
-        split[key] = {name: tally[name] for name, _ in SPLITS}
+    tally = Counter()
+    for story in stories:
+        flags = [str(use.get("entry_point")) in covered for use in _objects(story.get("uses"))]
+        tally["every" if flags and all(flags) else "some" if any(flags) else "none"] += 1
+    split = {name: tally[name] for name, _ in SPLITS}
     return {
         "stories": len(stories),
         "records": sum(
@@ -155,6 +148,7 @@ def count(data: dict[str, Any]) -> dict[str, Any]:
         "sources": len(points),
         "uses": len(uses),
         "tools": len(tools),
+        "outside_tools": sum(str(t.get("name")) != AUTHOR_TOOL for t in tools),
         "sources_by_kind": Counter(kind_of(n) for n in points),
         "uses_by_kind": Counter(kind_of(n) for _, n in uses),
         "ask_stories": len({sid for sid, n in uses if kind_of(n) in ASK}),
@@ -507,67 +501,59 @@ def _of(part: int, whole: int, unit: tuple[str, str] | None = None) -> str:
 
 def figure_7_1(n: dict[str, Any]) -> str:
     units = {"sources": ("source", "sources"), "uses": ("use", "uses")}
-    variants = []
-    first = True
-    for by, _ in COUNTS_BY:
-        track = max(n["coverage"]["with"][by][k][1] for k in COVERAGE_ORDER)
-        for key, _ in VARIANTS:
-            table = n["coverage"][key][by]
-            rows = []
-            for kind in COVERAGE_ORDER:
-                yes, total = table[kind]
-                label = KIND_LABELS[kind]
-                parts = [
-                    (yes, BLUE, f"{label}: a tool says it covers {_of(yes, total, units[by])}"),
-                    (
-                        total - yes,
-                        PALE,
-                        f"{label}: no tool does for {_of(total - yes, total, units[by])}",
-                    ),
-                ]
-                rows.append(
-                    f'<li class="hbar-row"><span class="hbar-label">{esc(label)}</span>'
-                    f'<span class="hbar-value">{esc(_of(yes, total, units[by]))}</span>'
-                    + _stacked_bar(parts, track, 20, labels=False, square_start=True)
-                    + "</li>"
-                )
-            yes = sum(table[k][0] for k in COVERAGE_ORDER)
-            total = sum(table[k][1] for k in COVERAGE_ORDER)
-            rows.append(
-                '<li class="hbar-row hbar-total"><span class="hbar-label">Total</span>'
-                f'<span class="hbar-value">{esc(_of(yes, total, units[by]))}</span></li>'
-            )
-            variants.append(
-                _variant(f"{by}-{key}", first, f'<ul class="hbars">{"".join(rows)}</ul>')
-            )
-            first = False
-    controls = _controls(
-        _toggle("figure-7-1", "count", "Count by", COUNTS_BY),
-        _toggle("figure-7-1", "tools", "Tools", VARIANTS),
-    )
-    legend = _legend([(BLUE, "A tool says it covers it"), (PALE, "No tool does")])
-    head = ["Type"] + [
-        f"{by.capitalize()}, {label[0].lower()}{label[1:]}"
-        for by, _ in COUNTS_BY
-        for _, label in VARIANTS
-    ]
     cov = n["coverage"]
+    outside = _num(n["outside_tools"])
+    variants = []
+    for i, (by, _) in enumerate(COUNTS_BY):
+        table = cov[by]
+        # Each version scales to its own longest row.
+        track = max(table[k][1] for k in COVERAGE_ORDER)
+        rows = []
+        for kind in COVERAGE_ORDER:
+            yes, total = table[kind]
+            label = KIND_LABELS[kind]
+            parts = [
+                (yes, BLUE, f"{label}: a tool says it covers {_of(yes, total, units[by])}"),
+                (
+                    total - yes,
+                    PALE,
+                    f"{label}: no tool does for {_of(total - yes, total, units[by])}",
+                ),
+            ]
+            rows.append(
+                f'<li class="hbar-row"><span class="hbar-label">{esc(label)}</span>'
+                f'<span class="hbar-value">{esc(_of(yes, total, units[by]))}</span>'
+                + _stacked_bar(parts, track, 20, labels=False, square_start=True)
+                + "</li>"
+            )
+        yes = sum(table[k][0] for k in COVERAGE_ORDER)
+        total = sum(table[k][1] for k in COVERAGE_ORDER)
+        rows.append(
+            '<li class="hbar-row hbar-total"><span class="hbar-label">Total</span>'
+            f'<span class="hbar-value">{esc(_of(yes, total, units[by]))}</span></li>'
+        )
+        variants.append(_variant(by, i == 0, f'<ul class="hbars">{"".join(rows)}</ul>'))
+    controls = _controls(_toggle("figure-7-1", "count", "Count by", COUNTS_BY))
+    legend = _legend(
+        [(BLUE, f"One of the {outside} tools says it covers it"), (PALE, "None of them does")]
+    )
+    head = ["Type", *[by.capitalize() for by, _ in COUNTS_BY]]
     rows = [
-        [esc(KIND_LABELS[kind])]
-        + [esc(_of(*cov[key][by][kind])) for by, _ in COUNTS_BY for key, _ in VARIANTS]
+        [esc(KIND_LABELS[kind])] + [esc(_of(*cov[by][kind])) for by, _ in COUNTS_BY]
         for kind in COVERAGE_ORDER
     ]
     total = ["Total"] + [
         esc(
             _of(
-                sum(cov[key][by][k][0] for k in COVERAGE_ORDER),
-                sum(cov[key][by][k][1] for k in COVERAGE_ORDER),
+                sum(cov[by][k][0] for k in COVERAGE_ORDER),
+                sum(cov[by][k][1] for k in COVERAGE_ORDER),
             )
         )
         for by, _ in COUNTS_BY
-        for key, _ in VARIANTS
     ]
-    title = "Figure 7-1: For each type of source, how many a tool says it covers"
+    title = (
+        f"Figure 7-1: By type of source, what the {outside} tools other people built say they cover"
+    )
     return _figure(
         "figure-7-1",
         title,
@@ -580,34 +566,23 @@ def figure_7_1(n: dict[str, Any]) -> str:
 
 def figure_7_2(n: dict[str, Any]) -> str:
     fills = {"every": BLUE, "some": BLUE_LIGHT, "none": PALE}
-    variants = []
-    for i, (key, _) in enumerate(VARIANTS):
-        split = n["split"][key]
-        squares = "".join(
-            f'<span class="sq {fills[name]}"></span>' * split[name] for name, _ in SPLITS
-        )
-        legend = _legend([(fills[name], f"{label} {_num(split[name])}") for name, label in SPLITS])
-        body = legend + f'<div class="squares" aria-hidden="true">{squares}</div>'
-        variants.append(_variant(key, i == 0, body))
-    controls = _controls(_toggle("figure-7-2", "tools", "Tools", VARIANTS))
-    rows = [
-        [esc(label)] + [esc(_num(n["split"][key][name])) for key, _ in VARIANTS]
-        for name, label in SPLITS
-    ]
-    total = ["Total"] + [esc(_num(sum(n["split"][key].values()))) for key, _ in VARIANTS]
-    # The caption gives both versions, since the switch changes the squares.
-    every, every_without = (n["split"][key]["every"] for key, _ in VARIANTS)
+    split = n["split"]
+    squares = "".join(f'<span class="sq {fills[name]}"></span>' * split[name] for name, _ in SPLITS)
+    legend = _legend([(fills[name], f"{label} {_num(split[name])}") for name, label in SPLITS])
+    rows = [[esc(label), esc(_num(split[name]))] for name, label in SPLITS]
+    total = ["Total", esc(_num(sum(split.values())))]
+    every = split["every"]
     verb = "has" if every == 1 else "have"
     title = (
         f"Figure 7-2: Only {_num(every)} of {_num(n['stories'])} stories {verb} every use on a "
-        f"source that a tool says it covers ({_num(every_without)} without {AUTHOR_TOOL})"
+        f"source that one of the {_num(n['outside_tools'])} tools other people built says it covers"
     )
     return _figure(
         "figure-7-2",
         title,
-        controls,
-        f'<div class="fig-variants">{"".join(variants)}</div>',
-        _table(["Stories", *[label for _, label in VARIANTS]], rows, total=total),
+        legend,
+        f'<div class="squares" aria-hidden="true">{squares}</div>',
+        _table(["Uses", "Stories"], rows, total=total),
     )
 
 

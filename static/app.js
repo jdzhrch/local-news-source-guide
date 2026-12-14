@@ -813,6 +813,12 @@ function openFromHash(rows, showAll) {
 // The stories in the data file that used an entry point, in the data's order.
 const storiesOf = (point) => list(point.stories).map((id) => guide.data.stories.get(id)).filter(Boolean);
 
+// Text as the Sources and Tools searches compare it: lower case, with every
+// left and right single quote written as a straight apostrophe. The data
+// mostly writes "California’s" and sometimes "Mayor's", and a reporter
+// may type either, so the query and the searched text both go through this.
+const searchable = (text) => str(text).toLowerCase().replace(/[\u2018\u2019]/g, "'");
+
 // A cell of the Sources or Tools table. On a narrow screen the table's head
 // is hidden and the cells of a row stack, so each cell starts with its
 // column's name as text of its own, which the style sheet shows only there.
@@ -906,7 +912,7 @@ function sourceText(point) {
       }
     }
   }
-  return parts.map(str).join(" ").toLowerCase();
+  return searchable(parts.map(str).join(" "));
 }
 
 function renderSources(data) {
@@ -930,7 +936,7 @@ function renderSources(data) {
   });
   rows.sort((a, b) => unnamed(a.point) - unnamed(b.point) || b.used - a.used || a.name.localeCompare(b.name));
   const apply = () => {
-    const q = search.value.trim().toLowerCase();
+    const q = searchable(search.value.trim());
     let shown = 0;
     body.replaceChildren();
     for (const row of rows) {
@@ -1011,12 +1017,12 @@ function renderTools(data) {
       cell("What the tool says it covers", null, covers),
       cell("What it gives", null, lookup(GIVES_LABELS, tool.gives) || str(tool.gives)),
       cell("Works with AI assistants", null, lookup(AI_LABELS, tool.ai_interface) || str(tool.ai_interface)));
-    const text = [name, tool.record_types, tool.places, period, category, rawPrice, status,
-      lookup(TOOL_KIND_LABELS, tool.kind), lookup(GIVES_LABELS, tool.gives), lookup(AI_LABELS, tool.ai_interface)].map(str).join(" ").toLowerCase();
+    const text = searchable([name, tool.record_types, tool.places, period, category, rawPrice, status,
+      lookup(TOOL_KIND_LABELS, tool.kind), lookup(GIVES_LABELS, tool.gives), lookup(AI_LABELS, tool.ai_interface)].map(str).join(" "));
     return { id, node, toggle, text, price: category, kind: str(tool.kind) };
   });
   const apply = () => {
-    const q = search.value.trim().toLowerCase();
+    const q = searchable(search.value.trim());
     let shown = 0;
     body.replaceChildren();
     for (const row of rows) {

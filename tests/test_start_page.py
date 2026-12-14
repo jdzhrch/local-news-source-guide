@@ -16,6 +16,7 @@ from app.main import SECURITY_HEADERS, STATIC
 from scripts import copy_walkthrough
 
 DATA = json.loads((STATIC / "data" / "guide-data.json").read_text(encoding="utf-8"))
+CSS = (STATIC / "style.css").read_text(encoding="utf-8")
 SESSION = "/start/opencivicquery"
 PAGES = ("/start", SESSION)
 # One part per type in the Tools list, in the order the page shows them.
@@ -187,16 +188,49 @@ def test_each_part_has_the_same_shape(start):
         assert text.index('class="before-title"') < min(marks)[0]
 
 
-def test_service_and_code_steps_open_the_tool_then_its_official_website(start):
+def test_every_part_opens_the_tool_then_its_official_website(start):
     # A tool's name on the Tools page opens its row, and the row ends with the
     # tool's website under the label the script writes.
     assert 'label("Official website: ")' in (STATIC / "app.js").read_text(encoding="utf-8")
-    for part_id, noun in (("service", "service"), ("open-source-code", "tool")):
+    nouns = {"ai-connector": "connector", "service": "service", "open-source-code": "tool"}
+    firsts = {}
+    for part_id, noun in nouns.items():
         first = re.search(r'<ol class="steps">\s*<li>(.*?)</li>', part(start.text, part_id), re.S)
-        assert plain(first.group(1)).startswith(
+        firsts[part_id] = plain(first.group(1))
+        assert firsts[part_id].startswith(
             f"In the Tools list, click the {noun}’s name to open it. "
             "Then follow its Official website link."
         ), part_id
+    # The connector's address is on the site that link opens.
+    assert firsts["ai-connector"].endswith(
+        "On that site, find the connector’s address. It is a web address."
+    )
+
+
+def test_type_table_cells_hold_their_column_names_for_a_narrow_screen(start):
+    table = start.text.split('<table class="start-types">', 1)[1].split("</table>", 1)[0]
+    head = re.findall(r'<th scope="col">([^<]+)</th>', table)
+    rows = re.findall(r"<tr>(.*?)</tr>", table.split("<tbody>", 1)[1], flags=re.S)
+    assert len(rows) == len(PARTS)
+    for row in rows:
+        cells = re.findall(r"<(th|td)\b[^>]*>(.*?)</\1>", row, flags=re.S)
+        assert len(cells) == len(head), row
+        for (tag, inner), column in zip(cells, head, strict=True):
+            labels = re.findall(r'<span class="cell-label">([^<]*)</span>', inner)
+            if tag == "th":
+                # The type's own name stands alone, as a row's name does on
+                # the Sources and Tools pages.
+                assert labels == [], row
+            else:
+                assert inner.startswith(f'<span class="cell-label">{column}</span>'), inner
+                assert labels == [column], inner
+    # The style sheet shows those names only on a narrow screen, where the
+    # head is hidden, and draws no label of its own any more.
+    narrow = CSS.split("@media (max-width: 700px) {", 1)[1].split("\n}\n", 1)[0]
+    wide = CSS.replace(narrow, "")
+    assert re.search(r"\.start-types \.cell-label \{ display: none; \}", wide)
+    assert re.search(r"\.start-types \.cell-label \{ display: block;", narrow)
+    assert "attr(data-label)" not in CSS
 
 
 def test_connector_part_links_to_the_session_and_holds_no_walkthrough(start):

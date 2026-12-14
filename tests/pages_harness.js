@@ -301,6 +301,29 @@ function openAll(node) {
       duplicates: ids.filter((id, i) => ids.indexOf(id) !== i),
     };
   }
+  // A search with each of the three single quotes a reporter may type: the
+  // straight apostrophe, the left quote and the right quote, which the data
+  // mostly uses. Two rows are added to the data, one that writes a word with
+  // a straight apostrophe and one with a right quote; and one word as the
+  // real data writes it, with a right quote.
+  const QUOTES = ["'", "\u2018", "\u2019"];
+  out.apostrophes = {};
+  for (const [page, key, rowSel, box, field, real] of [
+    ["sources", "entry_points", "#source-rows", "#source-search", "how_to_get", "California\u2019s"],
+    ["tools", "tools", "#tool-rows", "#tool-search", "record_types", "State\u2019s"],
+  ]) {
+    const extra = JSON.parse(JSON.stringify(data));
+    const first = extra[key].find((item) => item.kind !== "unidentifiable");
+    extra[key].push({ ...first, name: "Added straight", [field]: "Quinn's records" },
+      { ...first, name: "Added curly", [field]: "Quinn\u2019s records" });
+    const w = await open(page, { pageData: extra });
+    const input = w.document.querySelector(box);
+    const found = (word) => Object.fromEntries(QUOTES.map((quote) => {
+      set(w, input, word.split("\u2019").join(quote));
+      return [quote, [...w.document.querySelectorAll(`${rowSel} > tr:not(.detail-row) button.toggle`)].map(text)];
+    }));
+    out.apostrophes[page] = { added: found("quinn\u2019s"), real: found(real) };
+  }
   // Every link from one page to a row of the other: the row its address
   // names on the other page is the row of the source or tool the link's words
   // name.

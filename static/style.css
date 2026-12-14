@@ -336,8 +336,9 @@ table.list thead th { font-size: 13px; font-weight: 600; color: var(--muted); pa
 table.list td:last-child, table.list th:last-child { padding-right: 0; }
 table.list tbody th { font-weight: 650; min-width: 9em; overflow-wrap: anywhere; }
 table.list td.num { font-variant-numeric: tabular-nums; }
-/* Each cell's own column name, hidden while the table shows its head */
-table.list .cell-label { display: none; }
+/* Each cell's own column name, hidden while the table shows its head. The
+   type table on How to start holds the same names in its own HTML. */
+table.list .cell-label, .start-types .cell-label { display: none; }
 .kind { display: inline-block; font-size: 13px; color: var(--muted); }
 .tool-limit { color: var(--muted); }
 
@@ -532,12 +533,9 @@ pre code { font-size: 1em; }
   .start-types { border-top: 1px solid var(--ink); }
   .start-types tr { border-bottom: 1px solid var(--line); padding: 12px 0; }
   .start-types th, .start-types td { border: 0; padding: 3px 0; min-width: 0; }
-  .start-types td[data-label]::before {
-    content: attr(data-label); display: block; font-size: 12.5px; color: var(--muted); font-weight: 500;
-  }
   /* The head is hidden, so each stacked value shows its column's name, which
      the cell holds as text of its own and a screen reader reads with it */
-  table.list .cell-label { display: block; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+  table.list .cell-label, .start-types .cell-label { display: block; font-size: 12.5px; color: var(--muted); font-weight: 500; }
 }
 
 @media (prefers-reduced-motion: reduce) { .status::after { animation: none; content: "..."; } }

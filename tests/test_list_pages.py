@@ -151,6 +151,22 @@ def test_source_search_reaches_how_each_story_got_its_records(pages):
         assert expected <= set(search["found"]), search["words"]
 
 
+@pytest.mark.parametrize("page", ["sources", "tools"])
+def test_search_treats_straight_and_curly_apostrophes_as_one(pages, page):
+    found = pages["apostrophes"][page]
+    # A row that writes the word with a straight apostrophe and a row that
+    # writes it with a right quote: the query finds both, typed with the
+    # straight apostrophe, the left quote or the right quote.
+    for quote, names in found["added"].items():
+        assert sorted(names) == ["Added curly", "Added straight"], quote
+    # A word the real data writes with a right quote finds the same rows
+    # whichever quote the query uses.
+    real = found["real"]
+    assert set(real) == {"'", "\u2018", "\u2019"}
+    assert real["\u2019"]
+    assert real["'"] == real["\u2018"] == real["\u2019"]
+
+
 def test_filters_announce_the_count_and_leave_focus_on_the_control(pages):
     assert pages["sources"]["afterTyping"] == {"focused": True, "role": "status"}
     assert all(b["focused"] for b in pages["tools"]["byType"])
